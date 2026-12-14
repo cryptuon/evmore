@@ -32,6 +32,8 @@ The mining function is **KeccakCollision**, a partial-collision proof of work: a
 
 This repository is the reference implementation: the Vyper contracts, Python mining and deployment scripts, a Rust dashboard API, tests, and documentation. It is offered as open infrastructure for people who want to study, run, or fork a verifiable fair-launch token — **not as a financial product.** See [Limitations & honest disclaimers](#limitations--honest-disclaimers).
 
+**Token:** EVMORE is a testnet research demo. It is not deployed to mainnet, has no value, and nobody should expect to receive it. Any mainnet deployment would need community consensus.
+
 ## Why fair launches matter
 
 A token's distribution is the one property that can never be patched later. If a team mints a premine, allocates a treasury, or sells an ICO, the resulting ownership concentration is baked into the ledger forever — and holders must simply *trust* the disclosed allocation tables. Fair-launch distribution replaces that trust with a rule anyone can verify:
