@@ -1,0 +1,10 @@
+{
+  "title": "evmore: compile the Vyper contracts and mine on a local chain",
+  "cwd": ".",
+  "steps": [
+    {"cmd": "# Compile EvmoreToken.vy and KeccakCollisionVerifier.vy"},
+    {"cmd": "uv run --locked ape compile", "show": "uv run ape compile", "max_lines": 4},
+    {"cmd": "# Solve proofs with the reference solver, submit them to a local Hardhat chain, claim rewards"},
+    {"cmd": "uv run --locked ape test tests/test_evmore.py -k 'mining or claim' -q -rA", "show": "uv run ape test tests/test_evmore.py -k 'mining or claim' -q -rA", "max_lines": 12, "timeout": 300}
+  ]
+}
