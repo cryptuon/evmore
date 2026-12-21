@@ -3,7 +3,7 @@
 ############################
 # 1. Build Astro website (includes Vue islands)
 ############################
-FROM node:20-alpine AS website-build
+FROM node:26-alpine AS website-build
 WORKDIR /build
 
 # Install frontend deps (needed for tsconfig resolution via path alias)
@@ -25,7 +25,7 @@ RUN npm run build
 ############################
 # 2. Build Rust backend
 ############################
-FROM rust:1.86-slim AS backend-build
+FROM rust:1.99-slim AS backend-build
 WORKDIR /build
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
