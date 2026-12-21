@@ -2,10 +2,10 @@
 
 ## Reporting a vulnerability
 
-Please do **not** open a public issue for security problems.
+EVMORE is pre-launch. Security findings are tracked in **public issues** on purpose, so that fixes and discussion stay visible (see #1 to #4).
 
-1. **Preferred:** use GitHub private vulnerability reporting. Open the repository's **Security** tab and click **Report a vulnerability** (https://github.com/cryptuon/evmore/security/advisories/new).
-2. **Fallback:** email **contact@cryptuon.com** with "SECURITY: evmore" in the subject.
+1. **Default:** open an issue with the `security` label: https://github.com/cryptuon/evmore/issues/new
+2. **If a finding must stay private** (for example, it affects a deployment someone else runs), use **[Report a vulnerability](https://github.com/cryptuon/evmore/security/advisories/new)** instead, or email **contact@cryptuon.com** with "SECURITY: evmore" in the subject.
 
 We aim to acknowledge reports within 3 working days.
 
@@ -20,7 +20,7 @@ Please include:
 
 In scope: the Vyper contracts in `contracts/`, the mining and deployment scripts in `scripts/`, and the dashboard (`backend/`, `frontend/`).
 
-Already known and tracked in public, so no private report is needed: front-running of unbound proofs (#1), the owner's bridge-mint and pause powers (#2), Sybil reward splitting (#3) and the difficulty retarget (#4).
+Already known and tracked in public, so no new report is needed: front-running of unbound proofs (#1), the owner's bridge-mint and pause powers (#2), Sybil reward splitting (#3) and the difficulty retarget (#4).
 
 Out of scope: vulnerabilities in third-party dependencies (Vyper, ape, Hardhat, alloy), which should be reported upstream, and problems caused by misconfigured deployments.
 
@@ -30,4 +30,4 @@ The contracts are experimental and have not been audited. No official deployment
 
 ## Coordinated disclosure
 
-We will work with you on a fix and a disclosure date, and credit you in the advisory unless you prefer otherwise. Please test only on a local node or a testnet, never against other people's funds. There is no bug bounty.
+If you reported privately, we will work with you on a fix and a disclosure date, and credit you in the advisory unless you prefer otherwise. Please test only on a local node or a testnet, never against other people's funds. There is no bug bounty.
