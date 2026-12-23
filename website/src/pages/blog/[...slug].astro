@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BlogLayout from '../../layouts/BlogLayout.astro';
 
 export async function getStaticPaths() {
@@ -7,13 +7,13 @@ export async function getStaticPaths() {
   return posts
     .filter((p) => !p.data.draft)
     .map((post) => ({
-      params: { slug: post.slug },
+      params: { slug: post.id },
       props: { post },
     }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <BlogLayout
@@ -26,7 +26,7 @@ const { Content } = await post.render();
   image={post.data.image}
   imageAlt={post.data.imageAlt}
   seoKeywords={post.data.seoKeywords}
-  slug={post.slug}
+  slug={post.id}
 >
   <Content />
 </BlogLayout>

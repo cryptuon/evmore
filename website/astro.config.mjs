@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const frontendSrc = path.resolve(__dirname, '../frontend/src');
 
 export default defineConfig({
   site: 'https://evmore.cryptuon.com',
@@ -21,9 +22,10 @@ export default defineConfig({
     }),
   ],
   vite: {
+    server: { fs: { allow: [__dirname, frontendSrc] } },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '../frontend/src'),
+        '@': frontendSrc,
       },
     },
   },

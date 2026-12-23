@@ -2,6 +2,7 @@
   "name": "evmore-contracts",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Experimental 21M-cap ERC-20 in Vyper whose supply is mined via on-chain-verified KeccakCollision proof of work.",
   "main": "index.js",
   "homepage": "https://evmore.cryptuon.com/",
@@ -22,6 +23,6 @@
   "author": "Cryptuon Research <contact@cryptuon.com>",
   "license": "MIT",
   "devDependencies": {
-    "hardhat": "^2.26.3"
+    "hardhat": "^3.25.0"
   }
 }
