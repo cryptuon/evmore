@@ -9,13 +9,12 @@ ethereum:
   local:
     default_provider: hardhat
 
-# Vyper 0.4.x emits Cancun opcodes (MCOPY, TSTORE). ape-hardhat otherwise
-# starts Hardhat on "shanghai", so every deployment fails with
-# "invalid opcode". Keep the two settings in sync.
+# Keep Vyper and the simulated network in hardhat.config.js on Cancun.
 vyper:
   evm_version: cancun
 
 hardhat:
+  hardhat_config_file: hardhat.config.js
   evm_version: cancun
   port: 8545
   host: http://127.0.0.1

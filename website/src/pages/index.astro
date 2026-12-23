@@ -138,7 +138,7 @@ const softwareJsonLd = {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {posts.map((post) => (
-          <a href={`/blog/${post.slug}/`} class="card p-6 hover:border-primary-500 dark:hover:border-primary-500 transition-colors">
+          <a href={`/blog/${post.id}/`} class="card p-6 hover:border-primary-500 dark:hover:border-primary-500 transition-colors">
             <div class="flex flex-wrap gap-1.5 mb-3">
               {post.data.tags.slice(0, 2).map((tag) => (
                 <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">

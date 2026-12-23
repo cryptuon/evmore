@@ -38,7 +38,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 
     <div class="space-y-6">
       {posts.map((post) => (
-        <a href={`/blog/${post.slug}/`} class="card p-6 block hover:border-primary-500 dark:hover:border-primary-500 transition-colors">
+        <a href={`/blog/${post.id}/`} class="card p-6 block hover:border-primary-500 dark:hover:border-primary-500 transition-colors">
           <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
             <div class="flex-1">
               <div class="flex flex-wrap gap-1.5 mb-2">

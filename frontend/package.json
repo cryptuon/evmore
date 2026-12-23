@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "build": "node vue-tsc.cjs -b tsconfig.app.json && node node_modules/typescript/bin/tsc -b tsconfig.node.json && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -25,6 +25,7 @@
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.18",
     "typescript": "~7.1.2",
+    "typescript6": "npm:typescript@~6.0.3",
     "vite": "^8.4.4",
     "vue-tsc": "^3.4.3"
   }
