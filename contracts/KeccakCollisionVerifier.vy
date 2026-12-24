@@ -4,9 +4,7 @@
 ############################################
 # KeccakCollision Parameters
 ############################################
-N: constant(uint256) = 16  # Number of bits that must match
 K: constant(uint256) = 4   # Number of values needed
-SOLUTION_SIZE: constant(uint256) = 128  # K * 32 bytes
 
 ############################################
 # Main Verification Function
