@@ -28,7 +28,6 @@ event Approval:
 event Mining:
     miner: indexed(address)
     reward: uint256
-    solution: Bytes[128]  # KeccakCollision solution size
 
 # New Events
 event Paused:
@@ -355,9 +354,8 @@ def claimReward(epoch: uint256) -> bool:
     # Log reward claim
     log RewardClaimed(msg.sender, epoch, reward)
 
-    # Emit mining event
-    proof: MiningProof = self.pendingProofs[msg.sender]
-    log Mining(msg.sender, reward, proof.solution)
+    # Emit mining event (proofs are recorded per epoch by ProofSubmitted)
+    log Mining(msg.sender, reward)
 
     # Clear reentrancy lock
     self.reentrancy_lock = False

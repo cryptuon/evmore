@@ -1,6 +1,6 @@
 import pytest
 from ape import accounts, project, chain, Contract
-from eth_utils import to_wei
+from eth_utils import keccak, to_wei
 from scripts.generate_mining_solution import generate_mining_solution
 
 @pytest.fixture(scope="session", autouse=True)
@@ -97,6 +97,50 @@ def test_cannot_claim_without_mining(token, miner):
     current_epoch = token.current_epoch()
     with pytest.raises(Exception):
         token.claimReward(current_epoch, sender=miner)
+
+def test_claim_reward_events_do_not_carry_a_later_epoch_solution(token, miner):
+    # The first proof closes the genesis epoch immediately (lastMiningTimestamp is 0).
+    genesis_solution = generate_mining_solution(token.currentChallenge(), token.currentDifficulty())
+    token.submitProof(genesis_solution, sender=miner)
+    assert token.current_epoch() == 1
+
+    # Mine two epochs in a row with the same account.
+    submitted = []
+    for epoch in (1, 2):
+        chain.mine(timestamp=chain.pending_timestamp + token.TARGET_BLOCK_TIME())
+        solution = generate_mining_solution(token.currentChallenge(), token.currentDifficulty())
+        receipt = token.submitProof(solution, sender=miner)
+        proof_events = receipt.decode_logs(token.ProofSubmitted)
+        assert len(proof_events) == 1
+        assert proof_events[0].epoch == epoch
+        assert proof_events[0].solution_hash == keccak(solution)
+        submitted.append(solution)
+        assert token.current_epoch() == epoch + 1
+
+    # pendingProofs holds the latest proof, from epoch 2.
+    assert token.pendingProofs(miner)[0] == submitted[1]
+
+    # Claim the earlier epoch and check every emitted event.
+    receipt = token.claimReward(1, sender=miner)
+
+    reward_events = receipt.decode_logs(token.RewardClaimed)
+    assert len(reward_events) == 1
+    assert reward_events[0].miner == miner.address
+    assert reward_events[0].epoch == 1
+    assert reward_events[0].amount == token.INITIAL_REWARD()
+
+    mining_events = receipt.decode_logs(token.Mining)
+    assert len(mining_events) == 1
+    assert mining_events[0].miner == miner.address
+    assert mining_events[0].reward == token.INITIAL_REWARD()
+    assert [field.name for field in mining_events[0].abi.inputs] == ["miner", "reward"]
+    assert not hasattr(mining_events[0], "solution")
+
+    # No log in the claim transaction embeds either solution.
+    for log in receipt.logs:
+        assert submitted[0] not in log["data"]
+        assert submitted[1] not in log["data"]
+
 
 def test_cannot_claim_twice(token, miner):
     # Submit proof and wait for epoch transition
