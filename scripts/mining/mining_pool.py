@@ -13,6 +13,11 @@ from dataclasses import dataclass, asdict
 from collections import defaultdict
 import logging
 
+try:
+    from scripts.mining.keccak_collision import verify_solution
+except ImportError:  # allow running this file directly as a script
+    from keccak_collision import verify_solution
+
 @dataclass
 class Miner:
     """Individual miner in the pool"""
@@ -146,16 +151,10 @@ class DigitalGoldMiningPool:
             if len(solution_bytes) != 128:  # 4 * 32 bytes
                 return False
 
-            # Check solution meets share difficulty
+            # Check solution meets share difficulty using the on-chain verifier rule
             challenge_bytes = bytes.fromhex(work.challenge)
-            hash_input = challenge_bytes + solution_bytes[:32]
-            hash_result = hashlib.sha256(hash_input).digest()
-            bits = int.from_bytes(hash_result[-4:], 'big') & ((1 << self.share_difficulty) - 1)
-
-            # For shares, we use lower difficulty
-            share_target = (1 << self.share_difficulty) - 1
-            if bits > share_target:
-                self.logger.warning(f"🎯 Share difficulty not met: {bits} > {share_target}")
+            if not verify_solution(challenge_bytes, solution_bytes, self.share_difficulty):
+                self.logger.warning(f"🎯 Share difficulty not met ({self.share_difficulty} bits)")
                 return False
 
             # Check for duplicate shares
@@ -216,13 +215,8 @@ class DigitalGoldMiningPool:
             challenge_bytes = bytes.fromhex(work.challenge)
             solution_bytes = bytes.fromhex(share.solution)
 
-            # Verify against full difficulty
-            from scripts.generate_mining_solution import generate_mining_solution
-            from contracts.KeccakCollisionVerifier import verify_solution
-
-            # This would call the actual verifier contract
-            # For now, simplified check
-            return True  # Placeholder
+            # Verify against the work package's full difficulty
+            return verify_solution(challenge_bytes, solution_bytes, work.difficulty)
 
         except Exception as e:
             self.logger.error(f"💥 Block validation error: {e}")
