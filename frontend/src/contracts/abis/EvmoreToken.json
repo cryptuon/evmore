@@ -32,7 +32,7 @@
 
   "event Transfer(address indexed from, address indexed to, uint256 value)",
   "event Approval(address indexed owner, address indexed spender, uint256 value)",
-  "event Mining(address indexed miner, uint256 reward, bytes solution)",
+  "event Mining(address indexed miner, uint256 reward)",
   "event ProofSubmitted(address indexed miner, uint256 indexed epoch, bytes32 indexed solutionHash)",
   "event RewardClaimed(address indexed miner, uint256 indexed epoch, uint256 amount)",
   "event EpochTransition(uint256 indexed oldEpoch, uint256 indexed newEpoch, uint256 totalReward, uint256 minerCount)",
