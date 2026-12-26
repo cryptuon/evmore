@@ -20,4 +20,4 @@ Open a GitHub issue for bugs or questions that are not answered in the documenta
 
 ## Security
 
-Please do not post passwords, tokens, private keys or private data in public issues. Contact the maintainers privately through GitHub for security concerns.
+Please do not post passwords, tokens, private keys or private data in public issues. See [SECURITY.md](SECURITY.md) for when and how to report a vulnerability publicly or privately.
