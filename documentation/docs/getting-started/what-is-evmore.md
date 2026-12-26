@@ -1,6 +1,10 @@
 # What is EVMORE?
 
-EVMORE is **digital gold** - a cryptocurrency that replicates the economic properties of physical gold using blockchain technology and a revolutionary proof-of-work algorithm called KeccakCollision.
+> **Experimental project.** The contracts are unaudited and are not production-ready. There is no mainnet deployment yet, and older planning documents in this repository may describe a more finished state than the code currently supports.
+
+EVMORE is **digital gold** - a cryptocurrency that replicates the economic properties of physical gold using blockchain technology and an experimental proof-of-work algorithm called KeccakCollision.
+
+
 
 ## The Vision: True Digital Gold
 
@@ -30,7 +34,7 @@ This approach has key advantages:
 
 | Property | Traditional Mining | EVMORE Mining |
 |----------|-------------------|---------------|
-| Hardware | ASIC-dominated | GPU/CPU accessible |
+| Hardware | ASIC-dominated | CPU miner provided; no GPU miner yet |
 | Memory | Low requirements | Low at current difficulty (hardness not yet analysed, #6) |
 | Verification | Simple | Smart contract verified |
 | Fairness | Industrial advantage | Consumer hardware viable |
@@ -39,7 +43,7 @@ This approach has key advantages:
 
 The KeccakCollision algorithm requires significant memory bandwidth:
 - Prevents specialized ASIC hardware from dominating
-- Makes GPU and CPU mining competitive
+- The provided miner runs on CPU; there is no GPU miner yet
 - Ensures decentralized participation
 - Reduces energy waste compared to brute-force mining
 
