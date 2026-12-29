@@ -33,15 +33,15 @@ This approach has key advantages:
 | Property | Traditional Mining | EVMORE Mining |
 |----------|-------------------|---------------|
 | Hardware | ASIC-dominated | CPU miner provided; no GPU miner yet |
-| Memory | Low requirements | Low at current difficulty (hardness not yet analysed, #6) |
+| Memory | Low requirements | Low at current difficulty (hardness not yet analysed, [#6](https://github.com/cryptuon/evmore/issues/6)) |
 | Verification | Simple | Smart contract verified |
 | Fairness | Industrial advantage | Experimental; hardware claims not yet measured |
 
 ### Mining Hardware
 
-Mining currently uses the provided CPU miner. There is no GPU miner yet, and the memory hardness of the algorithm has not been analysed yet (see #6):
+Mining currently uses the provided CPU miner. There is no GPU miner yet, and the memory hardness of the algorithm has not been analysed yet (see [#6](https://github.com/cryptuon/evmore/issues/6)):
 - Memory use is low at the current difficulty
-- The provided miner runs on CPU; there is no GPU miner yet
+
 - Anyone can run the provided CPU miner to participate
 - Energy use has not been measured yet, so no comparison with brute-force mining is made here
 
@@ -135,7 +135,7 @@ EVMORE integrates with decentralized finance:
 ### Mining Income
 
 Earn EVMORE through computational work:
-- Use existing hardware (GPU/CPU)
+- Use the provided CPU miner; there is no GPU miner yet
 - Join mining pools for steady income
 - Solo mine for full block rewards
 - Participate in network security
@@ -160,7 +160,7 @@ Add digital gold to your portfolio:
 
 ### Built on Ethereum
 
-EVMORE is deployed on Ethereum, benefiting from:
+EVMORE is built for Ethereum and is not deployed yet. Once deployed, it would benefit from:
 - Established security and decentralization
 - Massive developer ecosystem
 - Wide wallet and exchange support
