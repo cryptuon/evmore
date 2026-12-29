@@ -35,15 +35,15 @@ This approach has key advantages:
 | Hardware | ASIC-dominated | CPU miner provided; no GPU miner yet |
 | Memory | Low requirements | Low at current difficulty (hardness not yet analysed, #6) |
 | Verification | Simple | Smart contract verified |
-| Fairness | Industrial advantage | Consumer hardware viable |
+| Fairness | Industrial advantage | Experimental; hardware claims not yet measured |
 
 ### Mining Hardware
 
 Mining currently uses the provided CPU miner. There is no GPU miner yet, and the memory hardness of the algorithm has not been analysed yet (see #6):
 - Memory use is low at the current difficulty
 - The provided miner runs on CPU; there is no GPU miner yet
-- Ensures decentralized participation
-- Reduces energy waste compared to brute-force mining
+- Anyone can run the provided CPU miner to participate
+- Energy use has not been measured yet, so no comparison with brute-force mining is made here
 
 ### On-Chain Verification
 
