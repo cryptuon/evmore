@@ -4,8 +4,6 @@
 
 EVMORE is **digital gold**: a cryptocurrency that replicates the economic properties of physical gold using blockchain technology and an experimental proof-of-work algorithm called KeccakCollision.
 
-
-
 ## The Vision: True Digital Gold
 
 For 5,000 years, gold has served as humanity's most trusted store of value. Its scarcity, durability, and the real effort required to extract it from the earth have made it the ultimate monetary asset. EVMORE brings these same properties to the digital world.
