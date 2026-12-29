@@ -41,7 +41,7 @@ This approach has key advantages:
 
 Mining currently uses the provided CPU miner. There is no GPU miner yet, and the memory hardness of the algorithm has not been analysed yet (see [#6](https://github.com/cryptuon/evmore/issues/6)):
 
-- - Memory use is low at the current difficulty
+- Memory use is low at the current difficulty
 
 - Anyone can run the provided CPU miner to participate
 - Energy use has not been measured yet, so no comparison with brute-force mining is made here
