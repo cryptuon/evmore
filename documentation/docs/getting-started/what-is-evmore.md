@@ -1,6 +1,8 @@
 # What is EVMORE?
 
-EVMORE is **digital gold** - a cryptocurrency that replicates the economic properties of physical gold using blockchain technology and a revolutionary proof-of-work algorithm called KeccakCollision.
+> **Experimental project.** The contracts are unaudited and have not had a production deployment. There is no mainnet deployment yet, and older planning documents in this repository may describe a more finished state than the code currently supports.
+
+EVMORE is **digital gold**: a cryptocurrency that replicates the economic properties of physical gold using blockchain technology and an experimental proof-of-work algorithm called KeccakCollision.
 
 ## The Vision: True Digital Gold
 
@@ -13,7 +15,7 @@ Traditional cryptocurrencies have limitations:
 - **Ethereum**: Moved to Proof-of-Stake, where the wealthy earn more by already having more
 - **Other tokens**: Often pre-mined, centralized, or without real scarcity
 
-EVMORE solves these problems by creating genuine digital scarcity through computational work that anyone can participate in.
+EVMORE aims to create digital scarcity through computational work that anyone can participate in.
 
 ## How EVMORE Works
 
@@ -30,18 +32,19 @@ This approach has key advantages:
 
 | Property | Traditional Mining | EVMORE Mining |
 |----------|-------------------|---------------|
-| Hardware | ASIC-dominated | GPU/CPU accessible |
-| Memory | Low requirements | Low at current difficulty (hardness not yet analysed, #6) |
+| Hardware | ASIC-dominated | CPU miner provided; no GPU miner yet |
+| Memory | Low requirements | Low at current difficulty (hardness not yet analysed, [#6](https://github.com/cryptuon/evmore/issues/6)) |
 | Verification | Simple | Smart contract verified |
-| Fairness | Industrial advantage | Consumer hardware viable |
+| Fairness | Industrial advantage | Experimental; hardware claims not yet measured |
 
-### Memory-Hard Design
+### Mining Hardware
 
-The KeccakCollision algorithm requires significant memory bandwidth:
-- Prevents specialized ASIC hardware from dominating
-- Makes GPU and CPU mining competitive
-- Ensures decentralized participation
-- Reduces energy waste compared to brute-force mining
+Mining currently uses the provided CPU miner. There is no GPU miner yet, and the memory hardness of the algorithm has not been analysed yet (see [#6](https://github.com/cryptuon/evmore/issues/6)):
+
+- Memory use is low at the current difficulty
+
+- Anyone can run the provided CPU miner to participate
+- Energy use has not been measured yet, so no comparison with brute-force mining is made here
 
 ### On-Chain Verification
 
@@ -70,8 +73,8 @@ Every mining solution is verified by smart contracts on-chain:
 |----------|---------|--------|
 | **Max Supply** | 21 million | 21 million |
 | **Halving Schedule** | Every ~4 years | Every ~4 years |
-| **Mining Algorithm** | SHA-256 (ASIC-dominated) | KeccakCollision (memory-hard) |
-| **Mining Accessibility** | Requires $10,000+ ASIC | Consumer GPU/CPU works |
+| **Mining Algorithm** | SHA-256 (ASIC-dominated) | KeccakCollision |
+| **Mining Accessibility** | Requires $10,000+ ASIC | CPU miner provided; no GPU miner yet |
 | **Smart Contracts** | Limited (Bitcoin Script) | Full ERC-20 + DeFi |
 | **Transaction Speed** | ~1 hour confirmation | Minutes (Ethereum speed) |
 | **Ecosystem** | Separate chain | Ethereum ecosystem access |
@@ -158,7 +161,7 @@ Add digital gold to your portfolio:
 
 ### Built on Ethereum
 
-EVMORE is deployed on Ethereum, benefiting from:
+EVMORE is built for Ethereum and is not deployed yet. Once deployed, it would benefit from:
 - Established security and decentralization
 - Massive developer ecosystem
 - Wide wallet and exchange support
