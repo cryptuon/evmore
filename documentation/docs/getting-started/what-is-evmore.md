@@ -1,8 +1,8 @@
 # What is EVMORE?
 
-> **Experimental project.** The contracts are unaudited and are not production-ready. There is no mainnet deployment yet, and older planning documents in this repository may describe a more finished state than the code currently supports.
+> **Experimental project.** The contracts are unaudited and have not had a production deployment. There is no mainnet deployment yet, and older planning documents in this repository may describe a more finished state than the code currently supports.
 
-EVMORE is **digital gold** - a cryptocurrency that replicates the economic properties of physical gold using blockchain technology and an experimental proof-of-work algorithm called KeccakCollision.
+EVMORE is **digital gold**: a cryptocurrency that replicates the economic properties of physical gold using blockchain technology and an experimental proof-of-work algorithm called KeccakCollision.
 
 
 
@@ -17,7 +17,7 @@ Traditional cryptocurrencies have limitations:
 - **Ethereum**: Moved to Proof-of-Stake, where the wealthy earn more by already having more
 - **Other tokens**: Often pre-mined, centralized, or without real scarcity
 
-EVMORE solves these problems by creating genuine digital scarcity through computational work that anyone can participate in.
+EVMORE aims to create digital scarcity through computational work that anyone can participate in.
 
 ## How EVMORE Works
 
@@ -39,10 +39,10 @@ This approach has key advantages:
 | Verification | Simple | Smart contract verified |
 | Fairness | Industrial advantage | Consumer hardware viable |
 
-### Memory-Hard Design
+### Mining Hardware
 
-The KeccakCollision algorithm requires significant memory bandwidth:
-- Prevents specialized ASIC hardware from dominating
+Mining currently uses the provided CPU miner. There is no GPU miner yet, and the memory hardness of the algorithm has not been analysed yet (see #6):
+- Memory use is low at the current difficulty
 - The provided miner runs on CPU; there is no GPU miner yet
 - Ensures decentralized participation
 - Reduces energy waste compared to brute-force mining
@@ -74,8 +74,8 @@ Every mining solution is verified by smart contracts on-chain:
 |----------|---------|--------|
 | **Max Supply** | 21 million | 21 million |
 | **Halving Schedule** | Every ~4 years | Every ~4 years |
-| **Mining Algorithm** | SHA-256 (ASIC-dominated) | KeccakCollision (memory-hard) |
-| **Mining Accessibility** | Requires $10,000+ ASIC | Consumer GPU/CPU works |
+| **Mining Algorithm** | SHA-256 (ASIC-dominated) | KeccakCollision |
+| **Mining Accessibility** | Requires $10,000+ ASIC | CPU miner provided; no GPU miner yet |
 | **Smart Contracts** | Limited (Bitcoin Script) | Full ERC-20 + DeFi |
 | **Transaction Speed** | ~1 hour confirmation | Minutes (Ethereum speed) |
 | **Ecosystem** | Separate chain | Ethereum ecosystem access |
