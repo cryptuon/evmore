@@ -1,6 +1,9 @@
 # Community Resources
 
-Connect with the EVMORE community, find help, and contribute to the project.
+Where to find the EVMORE community, get help and contribute.
+
+!!! info "Project status"
+    EVMORE is an experimental, open-source research project by Cryptuon Research contributors. There is no company behind it. The token is a testnet demo with no value and is not deployed to mainnet; any mainnet deployment would happen only by community consensus. There is no market for it, and these channels are not a place for price or trading talk.
 
 ---
 
@@ -14,64 +17,29 @@ The central hub for EVMORE development:
 - **Source code**: All smart contracts and scripts
 - **Issue tracker**: Report bugs and request features
 - **Pull requests**: Contribute code improvements
-- **Discussions**: Technical conversations
-- **Releases**: Official software versions
+- **Releases**: Tagged versions with notes from the changelog
 
 **How to use GitHub:**
-1. Star the repo to show support
-2. Watch for updates and releases
-3. Open issues for bugs or suggestions
-4. Fork and contribute via pull requests
+1. Watch the repository for updates and releases
+2. Open issues for bugs or suggestions
+3. Fork and contribute via pull requests
 
-### Discord
+### GitHub Discussions
 
-**Server**: EVMORE Community
+**URL**: [github.com/cryptuon/evmore/discussions](https://github.com/cryptuon/evmore/discussions)
 
-Discord is the main community hub for:
-- **Real-time chat**: Get quick answers
-- **Announcements**: Official updates
-- **Mining help**: Troubleshooting and tips
-- **Development**: Technical discussions
-- **Price talk**: Market discussions
-- **Off-topic**: General community chat
+Use Discussions for:
+- **Questions**: Setup, mining on a local network, contract behaviour
+- **Ideas**: Design proposals, for example for the open issues #1 to #4
+- **Show and tell**: Tools, benchmarks and write-ups you have built
 
-**Discord Channels:**
-| Channel | Purpose |
-|---------|---------|
-| #announcements | Official project updates |
-| #general | General community discussion |
-| #help | Get help with issues |
-| #mining | Mining setup and optimization |
-| #development | Technical development talk |
-| #trading | Price and trading discussion |
+There is no official Discord, Telegram or X account. Treat any channel claiming to be official EVMORE elsewhere with suspicion.
 
-**Discord Tips:**
-- Read the rules before posting
-- Search before asking common questions
-- Be respectful and helpful
-- Don't share private keys or seed phrases
+### Websites
 
-### Twitter/X
-
-**Handle**: @EVMOREGold
-
-Follow for:
-- News and announcements
-- Development updates
-- Community highlights
-- Industry commentary
-- Memes and fun content
-
-### Website
-
-**URL**: [Coming soon]
-
-Official information about EVMORE:
-- Project overview
-- Documentation links
-- Contract addresses
-- Team information
-- Roadmap
+- **Project site**: [evmore.cryptuon.com](https://evmore.cryptuon.com/)
+- **Documentation**: [docs.cryptuon.com/evmore](https://docs.cryptuon.com/evmore/) (you're here)
+- **Roadmap board**: [github.com/orgs/cryptuon/projects/1](https://github.com/orgs/cryptuon/projects/1)
 
 ---
 
@@ -81,24 +49,20 @@ Official information about EVMORE:
 
 Before asking for help, try these resources:
 
-1. **Documentation** (you're here!)
+1. **Documentation**
    - [FAQ](../getting-started/faq.md) - Common questions
    - [Troubleshooting](../getting-started/troubleshooting.md) - Problem solving
-   - [Mining Guide](../mining/mining-guide.md) - Mining help
+   - [Mining Guide](../mining/mining-guide.md) - Mining on a local network
 
 2. **Search existing discussions**
    - GitHub Issues - technical problems
-   - Discord search - community solutions
-
-3. **Block explorers**
-   - Etherscan for transaction details
-   - Verify contract addresses
+   - GitHub Discussions - community answers
 
 ### Getting Support
 
 **For general questions:**
 1. Check the FAQ first
-2. Ask in Discord #help channel
+2. Ask in GitHub Discussions
 3. Be specific about your issue
 
 **For technical bugs:**
@@ -108,12 +72,11 @@ Before asking for help, try these resources:
    - Clear description
    - Steps to reproduce
    - Error messages
-   - System information
+   - System information and the commit you tested
 
 **For security issues:**
-- Do NOT post publicly
-- DM trusted moderators on Discord
-- Email security contact (if available)
+
+EVMORE is pre-launch, so security findings are tracked in public issues by default (open an issue with the `security` label). If a finding must stay private, for example because it affects a deployment someone else runs, use GitHub's private vulnerability reporting or email contact@cryptuon.com. See [SECURITY.md](https://github.com/cryptuon/evmore/blob/main/SECURITY.md).
 
 ### What to Include When Asking for Help
 
@@ -122,7 +85,7 @@ Good help requests include:
 - [ ] What you expected to happen
 - [ ] What actually happened
 - [ ] Error messages (copy/paste, not screenshot)
-- [ ] Transaction hash (if applicable)
+- [ ] Transaction hash and network (if applicable)
 - [ ] Steps you've already tried
 
 ---
@@ -134,12 +97,12 @@ Good help requests include:
 | Area | How to Help |
 |------|-------------|
 | **Code** | Submit pull requests, fix bugs, add features |
+| **Security review** | Review the Vyper contracts and the open design issues (#1 to #4) |
 | **Documentation** | Improve guides, fix typos, add examples |
-| **Community** | Help others, answer questions, moderate |
-| **Mining** | Run miners, test software, optimize |
+| **Benchmarks** | Measure KeccakCollision's real cost (#6) |
 | **Testing** | Find bugs, test new releases |
-| **Marketing** | Create content, spread awareness |
-| **Design** | UI/UX improvements, graphics |
+| **Community** | Answer questions in Discussions |
+| **Design** | UI/UX improvements for the dashboard |
 | **Translation** | Translate docs to other languages |
 
 ### Contributing Code
@@ -157,6 +120,8 @@ Good help requests include:
 - Write clear commit messages
 - Include tests for new features
 - Update documentation if needed
+
+See [Contributing](../developers/contributing.md) and [CONTRIBUTING.md](https://github.com/cryptuon/evmore/blob/main/CONTRIBUTING.md).
 
 ### Contributing Documentation
 
@@ -184,6 +149,7 @@ Good help requests include:
 
 **Be honest:**
 - Don't spread misinformation
+- Don't make claims about price, returns or future value: the token has none
 - Acknowledge when you don't know
 - Correct mistakes promptly
 
@@ -209,28 +175,24 @@ Good help requests include:
 
 | Resource | Description |
 |----------|-------------|
-| [Mining Guide](../mining/mining-guide.md) | Complete mining guide |
-| [Hardware Guide](https://github.com/cryptuon/evmore/blob/main/docs/mining/hardware-efficiency-guide.md) | Hardware recommendations |
-| Mining Pool Docs | Pool-specific guides |
+| [Mining Guide](../mining/mining-guide.md) | Mining on a local network |
+| [Mining Algorithm](../mining/mining-algorithm.md) | How KeccakCollision works |
 
 ### For Developers
 
 | Resource | Description |
 |----------|-------------|
-| [Developer Docs](https://github.com/cryptuon/evmore/blob/main/docs/developers/README.md) | Technical documentation |
-| [Architecture](https://github.com/cryptuon/evmore/blob/main/docs/architecture/digital-gold-architecture.md) | System architecture |
+| [Developer Guide](../developers/getting-started.md) | Set up, test and deploy locally |
+| [Architecture](../architecture/overview.md) | System architecture |
+| [Contract Reference](../contracts/reference.md) | Contract functions and events |
 | [Smart Contracts](https://github.com/cryptuon/evmore/tree/main/contracts) | Contract source code |
 
 ### External Resources
 
-**Ethereum Basics:**
+**Ethereum and Vyper:**
 - [Ethereum.org](https://ethereum.org) - Official Ethereum docs
-- [Etherscan](https://etherscan.io) - Block explorer
-- [MetaMask Support](https://metamask.io/faqs/) - Wallet help
-
-**DeFi:**
-- [DeFi Pulse](https://defipulse.com) - DeFi analytics
-- [Uniswap Docs](https://docs.uniswap.org) - DEX documentation
+- [Vyper documentation](https://docs.vyperlang.org) - The contract language
+- [Ape Framework](https://docs.apeworx.io) - Testing and deployment tooling
 
 **Security:**
 - [Revoke.cash](https://revoke.cash) - Manage token approvals
@@ -240,58 +202,26 @@ Good help requests include:
 
 ## Stay Updated
 
-### Following Development
-
 **GitHub:**
 - Watch the repository
-- Star to show support
-- Check releases for updates
+- Check releases and the [CHANGELOG](https://github.com/cryptuon/evmore/blob/main/CHANGELOG.md)
+- Follow the [roadmap board](https://github.com/orgs/cryptuon/projects/1)
 
-**Discord:**
-- Enable notification for #announcements
-- Check pinned messages regularly
-
-**Twitter:**
-- Follow @EVMOREGold
-- Turn on notifications
-
-### Newsletter
-
-*Coming soon* - Subscribe for:
-- Weekly development updates
-- Mining tips and tricks
-- Community highlights
-- Market insights
+**Discussions:**
+- Subscribe to announcement threads
 
 ---
 
 ## Community Projects
 
-### Mining Software
+Community-built tools are welcome, for example:
+- Miners and benchmarks for KeccakCollision
+- Monitoring for local or testnet deployments
+- Educational content: tutorials, write-ups and translations
 
-Community-developed mining tools:
-- Optimized miners
-- Pool software
-- Monitoring dashboards
-- Mobile apps
+Projects listed here must not promote the token as an investment or claim it has value.
 
-### DeFi Integrations
-
-Community-built DeFi tools:
-- Yield optimizers
-- Portfolio trackers
-- Trading bots
-- Analytics dashboards
-
-### Educational Content
-
-Community-created learning materials:
-- Video tutorials
-- Blog posts
-- Infographics
-- Translations
-
-*Want your project listed? Submit a PR or ask in Discord!*
+*Want your project listed? Submit a PR or open a Discussion.*
 
 ---
 
@@ -299,21 +229,20 @@ Community-created learning materials:
 
 ### Official Verification
 
-Always verify you're using official resources:
+There is no official EVMORE deployment on any mainnet. Anyone offering EVMORE for sale, airdrops or "presale" access is running a scam.
 
 | Type | How to Verify |
 |------|---------------|
-| Contract address | Check official docs, multiple sources |
-| Website | Use bookmarks, check SSL |
-| Discord | Verify server info, watch for imposters |
-| Social media | Check follower counts, verification |
+| Contract address | Only the GitHub repository and these docs are authoritative; today there is no public deployment |
+| Website | Use the links on this page, check the URL |
+| Social media | There are no official EVMORE social accounts |
 
 ### Common Scams to Avoid
 
 1. **Fake support** - Real support never DMs first
-2. **Giveaway scams** - "Send 1 ETH, get 2 back" is always fake
-3. **Phishing sites** - Always verify URLs
-4. **Fake tokens** - Don't interact with unknown tokens
+2. **Fake tokens and presales** - EVMORE is not sold or distributed by anyone
+3. **Giveaway scams** - "Send 1 ETH, get 2 back" is always fake
+4. **Phishing sites** - Always verify URLs
 5. **Impersonators** - Verify usernames exactly
 
 ### Reporting Scams
@@ -321,7 +250,7 @@ Always verify you're using official resources:
 If you encounter a scam:
 1. Don't engage
 2. Screenshot evidence
-3. Report to moderators
+3. Report it in a GitHub issue or Discussion
 4. Warn the community
 
 ---
@@ -330,11 +259,11 @@ If you encounter a scam:
 
 EVMORE is built by the community:
 
-### Core Contributors
+### Contributors
 - Smart contract developers
 - Mining software authors
 - Documentation writers
-- Community moderators
+- Reviewers
 
 ### Special Thanks
 - Ethereum Foundation
@@ -349,11 +278,10 @@ EVMORE is built by the community:
 | Resource | Link |
 |----------|------|
 | GitHub | [cryptuon/evmore](https://github.com/cryptuon/evmore) |
-| Discord | [Join Server](#) |
-| Twitter | [@EVMOREGold](#) |
-| Etherscan | [Contract Address](#) |
+| Discussions | [cryptuon/evmore/discussions](https://github.com/cryptuon/evmore/discussions) |
+| Project site | [evmore.cryptuon.com](https://evmore.cryptuon.com/) |
 | Documentation | You're here! |
 
 ---
 
-*EVMORE is a community-driven project. Your participation makes it stronger.*
+*EVMORE is a community-driven research project. Your participation makes it stronger.*

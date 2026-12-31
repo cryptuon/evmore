@@ -288,7 +288,7 @@ def verify_solution(challenge: bytes32, solution: Bytes[128], difficulty: uint25
 
 ### Roadmap and production viability
 
-The honest challenge with a mineable ERC-20 on Ethereum L1 is that **mining and claiming rewards cost gas**: at L1 prices, the per-block transaction cost can dwarf the economic meaning of the reward, which makes mainnet PoW mining largely impractical. [ROADMAP.md](ROADMAP.md) treats this head-on, including a **Cheapest path to production** analysis of deploying and mining on the cheapest viable EVM L2 (e.g. Base or Arbitrum), plus what production would actually require: a Vyper audit of the token contract, reference miner tooling, difficulty/retarget tuning, block-explorer source verification, and liquidity/listing considerations. No return or price claims, just the engineering and economic realities.
+The honest challenge with a mineable ERC-20 on Ethereum L1 is that **mining and claiming rewards cost gas**: at L1 prices, the per-block transaction cost dominates everything else, which makes L1 PoW mining largely impractical. [ROADMAP.md](ROADMAP.md) treats this head-on, including a **Cheapest path to production** analysis of the cheapest viable EVM L2 (e.g. Base or Arbitrum), plus what any production launch would require first: a Vyper audit of the token contract, reference miner tooling, difficulty/retarget tuning, block-explorer source verification and a neutral owner role. Going beyond testnet at all would need community consensus. No return or price claims, just the engineering realities.
 
 ### Documentation
 

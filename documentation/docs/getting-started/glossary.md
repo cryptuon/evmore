@@ -1,63 +1,57 @@
 # Glossary
 
-A comprehensive dictionary of terms used in EVMORE and cryptocurrency.
+Terms used in EVMORE and in general blockchain development.
+
+!!! note "Token status"
+    EVMORE is a testnet research demo. It is not deployed to mainnet and has no value. Any mainnet deployment would happen only by community consensus.
 
 ---
 
 ## A
 
 ### Address
-A unique identifier (starting with 0x on Ethereum) where cryptocurrency can be sent. Like an email address for crypto. Example: `0x742d35Cc6634C0532925a3b844Bc9e7595f9b1E9`
+A unique identifier (starting with 0x on EVM chains) for an account or contract. Example: `0x742d35Cc6634C0532925a3b844Bc9e7595f9b1E9`
 
 ### ASIC (Application-Specific Integrated Circuit)
-Specialized hardware designed for a single purpose, like Bitcoin mining. EVMORE's algorithm is designed to resist ASIC dominance.
-
-### APY (Annual Percentage Yield)
-The real rate of return earned on an investment over a year, including compound interest.
+Specialized hardware designed for a single purpose, like Bitcoin mining. Whether KeccakCollision resists ASICs has not been analysed ([#6](https://github.com/cryptuon/evmore/issues/6)).
 
 ---
 
 ## B
 
 ### Block
-A bundle of transactions that are confirmed together on the blockchain. EVMORE targets one block every 10 minutes.
+A bundle of transactions confirmed together on a blockchain. In EVMORE, a "mined block" is one reward period of the token contract (an epoch transition), at least 10 minutes apart.
 
 ### Block Explorer
-A website that allows you to view all transactions, blocks, and addresses on a blockchain. Etherscan is the most popular for Ethereum.
+A website that shows transactions, blocks and addresses on a blockchain. Etherscan is the most widely used for Ethereum.
 
 ### Block Reward
-The amount of new tokens created and given to miners for successfully mining a block. Currently 50 EVMORE.
+The number of new tokens minted for a mined block. In EVMORE it starts at 50 EVMORE and halves every 210,000 mined blocks. On a test network these tokens have no value.
 
 ### Blockchain
-A distributed digital ledger that records all transactions across a network of computers. Immutable and transparent.
+A distributed ledger that records transactions across a network of computers.
 
 ### Bridge
-A protocol that allows tokens to move between different blockchains. EVMORE will have bridges to Polygon and other chains.
+A protocol that moves tokens between blockchains. EVMORE's bridge contracts are on the roadmap only and are not deployed.
 
 ---
 
 ## C
 
 ### Challenge
-In EVMORE mining, the puzzle that miners must solve. Derived from blockchain data and changes each epoch.
+In EVMORE mining, the puzzle that miners must solve. It is stored in the contract as `currentChallenge` and changes each epoch.
 
 ### Collision
-In cryptography, when two different inputs produce the same output. EVMORE mining requires finding collision patterns.
-
-### Cold Wallet
-A wallet that is not connected to the internet, providing maximum security. Hardware wallets are cold wallets.
+In cryptography, when two different inputs produce the same output. EVMORE mining requires a partial collision: four values whose hashes match on the lowest `difficulty` bits.
 
 ### Consensus
-The mechanism by which a blockchain network agrees on the current state. EVMORE uses proof-of-work consensus.
+The mechanism by which a blockchain network agrees on its state. EVMORE is not a chain; it is a token contract that issues supply through proof-of-work proofs on an existing EVM chain.
 
 ### Contract Address
-The unique address where a smart contract is deployed. EVMORE's token has a contract address on Ethereum.
-
-### Cryptocurrency
-Digital or virtual currency secured by cryptography. EVMORE is a cryptocurrency.
+The address where a smart contract is deployed. EVMORE has no official contract address; use the one from your own local deployment.
 
 ### Custody
-Control over cryptocurrency. Self-custody means you hold your own keys; custodial means a third party holds them.
+Control over keys. Self-custody means you hold your own keys; custodial means a third party holds them.
 
 ---
 
@@ -66,46 +60,31 @@ Control over cryptocurrency. Self-custody means you hold your own keys; custodia
 ### dApp (Decentralized Application)
 An application built on a blockchain that operates without central control.
 
-### Decentralization
-Distribution of control away from a central authority. EVMORE is decentralized through mining.
-
-### DeFi (Decentralized Finance)
-Financial services built on blockchain without traditional intermediaries. Includes lending, trading, and more.
-
-### DEX (Decentralized Exchange)
-A cryptocurrency exchange that operates without a central authority. Examples: Uniswap, Sushiswap.
-
 ### Difficulty
-A measure of how hard it is to mine a block. EVMORE adjusts difficulty to maintain 10-minute block times.
-
-### Digital Gold
-A term for cryptocurrencies designed to function as a store of value, like physical gold. EVMORE is designed as digital gold.
+The number of low hash bits that must match in a KeccakCollision solution. It starts at 8 bits. Today it can only stay at that level or fall, not rise ([#4](https://github.com/cryptuon/evmore/issues/4)).
 
 ---
 
 ## E
 
 ### Epoch
-In EVMORE, a time period during which mining occurs. Rewards are distributed at the end of each epoch.
+In EVMORE, a mining period. Up to 100 addresses can submit proofs, and each contributor claims an equal share of the reward after the epoch closes.
 
 ### ERC-20
-A technical standard for tokens on Ethereum. EVMORE is an ERC-20 token.
+A technical standard for tokens on Ethereum and other EVM chains. EVMORE is an ERC-20 token.
 
 ### Ethereum
-A blockchain platform that supports smart contracts. EVMORE is deployed on Ethereum.
+A blockchain platform that supports smart contracts. EVMORE targets EVM chains such as Ethereum and its L2s, but is deployed only on local development networks today.
 
 ### ETH (Ether)
-The native cryptocurrency of Ethereum, used to pay for transactions.
+The native asset of Ethereum, used to pay for transactions.
 
 ---
 
 ## F
 
 ### Fair Launch
-A token launch with no premine, no ICO, and equal opportunity for all participants. EVMORE has a fair launch.
-
-### Fiat
-Government-issued currency not backed by a commodity. Examples: USD, EUR, GBP.
+A token launch with no premine, no ICO and equal opportunity for all participants. EVMORE is designed as a fair launch, but until ownership is renounced the owner can mint through the bridge hooks ([#2](https://github.com/cryptuon/evmore/issues/2)).
 
 ### Fork
 A change to a blockchain's protocol. Can be "hard" (not backward compatible) or "soft" (backward compatible).
@@ -115,13 +94,13 @@ A change to a blockchain's protocol. Can be "hard" (not backward compatible) or 
 ## G
 
 ### Gas
-The unit measuring computational effort on Ethereum. You pay gas fees (in ETH) for transactions.
+The unit measuring computational effort on EVM chains. Transactions pay gas fees in the chain's native asset.
 
 ### Gas Limit
-The maximum amount of gas you're willing to spend on a transaction.
+The maximum amount of gas a transaction may use.
 
 ### Gas Price
-The amount of ETH you pay per unit of gas. Higher gas price = faster confirmation.
+The amount of the native asset paid per unit of gas.
 
 ### Genesis Block
 The first block of a blockchain.
@@ -131,98 +110,77 @@ The first block of a blockchain.
 ## H
 
 ### Halving
-An event where the block reward is cut in half. EVMORE halves every 210,000 blocks (~4 years).
+An event where the block reward is cut in half. EVMORE halves every 210,000 mined blocks, which takes at least about 4 years because blocks are at least 10 minutes apart.
 
 ### Hardware Wallet
-A physical device that stores cryptocurrency keys offline. Examples: Ledger, Trezor.
+A physical device that stores keys offline. Examples: Ledger, Trezor.
 
 ### Hash
-The output of a cryptographic hash function. A fixed-size string that uniquely represents input data.
+The output of a cryptographic hash function: a fixed-size value derived from the input data.
 
 ### Hashrate
-The speed at which a miner can compute hashes. Measured in hashes per second (H/s).
-
-### HODL
-Slang for "hold" - the strategy of holding cryptocurrency long-term regardless of price movements.
+The speed at which a miner computes hashes, measured in hashes per second (H/s).
 
 ### Hot Wallet
-A wallet connected to the internet. More convenient but less secure than cold wallets.
+A wallet connected to the internet. More convenient but less secure than offline storage.
 
 ---
 
 ## I
 
 ### ICO (Initial Coin Offering)
-A fundraising method where new tokens are sold to early investors. EVMORE had no ICO.
+A fundraising method where new tokens are sold before or at launch. EVMORE has no ICO, presale or sale of any kind.
 
 ### Immutable
 Cannot be changed. Blockchain transactions are immutable once confirmed.
-
-### Impermanent Loss
-The temporary loss of value when providing liquidity to a DEX, compared to simply holding the assets.
 
 ---
 
 ## K
 
 ### Keccak
-The cryptographic hash function family that includes SHA-3. EVMORE uses Keccak in its mining algorithm.
+The cryptographic hash function family standardised as SHA-3. EVMORE uses Keccak-256 in its mining puzzle.
 
 ### KeccakCollision
-EVMORE's unique mining algorithm that requires finding collision patterns in Keccak hashes.
-
-### KYC (Know Your Customer)
-Identity verification required by some exchanges and services.
+EVMORE's mining puzzle: four strictly ascending 32-byte values whose `keccak256(challenge ‖ value)` match on the lowest `difficulty` bits, checked on-chain by `KeccakCollisionVerifier.vy`.
 
 ---
 
 ## L
 
 ### Layer 1 (L1)
-The base blockchain layer. Ethereum is Layer 1; EVMORE runs on Ethereum L1.
+The base blockchain layer, such as Ethereum. Gas on Ethereum L1 makes proof-of-work mining of an ERC-20 impractical.
 
 ### Layer 2 (L2)
-Scaling solutions built on top of Layer 1. Examples: Polygon, Arbitrum.
-
-### Liquidity
-The ease with which an asset can be bought or sold without affecting its price.
-
-### Liquidity Pool
-A collection of funds locked in a smart contract, used for decentralized trading.
-
-### LP (Liquidity Provider)
-Someone who deposits funds into a liquidity pool.
+Scaling networks built on top of a Layer 1. Examples: Arbitrum, Base. A public L2 testnet deployment of EVMORE is planned ([#25](https://github.com/cryptuon/evmore/issues/25)).
 
 ---
 
 ## M
 
 ### Mainnet
-The main, production blockchain network. Opposite of testnet.
-
-### Market Cap
-Total value of a cryptocurrency, calculated as price × circulating supply.
+The production network of a blockchain, as opposed to a testnet. EVMORE is not on any mainnet. A mainnet deployment would happen only by community consensus.
 
 ### Memory-Hard
-An algorithm that requires significant RAM, making it resistant to specialized hardware. EVMORE's algorithm is memory-hard.
+An algorithm that requires significant memory, which can make specialized hardware less effective. KeccakCollision has not been shown to be memory-hard ([#6](https://github.com/cryptuon/evmore/issues/6)).
 
 ### Mempool
-The waiting area for unconfirmed transactions before they're included in a block.
+The waiting area for unconfirmed transactions before they are included in a block. Pending EVMORE proofs in the mempool can currently be front-run ([#1](https://github.com/cryptuon/evmore/issues/1)).
 
 ### MetaMask
-A popular Ethereum wallet browser extension and mobile app.
+A widely used Ethereum wallet, available as a browser extension and mobile app.
 
 ### Miner
-Someone who uses computational power to validate transactions and create new blocks.
+Someone who searches for valid proof-of-work solutions and submits them.
 
 ### Mining
-The process of using computational power to validate transactions and earn cryptocurrency rewards.
+In EVMORE, searching off-chain for a KeccakCollision solution and submitting it to the token contract, which mints test tokens as the reward.
 
 ### Mining Pool
-A group of miners who combine their computing power and share rewards.
+A group of miners who combine their computing power and share rewards. EVMORE's reference pool is still in progress ([#16](https://github.com/cryptuon/evmore/issues/16)).
 
 ### Minting
-Creating new tokens. In EVMORE, minting happens through mining.
+Creating new tokens. In EVMORE, minting happens through `claimReward` after mining, plus the owner's bridge hooks until ownership is renounced.
 
 ---
 
@@ -235,14 +193,14 @@ The collection of computers (nodes) running blockchain software.
 A computer that participates in a blockchain network by storing and validating data.
 
 ### Nonce
-A number used once. In mining, the nonce is varied to find valid solutions.
+A number used once. In mining, candidate values are varied to find a valid solution.
 
 ---
 
 ## O
 
 ### On-Chain
-Transactions or data recorded directly on the blockchain.
+Data or logic recorded and executed directly on the blockchain.
 
 ### Oracle
 A service that provides external data to smart contracts.
@@ -252,29 +210,29 @@ A service that provides external data to smart contracts.
 ## P
 
 ### Private Key
-A secret number that allows you to spend your cryptocurrency. Never share your private key.
+A secret number that controls an account. Never share your private key.
 
 ### Proof-of-Stake (PoS)
-A consensus mechanism where validators are chosen based on their token holdings.
+A consensus mechanism where validators are chosen based on their stake.
 
 ### Proof-of-Work (PoW)
-A consensus mechanism requiring computational effort to validate transactions. EVMORE uses PoW.
+A mechanism that requires computational effort. EVMORE uses proof-of-work to decide who may mint new tokens.
 
 ### Protocol
-The rules governing how a blockchain network operates.
+The rules governing how a system operates.
 
 ### Public Key
-A cryptographic key that can be shared publicly. Your address is derived from your public key.
+A cryptographic key that can be shared publicly. An address is derived from a public key.
 
 ---
 
 ## R
 
 ### Recovery Phrase (Seed Phrase)
-A series of 12-24 words that can restore your wallet. Keep this secret and secure.
+A series of 12-24 words that can restore a wallet. Keep it secret, and never use a real one in a test setup.
 
 ### Reentrancy
-A type of smart contract vulnerability. EVMORE contracts have reentrancy protection.
+A type of smart contract vulnerability. EVMORE has a reentrancy lock on `claimReward` and `withdraw`.
 
 ### RPC (Remote Procedure Call)
 A protocol for communicating with blockchain nodes.
@@ -283,49 +241,33 @@ A protocol for communicating with blockchain nodes.
 
 ## S
 
-### Satoshi
-The smallest unit of Bitcoin (0.00000001 BTC). Named after Bitcoin's creator.
-
 ### Scarcity
-Limited availability. EVMORE has a maximum supply of 21 million, creating digital scarcity.
+Limited supply. EVMORE has a hard cap of 21 million tokens. A supply cap does not give a token value.
 
 ### Smart Contract
-Self-executing code stored on a blockchain. EVMORE is implemented as smart contracts.
-
-### Slippage
-The difference between expected price and execution price in a trade.
+Code stored and executed on a blockchain. EVMORE is implemented as Vyper smart contracts.
 
 ### Staking
-Locking up tokens to earn rewards. Different from EVMORE's proof-of-work mining.
+Locking up tokens in a proof-of-stake system. EVMORE has no staking.
 
 ### Supply
-The total amount of a cryptocurrency in existence. EVMORE has a maximum supply of 21 million.
+The total amount of a token in existence. EVMORE has a maximum supply of 21 million.
 
 ---
 
 ## T
 
 ### Testnet
-A blockchain network for testing, using tokens with no real value.
+A blockchain network for testing, using tokens with no value. EVMORE runs only on local development networks today.
 
 ### Token
-A cryptocurrency that runs on another blockchain. EVMORE is an ERC-20 token on Ethereum.
-
-### Total Value Locked (TVL)
-The total value of assets deposited in a DeFi protocol.
+An asset implemented by a smart contract on another blockchain. EVMORE is an ERC-20 token.
 
 ### Transaction
-A transfer of value on a blockchain.
+A state change submitted to a blockchain, such as a transfer or a mining proof.
 
 ### Transaction Fee
-The cost paid to process a blockchain transaction. On Ethereum, this is the gas fee.
-
----
-
-## U
-
-### Utility Token
-A token that provides access to a service or functionality.
+The cost paid to process a transaction. On EVM chains this is the gas fee.
 
 ---
 
@@ -334,50 +276,34 @@ A token that provides access to a service or functionality.
 ### Validator
 In proof-of-stake systems, a participant who validates transactions.
 
-### Volatility
-The degree of price variation over time. Cryptocurrencies typically have high volatility.
-
 ### Vyper
-A Python-like smart contract programming language focused on security. EVMORE contracts are written in Vyper.
+A Python-like smart contract language focused on security. EVMORE's contracts are written in Vyper.
 
 ---
 
 ## W
 
 ### Wallet
-Software or hardware that stores your cryptocurrency keys and allows you to send/receive funds.
+Software or hardware that stores keys and signs transactions.
 
 ### Wei
 The smallest unit of ETH (0.000000000000000001 ETH).
 
-### Whale
-Someone who holds a large amount of cryptocurrency.
-
 ### Whitepaper
-A document explaining a cryptocurrency project's technology and goals.
+A document explaining a project's design. EVMORE's whitepaper is an early draft; where it differs from the code or the README, the code and README are correct.
 
 ### Wrapped Token
-A token that represents another cryptocurrency on a different blockchain.
-
----
-
-## Y
-
-### Yield
-Returns earned on a cryptocurrency investment, often through DeFi protocols.
-
-### Yield Farming
-The practice of moving funds between DeFi protocols to maximize returns.
+A token that represents another asset on a different blockchain. EVMORE's wrapped-token contracts are roadmap only.
 
 ---
 
 ## Numbers
 
 ### 51% Attack
-An attack where someone controls more than half of a network's mining power, allowing them to manipulate transactions.
+An attack where someone controls more than half of a network's mining power. In EVMORE, a miner with most of the hashrate could claim most newly mined supply.
 
 ### 21 Million
-The maximum supply of EVMORE tokens, matching Bitcoin's supply cap.
+The maximum supply of EVMORE tokens, the same cap as Bitcoin.
 
 ---
 
@@ -385,9 +311,9 @@ The maximum supply of EVMORE tokens, matching Bitcoin's supply cap.
 
 ### Common Units
 
-| Unit | Value |
-|------|-------|
-| 1 EVMORE | 10^18 wei |
+| Unit | Amount |
+|------|--------|
+| 1 EVMORE | 10^18 base units |
 | 1 ETH | 10^18 wei |
 | 1 Gwei | 10^9 wei |
 
@@ -395,16 +321,12 @@ The maximum supply of EVMORE tokens, matching Bitcoin's supply cap.
 
 | Abbreviation | Meaning |
 |--------------|---------|
-| APY | Annual Percentage Yield |
-| CEX | Centralized Exchange |
-| DEX | Decentralized Exchange |
-| DeFi | Decentralized Finance |
-| DYOR | Do Your Own Research |
-| FOMO | Fear Of Missing Out |
-| FUD | Fear, Uncertainty, Doubt |
+| EVM | Ethereum Virtual Machine |
 | H/s | Hashes per second |
-| LP | Liquidity Provider |
-| TVL | Total Value Locked |
+| L1 / L2 | Layer 1 / Layer 2 |
+| PoS | Proof-of-Stake |
+| PoW | Proof-of-Work |
+| RPC | Remote Procedure Call |
 
 ---
 

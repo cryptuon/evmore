@@ -1,6 +1,9 @@
 # Staged Deployment
 
-EVMORE uses a self-funding 4-stage deployment model. Each stage is activated when the treasury accumulates enough EVMORE through mining, meaning the project bootstraps itself with zero external funding beyond the initial deployment cost.
+This page describes the staged deployment model from EVMORE's original design: a single-chain launch, then bridges, then federated multi-chain mining. It is a design document, not a schedule.
+
+!!! warning "Nothing here is scheduled"
+    Today EVMORE runs only on local development networks. The next step is a public L2 testnet with verified source ([#25](https://github.com/cryptuon/evmore/issues/25)), after the mining design fixes in milestone M0.5 (#1 to #6). The token is a testnet demo with no value. Any mainnet deployment, and any later stage below, would happen only by community consensus. The original design tied stages to a "treasury" balance; the contracts have no treasury, and EVMORE has no premine or team allocation to fund one, so those triggers are not part of the plan.
 
 ---
 
@@ -8,21 +11,21 @@ EVMORE uses a self-funding 4-stage deployment model. Each stage is activated whe
 
 ```mermaid
 graph LR
-    S1["Stage 1<br/><b>Ethereum Launch</b><br/>Cost: ~$500<br/>Trigger: Deploy"]
-    S2["Stage 2<br/><b>Polygon Bridge</b><br/>Cost: ~500 EVMORE<br/>Trigger: 1K treasury"]
-    S3["Stage 3<br/><b>Multi-Chain</b><br/>Cost: ~3K EVMORE<br/>Trigger: 10K treasury"]
-    S4["Stage 4<br/><b>Federated Mining</b><br/>Cost: ~25K EVMORE<br/>Trigger: 100K treasury"]
+    S1["Stage 1<br/><b>Single-chain token</b><br/>Verifier + token"]
+    S2["Stage 2<br/><b>Two-chain bridge</b><br/>Manual operator"]
+    S3["Stage 3<br/><b>Multi-chain bridge</b><br/>Multi-sig validators"]
+    S4["Stage 4<br/><b>Federated mining</b><br/>Shared challenge"]
 
-    S1 -->|"Treasury reaches 1,000 EVMORE"| S2
-    S2 -->|"Treasury reaches 10,000 EVMORE"| S3
-    S3 -->|"Treasury reaches 100,000 EVMORE"| S4
+    S1 -->|"community decision"| S2
+    S2 -->|"community decision"| S3
+    S3 -->|"community decision"| S4
 ```
 
 ---
 
-## Stage 1: Ethereum Launch
+## Stage 1: Single-chain token
 
-**Trigger:** Initial deployment (~$500 in ETH for gas)
+**Status:** works on a local network; public L2 testnet planned (#25). The original design targeted Ethereum L1, but L1 gas makes on-chain mining impractical (see [ROADMAP.md](https://github.com/cryptuon/evmore/blob/main/ROADMAP.md)).
 
 **What's deployed:**
 
@@ -31,69 +34,69 @@ graph LR
 
 **Capabilities:**
 
-- Full ERC-20 token with mining
-- Solo and pool mining on Ethereum
+- ERC-20 token with mining
+- Solo mining (pool share validation is broken, [#16](https://github.com/cryptuon/evmore/issues/16))
 - Epoch-based reward distribution
-- Difficulty adjustment
-- Bridge hooks (dormant, ready for Stage 2)
+- Difficulty adjustment (can currently only fall, [#4](https://github.com/cryptuon/evmore/issues/4))
+- Bridge hooks (dormant until the owner enables them, [#2](https://github.com/cryptuon/evmore/issues/2))
 
-**Economics:**
+**Protocol parameters:**
 
 | Metric | Value |
 |--------|-------|
-| Deployment gas | ~2M gas (~$120 at 30 gwei) |
-| Mining reward | 50 EVMORE per epoch |
+| Deployment gas | ~2M gas |
+| Block reward | 50 tokens, halving every 210,000 blocks |
 | Target block time | 10 minutes |
-| Daily supply | ~7,200 EVMORE |
+| Issuance at target rate | ~7,200 tokens per day in the first era |
 
 ---
 
-## Stage 2: Polygon Bridge
+## Stage 2: Two-chain bridge
 
-**Trigger:** Treasury accumulates 1,000 EVMORE
+**Status:** contracts exist in `contracts/bridges/`; not deployed or audited.
 
-**What's deployed:**
+**What would be deployed:**
 
-- `EVMOREBridgeStage2.vy` -- Manual processing bridge on Ethereum
-- `wEVMOREPolygon.vy` -- Wrapped EVMORE token on Polygon
+- `EVMOREBridgeStage2.vy` -- Manual processing bridge on the main chain
+- `wEVMOREPolygon.vy` -- Wrapped token on Polygon
 
 **Capabilities:**
 
-- Ethereum to Polygon bridging (and back)
+- Bridging between two chains (and back)
 - Manual bridge operator processing
 - Conservative limits for safety
 
-**Bridge parameters:**
+**Bridge parameters (design values):**
 
 | Parameter | Value |
 |-----------|-------|
-| Minimum bridge amount | 1 EVMORE |
-| Maximum bridge amount | 10,000 EVMORE |
+| Minimum bridge amount | 1 token |
+| Maximum bridge amount | 10,000 tokens |
 | Processing | Manual operator |
 | Withdrawal delay | 1 hour |
-| Fee | 0.1% |
+| Bridge fee | 0.1% |
 
 ---
 
-## Stage 3: Multi-Chain Expansion
+## Stage 3: Multi-chain bridge
 
-**Trigger:** Treasury accumulates 10,000 EVMORE
+**Status:** contract exists (`EVMOREBridge.vy`); not deployed or audited.
 
-**What's deployed:**
+**What would be deployed:**
 
 - `EVMOREBridge.vy` -- Automated multi-chain bridge with multi-sig validation
 
-**New chains:**
+**Configured chains (design values):**
 
 | Chain | Fee | Daily Limit |
 |-------|-----|-------------|
-| Polygon | 0.1% | 1,000,000 EVMORE |
-| Arbitrum | 0.15% | 1,000,000 EVMORE |
-| Base | 0.2% | 500,000 EVMORE |
-| Optimism | 0.25% | 500,000 EVMORE |
-| Avalanche | 0.3% | 250,000 EVMORE |
+| Polygon | 0.1% | 1,000,000 tokens |
+| Arbitrum | 0.15% | 1,000,000 tokens |
+| Base | 0.2% | 500,000 tokens |
+| Optimism | 0.25% | 500,000 tokens |
+| Avalanche | 0.3% | 250,000 tokens |
 
-**Security upgrades:**
+**Security design:**
 
 - Multi-signature validation (minimum 3 validators, up to 20)
 - Automated processing
@@ -102,18 +105,18 @@ graph LR
 
 ---
 
-## Stage 4: Federated Mining
+## Stage 4: Federated mining
 
-**Trigger:** Treasury accumulates 100,000 EVMORE
+**Status:** research design only; no contracts.
 
-**What's deployed:**
+**What would be deployed:**
 
 - Cross-chain oracle network
 - Federated mining coordinator contracts on each chain
 
 **Capabilities:**
 
-- Mine EVMORE natively on any supported chain
+- Mining natively on any supported chain
 - Unified challenge across all chains
 - Global difficulty adjustment based on combined hash rate
 - Cross-chain solution uniqueness enforcement
@@ -123,53 +126,54 @@ graph LR
 graph TB
     ORACLE["Cross-Chain Oracle<br/>Global challenge + difficulty"]
 
-    subgraph Ethereum
-        ETH_MINE["Ethereum Mining Contract"]
-        ETH_TOKEN["EvmoreToken (7M allocation)"]
+    subgraph ChainA["Chain A"]
+        A_MINE["Mining Contract"]
+        A_TOKEN["EvmoreToken"]
     end
 
-    subgraph Polygon
-        POLY_MINE["Polygon Mining Contract"]
-        POLY_TOKEN["wEVMORE Polygon"]
+    subgraph ChainB["Chain B"]
+        B_MINE["Mining Contract"]
+        B_TOKEN["Wrapped token"]
     end
 
-    subgraph Arbitrum
-        ARB_MINE["Arbitrum Mining Contract"]
-        ARB_TOKEN["wEVMORE Arbitrum"]
+    subgraph ChainC["Chain C"]
+        C_MINE["Mining Contract"]
+        C_TOKEN["Wrapped token"]
     end
 
-    ORACLE <-->|"Challenge sync"| ETH_MINE
-    ORACLE <-->|"Challenge sync"| POLY_MINE
-    ORACLE <-->|"Challenge sync"| ARB_MINE
-    ETH_MINE <--> ETH_TOKEN
-    POLY_MINE <--> POLY_TOKEN
-    ARB_MINE <--> ARB_TOKEN
+    ORACLE <-->|"Challenge sync"| A_MINE
+    ORACLE <-->|"Challenge sync"| B_MINE
+    ORACLE <-->|"Challenge sync"| C_MINE
+    A_MINE <--> A_TOKEN
+    B_MINE <--> B_TOKEN
+    C_MINE <--> C_TOKEN
 ```
+
+See [Federated Mining](federated-mining.md) for the open problems.
 
 ---
 
 ## Migration Process
 
-Stage transitions are managed by the `migration_manager.py` script, which:
+`scripts/migration_manager.py` sketches how a stage transition would be scripted:
 
-1. Checks the current treasury balance against the next stage threshold
-2. Deploys the new contracts for the target stage
-3. Activates bridge hooks on the token contract (Stage 2+)
-4. Verifies the deployment
-5. Updates configuration
+1. Deploy the new contracts for the target stage
+2. Activate bridge hooks on the token contract (Stage 2+)
+3. Verify the deployment
+4. Update configuration
 
-All migrations are **zero-downtime** -- mining continues uninterrupted while new capabilities are added.
+The script still contains the original treasury thresholds; they are not used as triggers. Activating bridge hooks is an owner power that can mint without mining ([#2](https://github.com/cryptuon/evmore/issues/2)), so it must not happen before that issue is resolved.
 
 ---
 
-## Deployment Costs
+## Deployment Gas
 
-| Stage | Gas Estimate | Approximate USD (@ $2000 ETH, 30 gwei) |
-|-------|-------------|----------------------------------------|
-| Stage 1 | ~2M gas | ~$120 |
-| Stage 2 | ~1.5M gas | ~$90 |
-| Stage 3 | ~3M gas | ~$180 |
-| Stage 4 | ~5M gas | ~$300 |
+| Stage | Gas Estimate |
+|-------|-------------|
+| Stage 1 | ~2M gas |
+| Stage 2 | ~1.5M gas |
+| Stage 3 | ~3M gas |
+| Stage 4 | ~5M gas |
 
 ---
 

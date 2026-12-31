@@ -1,483 +1,173 @@
 # Mining Guide
 
-Complete guide to mining EVMORE digital gold, from beginner setup to advanced optimization.
+How EVMORE mining works today, and how to try it on a local development network.
+
+!!! warning "Testnet research demo, no value"
+    EVMORE is experimental research software with no third-party audit. The token is a testnet demo: it is not deployed to mainnet, it has no value, and nobody should expect to receive it. Today the contracts run only on a local development network; a public L2 testnet is planned ([#25](https://github.com/cryptuon/evmore/issues/25)). Mining produces test tokens and nothing else. Any mainnet deployment would happen only by community consensus.
 
 ## What is Mining?
 
-Mining is the process of earning EVMORE by solving computational puzzles. It serves two purposes:
-1. **Creating new EVMORE**: Miners earn rewards for valid solutions
-2. **Securing the network**: Mining ensures fair token distribution
+In EVMORE, mining is the only way new tokens are created. A miner solves a computational puzzle off-chain, submits the solution to the token contract, and the contract's on-chain verifier decides whether it is valid. There is no premine, presale or team allocation, so the point of mining is to study a **distribution rule anyone can verify**: every token in existence traces back to a checked proof of work (subject to the owner powers described below).
 
 ## How EVMORE Mining Works
 
 ### The KeccakCollision Algorithm
 
-EVMORE uses a unique algorithm called KeccakCollision:
+EVMORE uses an algorithm called KeccakCollision (details in [Mining Algorithm](mining-algorithm.md)):
 
-1. **Challenge**: The network provides a puzzle (derived from blockchain data)
-2. **Search**: Miners look for 4 values that create matching hash patterns
-3. **Submit**: Valid solutions are submitted to the blockchain
-4. **Reward**: Successful miners earn EVMORE tokens
+1. **Challenge**: The token contract holds the current challenge (derived from blockchain data)
+2. **Search**: Miners look for 4 values whose hashes with the challenge share the same low bits
+3. **Submit**: Valid solutions are submitted to the contract (`submitProof` or `submitProofBatch`)
+4. **Claim**: When the epoch closes, contributing miners call `claimReward(epoch)` and the contract mints their share of the block reward
 
 ### Why KeccakCollision is Different
 
 | Feature | Traditional Mining | EVMORE Mining |
 |---------|-------------------|---------------|
 | Hash type | Find leading zeros | Find collision patterns |
-| Hardware | ASIC-dominated | GPU/CPU accessible |
+| Hardware | ASIC-dominated (Bitcoin) | A CPU is enough at today's difficulty |
 | Memory | Low requirements | Low at current difficulty (not yet benchmarked, #6) |
-| Verification | Off-chain | On-chain smart contract |
-| Fairness | Industrial advantage | Consumer hardware viable |
+| Verification | Done by every node | Done by an on-chain smart contract |
 
 ### Hardware notes
 
-KeccakCollision's real cost has not been benchmarked yet, and there is no analysis showing it is memory-hard or ASIC-resistant ([#6](https://github.com/cryptuon/evmore/issues/6)). At the launch difficulty (8 bits) a CPU finds a solution in a few hundred hashes.
+KeccakCollision's real cost has not been benchmarked yet, and there is no analysis showing it is memory-hard or ASIC-resistant ([#6](https://github.com/cryptuon/evmore/issues/6)). At the launch difficulty (8 bits) a CPU finds a solution in a few hundred hashes, so any machine that can run the development tools can mine on a local network. Difficulty retargeting can currently only fall ([#4](https://github.com/cryptuon/evmore/issues/4)), so issuance is limited by the 10-minute timer rather than by hash power.
 
-## Hardware Requirements
-
-### Minimum Requirements
+## Requirements
 
 | Component | Requirement |
 |-----------|-------------|
-| CPU | Intel i5 / AMD Ryzen 5 or equivalent |
-| RAM | 8 GB DDR4 |
-| Storage | 50 GB SSD |
-| Internet | Stable broadband |
-| OS | Windows 10+, Linux, macOS |
+| CPU | Any modern x86-64 or ARM CPU |
+| RAM | 4 GB is plenty for the reference scripts |
+| Software | Python with [uv](https://docs.astral.sh/uv/), Node.js (for the Hardhat local node), Git |
+| OS | Linux, macOS or Windows (WSL recommended) |
 
-### Recommended Configurations
+No GPU, special power supply or dedicated rig is needed. The optional CUDA path in `scripts/mining/optimized_miner.py` is experimental and gives no meaningful advantage at today's difficulty.
 
-#### Entry Level ($500 - $1,500)
+## Getting Started (local network)
 
-**CPU Mining Setup**
-```
-CPU: AMD Ryzen 5 5600X / Intel Core i5-12600K
-RAM: 32GB DDR4-3200
-Storage: 1TB NVMe SSD
-Power: 650W 80+ Gold PSU
-
-Estimated Performance:
-- Hashrate: 1,000-2,000 H/s
-- Power Draw: 150W
-- Monthly Revenue: $150-450 (varies with price/difficulty)
-```
-
-**Gaming GPU Setup**
-```
-GPU: RTX 3060 Ti / RX 6700 XT
-CPU: Ryzen 5 5600G
-RAM: 32GB DDR4-3200
-Power: 750W 80+ Gold PSU
-
-Estimated Performance:
-- Hashrate: 8,000-12,000 H/s
-- Power Draw: 220W
-- Monthly Revenue: $750-1,350 (varies)
-```
-
-#### Enthusiast Level ($1,500 - $5,000)
-
-**Multi-GPU Rig**
-```
-GPUs: 2x RTX 3070 / 4x RX 6600 XT
-CPU: Ryzen 7 5700G
-RAM: 64GB DDR4-3200
-Motherboard: B550 with 4+ PCIe slots
-Power: 1200W 80+ Platinum PSU
-
-Estimated Performance:
-- Hashrate: 40,000-60,000 H/s
-- Power Draw: 800W
-- Monthly Revenue: $4,500-7,500 (varies)
-```
-
-**High-End CPU Setup**
-```
-CPU: AMD Threadripper 3970X (32 cores)
-RAM: 128GB DDR4-3200 ECC
-Motherboard: TRX40 chipset
-Power: 1000W 80+ Platinum PSU
-
-Estimated Performance:
-- Hashrate: 25,000-35,000 H/s
-- Power Draw: 400W
-- Monthly Revenue: $3,000-5,400 (varies)
-```
-
-#### Professional Level ($5,000+)
-
-**Mining Farm (Per Rig)**
-```
-GPUs: 6x RTX 4070 / 8x RX 7600 XT
-CPU: Intel Core i3-12100F
-RAM: 32GB DDR4-3200
-Power: 1600W 80+ Titanium PSU
-
-Estimated Performance:
-- Hashrate: 120,000-180,000 H/s
-- Power Draw: 1,400W
-- Monthly Revenue: $15,000-24,000 (varies)
-```
-
-## Getting Started
-
-### Step 1: Prepare Your Wallet
-
-1. Set up an Ethereum wallet (see [Quick Start Guide](../getting-started/quick-start.md))
-2. Get some ETH for gas fees (at least 0.01 ETH)
-3. Note your wallet address
-
-### Step 2: Install Mining Software
+### Step 1: Install the tools
 
 ```bash
 # Clone the EVMORE repository
 git clone https://github.com/cryptuon/evmore
 cd evmore
 
-# Install Python dependencies
+# Install Python and Hardhat dependencies
 uv sync
-
-# Verify installation
-uv run python --version
+npm ci
 ```
 
-### Step 3: Configure Your Miner
+### Step 2: Start a local node
 
-Create a configuration file:
-
-```python
-# mining_config.py
-WALLET_ADDRESS = "0xYourWalletAddressHere"
-RPC_URL = "https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY"
-NUM_WORKERS = 4  # Number of CPU cores to use
-```
-
-### Step 4: Start Mining
-
-**Solo Mining:**
 ```bash
-uv run python scripts/mining/optimized_miner.py
+npx hardhat node
 ```
 
-**Pool Mining:**
+Leave it running in its own terminal. It provides funded test accounts. Never use a key that holds real funds.
+
+### Step 3: Run the end-to-end mining demo
+
 ```bash
-uv run python scripts/mining/mining_pool.py --pool POOL_ADDRESS --wallet YOUR_WALLET
+uv run python scripts/demo_mining.py
 ```
 
-### Step 5: Monitor Your Mining
+The demo deploys the verifier and token to the local node, generates a solution with `scripts/generate_mining_solution.py`, submits it with `submitProof`, waits for the epoch to close and calls `claimReward`. The tokens it mints exist only on your local node.
 
-Watch for these outputs:
-```
-⛏️  Mining started...
-📊 Hashrate: 10,000 H/s
-🎯 Difficulty: 16 bits
-✅ Solution found!
-📤 Submitting proof...
-🎉 Reward earned: 50 EVMORE
-```
+### Other scripts
+
+- `scripts/mining/optimized_miner.py` benchmarks the multi-threaded solver against a sample challenge. It does not connect to a contract.
+- `scripts/mining/mining_pool.py` is a prototype pool server. Its share validation is broken ([#16](https://github.com/cryptuon/evmore/issues/16)), so do not rely on it.
+- A reference miner that mines and claims against a deployed token is planned ([#18](https://github.com/cryptuon/evmore/issues/18)).
+
+!!! danger "Do not point scripts at mainnet"
+    `scripts/deploy_stage1.py` and `scripts/deploy_stage2.py` target mainnet and must not be run ([#7](https://github.com/cryptuon/evmore/issues/7)). Use the local network or, once it exists, the public testnet.
+
+## How rewards are split
+
+Each epoch records up to 100 submitters. When the next epoch starts, the block reward for the era (`INITIAL_REWARD >> epoch`, starting at 50 test tokens and halving every 210,000 blocks) is split **equally per address**, not per proof. This is a known design issue: splitting work across many addresses earns a larger share ([#3](https://github.com/cryptuon/evmore/issues/3)). A pending proof is also not yet bound to the submitter, so it can be front-run ([#1](https://github.com/cryptuon/evmore/issues/1)). Both are being fixed before any public deployment.
 
 ## Solo Mining vs Pool Mining
 
-### Solo Mining
+Today only solo mining on a local network is practical. Pool mining is a design topic, not a working feature:
 
-You mine independently and receive full block rewards.
+- **Solo**: one address submits proofs and claims its share. This is what `demo_mining.py` does.
+- **Pool**: a pool would hand out lower-difficulty shares and submit full solutions on behalf of its members. The prototype in `scripts/mining/mining_pool.py` does not validate shares correctly yet (#16), and the per-address reward rule (#3) changes how a pool would need to work.
 
-**Pros:**
-- Keep 100% of rewards
-- No pool fees
-- Complete independence
-- No pool downtime risk
+## Costs to keep in mind
 
-**Cons:**
-- Highly variable income
-- May go days without rewards
-- Requires significant hashrate
-- Higher technical complexity
-
-**Best for:**
-- Large mining operations
-- Experienced miners
-- Those who want maximum control
-
-### Pool Mining
-
-You join a group of miners and share rewards proportionally.
-
-**Pros:**
-- Steady, predictable income
-- Lower variance
-- Easier setup
-- Shared infrastructure
-
-**Cons:**
-- Pool takes 1-3% fee
-- Dependent on pool reliability
-- Shared rewards
-
-**Best for:**
-- Most individual miners
-- Beginners
-- Those preferring stability
-
-### Choosing the Right Approach
-
-| Your Hashrate | Recommendation |
-|---------------|----------------|
-| < 10,000 H/s | Pool mining |
-| 10,000 - 100,000 H/s | Pool (or solo if patient) |
-| > 100,000 H/s | Consider solo mining |
-
-## Profitability Calculator
-
-### Factors Affecting Profitability
-
-1. **Your hashrate**: Higher = more chances to find solutions
-2. **Network hashrate**: Total competition
-3. **Block reward**: Currently 50 EVMORE, halves over time
-4. **EVMORE price**: Market value of rewards
-5. **Electricity cost**: Your power rates
-6. **Hardware efficiency**: Hash per watt
-
-### Calculating Profitability
-
-```
-Daily Revenue = (Your Hashrate / Network Hashrate) × Daily Blocks × Block Reward × EVMORE Price
-
-Daily Cost = Power Draw (kW) × 24 hours × Electricity Rate ($/kWh)
-
-Daily Profit = Daily Revenue - Daily Cost
-```
-
-### Example Calculation
-
-```
-Setup: Gaming GPU (10,000 H/s, 220W)
-Network Hashrate: 1,000,000 H/s
-Block Reward: 50 EVMORE
-Daily Blocks: 144
-EVMORE Price: $100
-Electricity: $0.10/kWh
-
-Daily Revenue:
-= (10,000 / 1,000,000) × 144 × 50 × $100
-= 0.01 × 144 × 50 × $100
-= $7,200 × 0.01
-= $72
-
-Daily Cost:
-= 0.220 × 24 × $0.10
-= $0.53
-
-Daily Profit:
-= $72 - $0.53
-= $71.47
-```
-
-*Note: This is an example. Actual results vary significantly with network conditions.*
-
-### Electricity Cost Impact
-
-| Setup | Hashrate | Power | Profit at $0.05/kWh | Profit at $0.15/kWh |
-|-------|----------|-------|---------------------|---------------------|
-| CPU | 1,500 H/s | 150W | $10.52 | $10.16 |
-| Gaming GPU | 10,000 H/s | 220W | $71.14 | $70.35 |
-| Multi-GPU | 50,000 H/s | 800W | $355.04 | $352.16 |
-| Pro Farm | 150,000 H/s | 1,400W | $1,063.32 | $1,058.28 |
+Submitting a proof and claiming a reward are on-chain transactions that cost gas. On a local network gas is paid in free test ETH. On Ethereum L1 the gas cost would dominate everything else, which is why the roadmap targets a low-cost L2 testnet first (see [ROADMAP.md](https://github.com/cryptuon/evmore/blob/main/ROADMAP.md)). This is an engineering constraint, not a statement that the token is worth anything: it is a test token with no value.
 
 ## Optimization Tips
 
-### Hardware Optimization
+These matter only if you are benchmarking the solver (#6):
 
-#### CPU Mining
-```bash
-# Linux: Set CPU governor to performance
-echo 'performance' | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
-
-# Enable huge pages for memory optimization
-echo 'always' | sudo tee /sys/kernel/mm/transparent_hugepage/enabled
-
-# Set process priority
-nice -n -10 ./evmore_miner
-```
-
-#### GPU Mining
-```bash
-# NVIDIA: Enable persistence mode
-nvidia-smi -pm 1
-
-# Set power limit (adjust based on your card)
-nvidia-smi -pl 200
-
-# Optimize memory clocks
-nvidia-settings -a [gpu:0]/GPUMemoryTransferRateOffset[3]=1000
-```
-
-### Software Optimization
-
-1. **Use latest software**: Keep mining software updated
-2. **Optimize worker count**: Match CPU cores or GPU count
-3. **Reduce latency**: Use low-latency network connections
-4. **Monitor temps**: Keep hardware cool for stability
-
-### Infrastructure Tips
-
-**Home Mining:**
-- Dedicated electrical circuit (20A recommended)
-- Adequate ventilation/cooling
-- Consider noise (basement/garage)
-- UPS for power stability
-
-**Larger Operations:**
-- 208V/240V power infrastructure
-- Proper cooling systems
-- Redundant internet
-- Remote monitoring
-
-## Power Efficiency
-
-### Hash Per Watt Matters
-
-More efficient hardware = higher profits, especially with electricity costs.
-
-| Hardware | Hashrate | Power | H/W Ratio |
-|----------|----------|-------|-----------|
-| Old CPU | 500 H/s | 125W | 4 H/W |
-| Modern CPU | 1,500 H/s | 100W | 15 H/W |
-| Gaming GPU | 10,000 H/s | 220W | 45 H/W |
-| Efficient GPU | 15,000 H/s | 200W | 75 H/W |
-
-### Reducing Power Consumption
-
-1. **Undervolting**: Reduce GPU voltage for same performance
-2. **Efficient PSUs**: 80+ Gold or better
-3. **Remove unnecessary components**: Extra drives, RGB
-4. **Optimize cooling**: Better airflow = lower fan speeds
+1. **Match worker count to cores**: set `cpu_threads` in `MiningConfig`
+2. **Avoid other heavy workloads** while you measure
+3. **Record the commit, difficulty, CPU model and median hash count** when you report a benchmark
 
 ## Troubleshooting
 
 ### No Solutions Found
 
 **Possible causes:**
-- Hardware issue
-- Software misconfiguration
-- Network connectivity problems
-- Challenge has changed
+- Difficulty set higher than intended in the script
+- The challenge changed (a new epoch started) while you were searching
 
 **Solutions:**
-1. Restart mining software
-2. Check hardware temperatures
-3. Verify network connection
-4. Update to latest software
-
-### Low Hashrate
-
-**Possible causes:**
-- Thermal throttling
-- Power limits
-- Background processes
-- Driver issues
-
-**Solutions:**
-1. Improve cooling
-2. Check power settings
-3. Close other applications
-4. Update drivers
+1. Re-read the current challenge and difficulty from the contract
+2. Check the difficulty argument passed to the solver
 
 ### Transaction Failures
 
 **Possible causes:**
-- Insufficient ETH for gas
-- Gas price too low
-- Network congestion
-- Invalid solution
+- The local node is not running, or the script points at the wrong network
+- The solution was already submitted (global replay protection)
+- The solution does not match the current challenge or difficulty
+- The contract is paused by the owner
 
 **Solutions:**
-1. Add more ETH to wallet
-2. Increase gas price
-3. Wait for lower congestion
-4. Verify solution is valid
+1. Confirm `npx hardhat node` is running
+2. Generate a fresh solution for the current challenge
+3. Check the revert reason in the transaction output
 
-### High Rejected Shares
-
-**Possible causes:**
-- Stale solutions
-- Network latency
-- Pool issues
-
-**Solutions:**
-1. Use closer pool server
-2. Check internet stability
-3. Reduce submission batch size
+See also [Troubleshooting](../getting-started/troubleshooting.md).
 
 ## Advanced Topics
 
-### Building a Mining Rig
+### Owner powers
 
-**Components checklist:**
-- [ ] GPUs (research efficiency)
-- [ ] CPU (doesn't need to be powerful)
-- [ ] Motherboard (multiple PCIe slots)
-- [ ] RAM (32GB minimum)
-- [ ] PSU (calculate total power + 20% headroom)
-- [ ] Frame/case (open-air for cooling)
-- [ ] Risers (for GPU connections)
-- [ ] Storage (SSD, 128GB+)
-- [ ] Cooling (fans, AC if needed)
+Until ownership is renounced, the deployer can pause the contract (which blocks transfers, proof submission and claims), point the bridge hooks at any address and switch on bridge minting, which can mint up to the cap without mining ([#2](https://github.com/cryptuon/evmore/issues/2)). Fair launch only holds once these powers are removed. See [Owner powers](https://github.com/cryptuon/evmore#owner-powers) in the README.
 
-### Remote Management
+### Benchmarking KeccakCollision
 
-For multiple rigs or unattended operation:
-- SSH access for remote control
-- Monitoring dashboards
-- Alert systems for downtime
-- Remote reboot capability
-- Hashrate tracking
-
-### Tax Considerations
-
-Mining income may be taxable. Keep records of:
-- Date and time of each mining reward
-- Amount of EVMORE received
-- Market value at time of receipt
-- Electricity costs (may be deductible)
-- Hardware costs (may be depreciable)
-
-*Consult a tax professional for specific advice.*
+A real cost benchmark is open work ([#6](https://github.com/cryptuon/evmore/issues/6)). Contributions that measure hash counts, memory and time at several difficulties are welcome.
 
 ## Resources
 
-### Official Resources
-- [Hardware Efficiency Guide](https://github.com/cryptuon/evmore/blob/main/docs/mining/hardware-efficiency-guide.md)
-- [Mining Pool Software](https://github.com/cryptuon/evmore/blob/main/scripts/mining/mining_pool.py)
+### Project Resources
+- [Mining Algorithm](mining-algorithm.md)
+- [Mining Pool Prototype](https://github.com/cryptuon/evmore/blob/main/scripts/mining/mining_pool.py) (share validation broken, #16)
 - [Optimized Miner](https://github.com/cryptuon/evmore/blob/main/scripts/mining/optimized_miner.py)
+- [Solution Generator](https://github.com/cryptuon/evmore/blob/main/scripts/generate_mining_solution.py)
 
-### Community Resources
-- Discord mining channels
-- Community mining pools
-- Hardware optimization guides
-
-### Tools
-- [Etherscan Gas Tracker](https://etherscan.io/gastracker)
-- [WhatToMine Calculator](https://whattomine.com)
-- GPU-Z / HWiNFO for monitoring
+### Community
+- [GitHub Discussions](https://github.com/cryptuon/evmore/discussions)
+- [Open issues](https://github.com/cryptuon/evmore/issues)
 
 ## Summary
 
 ### Quick Start Checklist
 
-- [ ] Set up Ethereum wallet
-- [ ] Get some ETH for gas
-- [ ] Check hardware meets requirements
-- [ ] Install mining software
-- [ ] Configure wallet address
-- [ ] Start mining
-- [ ] Monitor performance
-- [ ] Claim rewards
+- [ ] Install uv, Node.js and the repository dependencies
+- [ ] Start `npx hardhat node`
+- [ ] Run `uv run python scripts/demo_mining.py`
+- [ ] Read the open design issues (#1, #3, #4, #6)
 
 ### Key Takeaways
 
-1. **EVMORE is GPU/CPU mineable** - no ASICs required
+1. **EVMORE is a testnet research demo** - the token has no value and is not on mainnet
 2. **Difficulty is low today** - a CPU is enough at the current 8-bit difficulty (#4, #6)
-3. **Pool mining is easier** - especially for beginners
-4. **Monitor costs** - electricity is your main expense
-5. **Stay updated** - follow community for optimization tips
+3. **Mining runs locally for now** - a public L2 testnet is planned (#25)
+4. **Pool mining does not work yet** - share validation is broken (#16)
+5. **Mainnet only by community consensus** - nothing is scheduled

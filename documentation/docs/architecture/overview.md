@@ -1,6 +1,9 @@
 # Architecture Overview
 
-EVMORE is built as a set of Vyper smart contracts on Ethereum, designed with a clear separation between token logic, mining verification, and cross-chain bridging. The architecture supports a staged deployment model that progressively expands from Ethereum-only to federated multi-chain mining.
+EVMORE is built as a set of Vyper smart contracts for EVM chains, designed with a clear separation between token logic, mining verification, and cross-chain bridging. The architecture describes a staged deployment model that could expand from a single chain to federated multi-chain mining.
+
+!!! warning "Status"
+    EVMORE is experimental and has no third-party audit. Today the contracts are deployed only on local development networks; a public L2 testnet is planned ([#25](https://github.com/cryptuon/evmore/issues/25)). The token is a testnet demo with no value. The bridge contracts and later stages below are design work, not deployed, and any mainnet deployment would happen only by community consensus.
 
 ---
 
@@ -9,7 +12,6 @@ EVMORE is built as a set of Vyper smart contracts on Ethereum, designed with a c
 ```mermaid
 graph TB
     subgraph "Application Layer"
-        DEFI["DeFi Protocols<br/>(DEXs, Lending, Yield)"]
         DAPP["Frontend dApp<br/>(Vue 3 + ethers.js)"]
         WALLET["Wallets<br/>(MetaMask, etc.)"]
     end
@@ -23,17 +25,14 @@ graph TB
     subgraph "Mining Infrastructure"
         SOLO["Solo Miners"]
         POOL["Mining Pools"]
-        ENTERPRISE["Enterprise Mining"]
     end
 
-    DEFI <-->|"ERC-20 Interface"| TOKEN
     DAPP <-->|"ethers.js"| TOKEN
     WALLET <-->|"Transactions"| TOKEN
     TOKEN <-->|"verify_solution()"| VERIFIER
     TOKEN <-->|"bridgeMint / bridgeBurn"| BRIDGE
     SOLO -->|"submitProof()"| TOKEN
     POOL -->|"submitProofBatch()"| TOKEN
-    ENTERPRISE -->|"submitProofBatch()"| TOKEN
 ```
 
 ---
@@ -63,9 +62,9 @@ sequenceDiagram
     Miner->>EvmoreToken: claimReward(epoch)
     EvmoreToken->>EvmoreToken: Calculate share: epochReward / minerCount
     EvmoreToken->>EvmoreToken: _mint(miner, reward)
-    EvmoreToken-->>Miner: EVMORE tokens received
+    EvmoreToken-->>Miner: test tokens minted
 
-    Note over Miner,Bridge: Bridge Flow (Stage 2+)
+    Note over Miner,Bridge: Bridge Flow (design only, not deployed)
     Miner->>Bridge: initiateBridge(amount, targetChain)
     Bridge->>EvmoreToken: transferFrom(miner, bridge, amount)
     Bridge-->>Miner: Bridge request ID
@@ -87,10 +86,10 @@ The central contract combining ERC-20 functionality with integrated mining.
 
 - Full ERC-20 token implementation (transfer, approve, balanceOf, etc.)
 - Mining proof submission and validation (single and batch)
-- Epoch-based reward distribution with fair splitting
+- Epoch-based reward distribution, split equally per address (a known Sybil issue, [#3](https://github.com/cryptuon/evmore/issues/3))
 - Difficulty adjustment every 2,016 blocks
-- Halving schedule (50 -> 25 -> 12.5 EVMORE, etc.)
-- Bridge hooks (dormant until activated in Stage 2+)
+- Halving schedule (50 -> 25 -> 12.5 tokens per block, etc.)
+- Bridge hooks (dormant until the owner enables them; see [owner powers](https://github.com/cryptuon/evmore#owner-powers), [#2](https://github.com/cryptuon/evmore/issues/2))
 - Pause/unpause and two-step ownership transfer
 
 **Security features:**
@@ -112,9 +111,9 @@ A pure verification contract with a single view function.
 
 ### EVMOREBridge.vy (482 lines)
 
-Production-grade hub-and-spoke bridge for Stage 3+ deployment.
+Hub-and-spoke bridge design for a possible later stage. It is not deployed or audited.
 
-**Supported chains:**
+**Configured chain parameters (design values):**
 
 | Chain | Fee | Daily Limit |
 |-------|-----|-------------|
@@ -136,9 +135,9 @@ Production-grade hub-and-spoke bridge for Stage 3+ deployment.
 ## Design Principles
 
 1. **Security first**: Checks-effects-interactions pattern, reentrancy guards, two-step ownership
-2. **Staged complexity**: Simple Ethereum-only at launch, complexity added only when funded by treasury
+2. **Staged complexity**: Start with a single chain and add complexity only when the community decides it is needed
 3. **On-chain verification**: All mining proofs verified in smart contracts, not off-chain
-4. **Fair distribution**: No premine, no team allocation, 100% mined
+4. **Fair distribution**: No premine, no team allocation, 100% mined (once the owner powers in [#2](https://github.com/cryptuon/evmore/issues/2) are removed)
 5. **Migration-ready**: Bridge hooks built into the token contract from day one
 
 ---

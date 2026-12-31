@@ -1,320 +1,117 @@
 # Quick Start Guide
 
-Get started with EVMORE digital gold in just a few steps. This guide covers everything from setting up your wallet to acquiring your first EVMORE.
+This guide shows what you can do with EVMORE today: build the contracts, run the test suite, deploy to a local network and mine test tokens against it.
+
+!!! warning "Token status"
+    EVMORE is a testnet research demo. It is not deployed to mainnet, has no value, and nobody should expect to receive it. Today the contracts run on a local development network; a public L2 testnet deployment is planned ([#25](https://github.com/cryptuon/evmore/issues/25)). Any mainnet deployment would happen only by community consensus. There is no third-party audit, and the deployer keeps significant owner powers until ownership is renounced ([#2](https://github.com/cryptuon/evmore/issues/2)).
 
 ## Prerequisites
 
-Before you begin, you'll need:
+- **Python 3.12+** and [uv](https://docs.astral.sh/uv/) (CI uses Python 3.13)
+- **Node.js 20+** for Hardhat, the local EVM used by the tests (CI uses Node 22)
+- **Git**
+- About 10 minutes
 
-- **A computer** with internet access
-- **An Ethereum wallet** (we'll help you set one up)
-- **Some ETH** for transaction fees (even small amounts work)
-- **10-15 minutes** of your time
+You do not need a wallet, ETH or any real funds. Everything below runs on a local network with pre-funded test accounts.
 
-## Step 1: Set Up Your Wallet
+## Step 1: Clone and Install
 
-Your wallet is where you'll store your EVMORE. It's like a digital vault for your digital gold.
+```bash
+git clone https://github.com/cryptuon/evmore
+cd evmore
+npm ci              # Hardhat, the local EVM used by ape-hardhat
+uv sync --locked    # vyper, eth-ape, ape-vyper, ape-hardhat
+```
 
-### Option A: MetaMask (Recommended for Beginners)
+## Step 2: Compile and Test
 
-MetaMask is the most popular Ethereum wallet, available as a browser extension and mobile app.
+```bash
+uv run --locked ape compile   # compile contracts/
+uv run --locked ape test      # full test suite (starts a local Hardhat node)
+uv run --locked ape test tests/test_evmore.py -k mining   # only the mining tests
+```
 
-#### Installation
+These are the same commands CI runs. The tests cover the token, the mining flow and the security fixes.
 
-1. **Browser Extension**
-   - Visit [metamask.io](https://metamask.io)
-   - Click "Download" and select your browser (Chrome, Firefox, Brave, Edge)
-   - Click "Add to Browser" and confirm the installation
-   - The MetaMask fox icon will appear in your browser toolbar
+## Step 3: Mine Against a Local Network
 
-2. **Mobile App**
-   - Download from App Store (iOS) or Google Play (Android)
-   - Search for "MetaMask" - look for the orange fox icon
+The demo script runs the whole mining flow on a local Hardhat node: it deploys the verifier and the token, generates a KeccakCollision solution, submits it with `submitProof`, waits for the epoch to close and calls `claimReward`.
 
-#### Creating Your Wallet
+```bash
+uv run --locked python scripts/demo_mining.py
+```
 
-1. Click the MetaMask icon and select "Create a new wallet"
-2. Create a strong password (you'll use this to unlock the wallet)
-3. **CRITICAL: Write down your Secret Recovery Phrase**
-   - MetaMask will show you 12 words
-   - Write these down on paper (not digital!)
-   - Store in a secure location (safe, lockbox, etc.)
-   - Never share these words with anyone
-   - Anyone with these words can access your funds
-4. Confirm your recovery phrase by selecting the words in order
-5. Your wallet is now ready!
+At the end it prints the miner's balance, for example `Miner balance: 50.0 EVMORE`. These are test tokens on a throwaway local chain. They disappear when the node stops.
 
-#### Security Tips
+To deploy to a local network yourself:
 
-- **Never share your recovery phrase** - not with support, not with friends, not online
-- **Never store it digitally** - no photos, no cloud storage, no text files
-- **Consider making multiple copies** stored in different secure locations
-- **Test your backup** by restoring on a different device before adding significant funds
+```bash
+uv run python scripts/deploy_testnet.py
+```
 
-### Option B: Hardware Wallets (For Larger Holdings)
+Only use the deploy scripts against local networks. `deploy_stage1.py` and `deploy_stage2.py` target mainnet and must not be run ([#7](https://github.com/cryptuon/evmore/issues/7)).
 
-For significant holdings, consider a hardware wallet:
+See the [Mining Guide](../mining/mining-guide.md) for how the miner and the reward claim work.
 
-- **Ledger Nano S Plus / Nano X** - Popular choice, good mobile support
-- **Trezor Model One / Model T** - Open-source firmware
+## Step 4: Read the Contracts
 
-Hardware wallets keep your private keys offline, providing maximum security.
+The whole mining path fits in two files:
 
-### Option C: Other Software Wallets
+- `contracts/EvmoreToken.vy`: the ERC-20, epochs, halving, difficulty, reward claims and owner functions
+- `contracts/KeccakCollisionVerifier.vy`: the 62-line proof verifier
 
-- **Rabby** - Feature-rich alternative to MetaMask
-- **Rainbow** - Beautiful mobile-first wallet
-- **Coinbase Wallet** - Good for beginners, integrates with Coinbase exchange
+Known design issues are tracked openly: proofs are not bound to the submitter and can be front-run ([#1](https://github.com/cryptuon/evmore/issues/1)), per-address reward shares favour Sybil addresses ([#3](https://github.com/cryptuon/evmore/issues/3)), and difficulty can only fall ([#4](https://github.com/cryptuon/evmore/issues/4)).
 
-## Step 2: Get Some ETH
+## Step 5: Build the Docs (Optional)
 
-You need a small amount of ETH to pay for transaction fees (called "gas"). Even $10-20 worth is plenty to start.
+```bash
+uv run --no-sync mkdocs build --strict -f documentation/mkdocs.yml
+```
 
-### Ways to Get ETH
+## Working With a Wallet (Optional)
 
-#### From a Centralized Exchange
+You can point a wallet such as MetaMask at your local Hardhat node to watch transactions. Use only the test accounts that Hardhat prints, never a wallet that holds real funds.
 
-1. **Create an account** on an exchange (Coinbase, Kraken, Binance, etc.)
-2. **Complete verification** (usually requires ID)
-3. **Deposit funds** via bank transfer or card
-4. **Buy ETH**
-5. **Withdraw to your wallet**
-   - In the exchange, go to Withdraw
-   - Select ETH (make sure it's on Ethereum mainnet)
-   - Paste your wallet address (from MetaMask)
-   - Confirm the withdrawal
+1. Add a custom network with RPC URL `http://127.0.0.1:8545` and chain ID `31337`.
+2. Import one of Hardhat's test private keys. These keys are public; anything sent to them on a real network can be taken by anyone.
+3. Import the token as a custom token using the address printed by the deploy script (symbol `EVMORE`, 18 decimals).
 
-#### From a Friend
+### Wallet Safety
 
-Ask someone who already has ETH to send you a small amount. Just share your wallet address.
-
-#### From a Decentralized Exchange
-
-If you have other cryptocurrencies, you can swap them for ETH on Uniswap, Sushi, or similar.
-
-### Finding Your Wallet Address
-
-1. Open MetaMask
-2. Your address is shown at the top (starts with 0x...)
-3. Click to copy the full address
-4. This is safe to share - it's like an email address for receiving crypto
-
-## Step 3: Add EVMORE to Your Wallet
-
-By default, your wallet won't show EVMORE. You need to add it as a "custom token."
-
-### Adding EVMORE to MetaMask
-
-1. Open MetaMask
-2. Scroll down and click "Import tokens"
-3. Select "Custom token"
-4. Enter the EVMORE contract address:
-   ```
-   [Contract address will be available after mainnet launch]
-   ```
-5. The token symbol (EVMORE) and decimals (18) should auto-fill
-6. Click "Add custom token"
-7. Confirm by clicking "Import tokens"
-
-Now EVMORE will appear in your token list, even if your balance is 0.
-
-## Step 4: Get Your First EVMORE
-
-There are several ways to acquire EVMORE:
-
-### Option A: Trade on a Decentralized Exchange
-
-Once EVMORE is listed on DEXs:
-
-1. Go to [Uniswap](https://app.uniswap.org) or similar DEX
-2. Connect your wallet (click "Connect Wallet")
-3. In the "You pay" field, select ETH
-4. In the "You receive" field, paste the EVMORE contract address
-5. Enter the amount you want to trade
-6. Click "Swap" and confirm in your wallet
-7. Wait for the transaction to confirm (usually 1-5 minutes)
-
-### Option B: Mine EVMORE
-
-Earn EVMORE by contributing computing power to the network.
-
-**Basic Requirements:**
-- Computer with GPU or modern CPU
-- 8GB+ RAM
-- Stable internet connection
-- Small amount of ETH for submitting proofs
-
-See the [Mining Guide](../mining/mining-guide.md) for detailed instructions.
-
-### Option C: Receive from Others
-
-Anyone can send EVMORE to your wallet address. Simply share your address (the 0x... string from Step 2).
-
-### Option D: Centralized Exchanges
-
-Once EVMORE is listed on centralized exchanges, you can:
-1. Deposit fiat or crypto
-2. Buy EVMORE
-3. Withdraw to your personal wallet
-
-## Step 5: Basic Operations
-
-### Checking Your Balance
-
-1. Open MetaMask
-2. Make sure you're on Ethereum Mainnet
-3. Your EVMORE balance appears in your token list
-4. Click on EVMORE to see more details
-
-### Sending EVMORE
-
-1. Open MetaMask
-2. Click on EVMORE in your token list
-3. Click "Send"
-4. Enter the recipient's address
-   - Double-check this! Transactions cannot be reversed
-5. Enter the amount to send
-6. Review the gas fee (paid in ETH)
-7. Click "Confirm"
-8. Wait for confirmation (usually 1-5 minutes)
-
-### Receiving EVMORE
-
-1. Copy your wallet address from MetaMask
-2. Share this address with the sender
-3. Wait for them to send
-4. Transaction will appear automatically once confirmed
-
-### Viewing Transaction History
-
-1. Open MetaMask
-2. Click "Activity" tab
-3. See all your transactions
-4. Click any transaction for details
-5. Or view on Etherscan by clicking the transaction hash
-
-## Step 6: Stay Safe
-
-### Security Checklist
-
-- [ ] Recovery phrase written down and stored securely
-- [ ] Strong wallet password set
-- [ ] Verified official contract addresses before interacting
-- [ ] Small test transactions before sending large amounts
-- [ ] Regular security reviews of connected sites
-
-### Common Scams to Avoid
-
-1. **Fake Websites**
-   - Always verify you're on the correct URL
-   - Bookmark official sites
-   - Don't click links from unknown sources
-
-2. **Impersonators**
-   - Support will never ask for your recovery phrase
-   - No legitimate airdrop requires you to send crypto first
-   - Verify official social accounts
-
-3. **Malicious Tokens**
-   - Only add tokens from verified contract addresses
-   - Be cautious of "free" tokens appearing in your wallet
-   - Don't interact with unknown tokens
-
-4. **Phishing**
-   - MetaMask will never email you
-   - Don't enter your recovery phrase anywhere except MetaMask itself
-   - Verify all transaction details before signing
-
-### If Something Goes Wrong
-
-- **Lost password?** Use your recovery phrase to restore
-- **Lost recovery phrase?** If you still have wallet access, transfer funds to a new wallet immediately
-- **Sent to wrong address?** Unfortunately, blockchain transactions are irreversible
-- **Suspicious transaction?** Revoke permissions on [Revoke.cash](https://revoke.cash)
+- **Never share a recovery phrase or private key** that controls real funds. No maintainer or support channel will ever ask for it.
+- **Keep test keys and real keys separate.** Do not reuse Hardhat accounts on a public network.
+- **Be wary of anything claiming to sell, airdrop or list EVMORE.** There is no official EVMORE token on any public network, so any such offer is a scam.
 
 ## Understanding Gas Fees
 
-Every Ethereum transaction requires a "gas" fee, paid in ETH.
+Every transaction on an EVM chain pays a gas fee in the chain's native currency. On a local Hardhat node, test accounts are pre-funded, so gas costs you nothing. On a public testnet, gas is paid with free testnet ETH from a faucet.
 
-### What Affects Gas Fees
+What affects gas use:
 
-- **Network congestion**: Busier network = higher fees
-- **Transaction complexity**: Simple transfers are cheaper
-- **Gas price**: You can set higher gas for faster confirmation
+- **Transaction complexity**: a transfer uses less gas than `submitProof`, which calls the verifier
+- **Batching**: `submitProofBatch` submits up to 10 proofs in one transaction
+- **Network congestion**: on public networks, busier periods mean higher gas prices
 
-### Saving on Gas
-
-- Check gas prices at [Etherscan Gas Tracker](https://etherscan.io/gastracker)
-- Transact during off-peak hours (weekends, early morning US time)
-- Use Layer 2 solutions when available
-- Set appropriate gas limits (don't overpay)
-
-### Typical Gas Costs
-
-| Operation | Approximate Cost |
-|-----------|-----------------|
-| Simple transfer | $1-10 |
-| DEX swap | $5-30 |
-| Mining proof submission | $5-20 |
-
-*Costs vary significantly based on network conditions*
-
-## Using EVMORE in DeFi
-
-Once you have EVMORE, you can use it in various DeFi protocols:
-
-### Decentralized Exchanges (DEXs)
-
-- **Trade**: Swap EVMORE for other tokens
-- **Provide Liquidity**: Earn trading fees by providing liquidity
-- Popular DEXs: Uniswap, Sushiswap, Curve
-
-### Lending Protocols
-
-- **Supply**: Lend your EVMORE to earn interest
-- **Borrow**: Use EVMORE as collateral to borrow other assets
-- Popular protocols: Aave, Compound
-
-### Yield Aggregators
-
-- **Optimize yields**: Automatically move funds to highest-yielding opportunities
-- Popular aggregators: Yearn, Beefy
-
-### Important DeFi Considerations
-
-- **Smart contract risk**: All DeFi protocols carry risk
-- **Impermanent loss**: Providing liquidity can result in losses
-- **Start small**: Learn with small amounts first
-- **Do your research**: Understand protocols before using them
+The repository does not yet have a measured cost benchmark for mining transactions ([#6](https://github.com/cryptuon/evmore/issues/6)).
 
 ## Next Steps
 
-Now that you're set up, explore further:
-
-- **[What is EVMORE?](what-is-evmore.md)** - Understand the fundamentals
-- **[Mining Guide](../mining/mining-guide.md)** - Start earning EVMORE
-- **[Economics](economics.md)** - Learn about EVMORE's value model
+- **[What is EVMORE?](what-is-evmore.md)** - Understand the design
+- **[Mining Guide](../mining/mining-guide.md)** - Run the miner and claim test rewards
+- **[Economics](economics.md)** - Supply schedule and issuance rules
 - **[FAQ](faq.md)** - Common questions answered
 - **[Troubleshooting](troubleshooting.md)** - Solve common problems
 - **[Community](../community/resources.md)** - Connect with others
 
 ## Quick Reference
 
-### Key Information
-
 | Item | Details |
 |------|---------|
-| Token Name | EVMORE |
-| Token Symbol | EVMORE |
+| Token Name / Symbol | EVMORE |
 | Decimals | 18 |
-| Network | Ethereum Mainnet |
-| Max Supply | 21,000,000 |
-| Contract | [To be announced] |
-
-### Useful Links
-
-- Official Website: [Coming soon]
-- Block Explorer: [Etherscan link after launch]
-- DEX Trading: Uniswap / Sushiswap
-- Community Discord: [Coming soon]
-- GitHub: [Repository link]
+| Max Supply | 21,000,000 (hard cap in the contract) |
+| Deployed networks | Local development networks only; public L2 testnet planned ([#25](https://github.com/cryptuon/evmore/issues/25)) |
+| Mainnet | Not deployed; only by community consensus |
+| Value | None. Testnet research demo |
+| Audit | No third-party audit |
+| Source | [github.com/cryptuon/evmore](https://github.com/cryptuon/evmore) |
