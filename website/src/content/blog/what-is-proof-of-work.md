@@ -2,7 +2,7 @@
 title: "What Is Proof of Work? The Foundation of Crypto Mining"
 description: "Proof of work is a consensus mechanism where miners solve computational puzzles to validate transactions and secure blockchain networks."
 date: 2026-03-14
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [proof of work, consensus mechanism, crypto mining, blockchain security]
 seoKeywords: ["what is proof of work", "proof of work explained", "how crypto mining works"]
 comparison: false
@@ -133,7 +133,7 @@ Both approaches have legitimate tradeoffs. Proof of stake is more energy-efficie
 
 In a PoS system, you need tokens to stake. But how do you get the initial tokens? Through an ICO, airdrop, or foundation allocation, all of which involve centralized decision-making about who receives tokens first. In a PoW system, anyone with a computer and electricity can mine tokens from the first block. No permission needed, no allocation committee, no insider advantage.
 
-This distinction matters enormously for projects that aim to be genuine digital gold. Gold's credibility as a store of value comes partly from the fact that anyone can mine it. You need effort and equipment, but you do not need anyone's permission. Proof of work preserves this property in the digital realm.
+This distinction matters for projects that care about neutral distribution. Physical gold can be mined by anyone with effort and equipment, without anyone's permission. Proof of work preserves that permissionless property in the digital realm. (It says nothing about whether the result has value.)
 
 ## How PoW Secures Modern Networks
 
@@ -155,7 +155,7 @@ A particularly interesting development is the implementation of proof-of-work mi
 
 This approach offers a compelling combination: the fair distribution of PoW mining with the programmability of a smart contract platform. Miners solve computational puzzles and submit solutions to a smart contract, which verifies the solution and mints new tokens as a reward.
 
-Projects in this category include 0xBitcoin (the first mineable ERC-20 token) and EVMORE, which uses a KeccakCollision algorithm designed to be memory-hard and ASIC-resistant. By requiring miners to find multiple values with matching keccak256 hash patterns rather than a single hash below a target, KeccakCollision demands significant memory bandwidth, keeping mining accessible on commodity GPUs and CPUs.
+Projects in this category include 0xBitcoin (the first mineable ERC-20 token) and EVMORE, an experimental research project whose token is a testnet demo with no value. EVMORE's KeccakCollision puzzle asks miners to find four values whose keccak256 hashes share their lowest bits, rather than a single hash below a target, and a short Vyper contract verifies each solution. Whether the puzzle is memory-hard or ASIC-resistant has not been benchmarked yet ([#6](https://github.com/cryptuon/evmore/issues/6)).
 
 ## The Role of Mining Algorithms
 
@@ -173,7 +173,7 @@ Examples include:
 
 - **Ethash** (former Ethereum algorithm): Required a large dataset (the DAG) to be stored in GPU memory
 - **RandomX** (Monero): Optimized for general-purpose CPU instruction sets
-- **KeccakCollision** (EVMORE): Requires finding multiple hash collisions, demanding memory for storing and comparing intermediate results
+- **KeccakCollision** (EVMORE, research): Requires finding multiple values whose hashes share low bits; its memory behaviour is not yet measured
 
 Memory-hard algorithms help preserve decentralization by keeping mining competitive on widely available hardware.
 
@@ -181,18 +181,18 @@ Memory-hard algorithms help preserve decentralization by keeping mining competit
 
 Despite the rise of proof of stake, proof of work continues to secure hundreds of billions of dollars in value. Its endurance comes from several properties that alternatives have not fully replicated:
 
-**Objective cost of production.** Every PoW token has a measurable production cost in electricity and hardware. This creates a natural price floor and gives the token an intrinsic cost basis, much like the cost of extracting physical gold.
+**Objective cost of production.** Every PoW token has a measurable production cost in electricity and hardware. That cost makes attacks expensive and is visible from outside the system. It does not, by itself, give a token any value or price floor.
 
 **Permissionless participation.** Anyone can start mining without asking permission, buying tokens first, or being approved by a foundation. This openness is fundamental to decentralization.
 
 **Battle-tested security.** Bitcoin's PoW has secured the network for over 17 years without a single successful attack on the consensus layer. No other consensus mechanism has a comparable track record.
 
-**Fair distribution.** PoW provides the most credible mechanism for distributing new tokens without insider advantages. This matters for projects that aspire to be neutral, hard money.
+**Fair distribution.** PoW provides the most credible mechanism for distributing new tokens without insider advantages. This matters for projects that aspire to neutral distribution.
 
 ## Conclusion
 
 Proof of work is more than a consensus mechanism. It is a system for converting physical resources into digital security, for distributing new currency fairly, and for creating networks that no single entity can control. Its energy consumption is real but is the direct source of its security properties.
 
-As the crypto industry matures, proof of work continues to find new applications, from securing standalone blockchains like Bitcoin to enabling fair-launch token distribution on smart contract platforms like Ethereum. Projects like EVMORE demonstrate that PoW innovation is far from finished, with new algorithms like KeccakCollision addressing the centralization concerns that affected earlier mining approaches.
+As the crypto industry matures, proof of work continues to find new applications, from securing standalone blockchains like Bitcoin to enabling fair-launch token distribution on smart contract platforms like Ethereum. Research projects like EVMORE show that PoW design is far from finished, for example by verifying every mining solution in a smart contract. Whether newer puzzles like KeccakCollision avoid the hardware centralization of earlier approaches still has to be measured.
 
 Whether you are evaluating a blockchain's security model, considering mining as a participant, or simply trying to understand how cryptocurrency works, proof of work remains an essential concept. It is the foundation on which the entire industry was built, and its core principles continue to shape the future of decentralized money.

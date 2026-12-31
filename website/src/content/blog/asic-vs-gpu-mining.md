@@ -1,8 +1,8 @@
 ---
 title: "ASIC vs GPU Mining: The Battle for Decentralization"
-description: "ASICs offer maximum mining efficiency but centralize networks. GPUs keep mining accessible. ASIC-resistant algorithms like KeccakCollision aim to preserve decentralization."
+description: "ASICs offer maximum mining efficiency but centralize networks. GPUs keep mining accessible. Experimental designs like KeccakCollision try to preserve decentralization."
 date: 2026-03-19
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [ASIC mining, GPU mining, decentralization, mining hardware, KeccakCollision]
 seoKeywords: ["ASIC vs GPU mining", "ASIC resistant cryptocurrency", "GPU mining crypto"]
 comparison: true
@@ -15,7 +15,7 @@ When Satoshi Nakamoto launched Bitcoin in 2009, anyone with a laptop could mine 
 
 This progression from CPUs to GPUs to ASICs has repeated across multiple proof-of-work networks, and it raises a fundamental question: does the hardware you use to mine affect the decentralization of the network? The answer, backed by years of evidence, is a clear yes.
 
-The ASIC versus GPU debate is not merely a technical preference. It is a question about who gets to participate in securing and earning from a cryptocurrency network, and by extension, who controls it.
+The ASIC versus GPU debate is not merely a technical preference. It is a question about who gets to participate in securing a cryptocurrency network, and by extension, who controls it.
 
 ## What Are ASICs?
 
@@ -33,9 +33,9 @@ Modern Bitcoin ASICs in 2026 achieve remarkable specifications:
 | Power consumption | ~3,000W | ~300W |
 | Efficiency | ~15 J/TH | ~200,000 J/TH |
 | Cost | $5,000-$15,000 | $500-$2,000 |
-| Resale value (non-mining) | $0 | High (gaming, AI) |
+| Reuse outside mining | None | High (gaming, AI) |
 
-The efficiency gap is staggering. A single ASIC computes roughly 250,000 times more hashes per second than a high-end GPU while using only 10 times more power. This means that for every dollar spent on electricity, an ASIC produces approximately 25,000 times more mining output than a GPU.
+The efficiency gap is staggering. A single ASIC computes roughly 250,000 times more hashes per second than a high-end GPU while using only 10 times more power. Per unit of electricity, an ASIC produces roughly 25,000 times more SHA-256 hashes than a GPU.
 
 ### The ASIC Manufacturing Ecosystem
 
@@ -70,7 +70,7 @@ A typical GPU mining setup in 2026 consists of:
 - Minimal CPU and RAM (mining software is not CPU-intensive)
 - Mining software that connects to a pool or submits solutions to smart contracts
 
-The total investment for a competitive GPU mining rig ranges from $2,000 to $10,000, depending on GPU choice and quantity. Critically, this hardware has resale value beyond mining: GPUs are used for gaming, AI/ML training, video rendering, and scientific computing.
+The hardware cost depends on GPU choice and quantity. Critically, this hardware stays useful beyond mining: GPUs are used for gaming, AI/ML training, video rendering, and scientific computing.
 
 ## The Centralization Problem
 
@@ -110,9 +110,9 @@ Despite the centralization concerns, ASICs have genuine advantages:
 
 ASICs produce more hash power per unit of cost than any other hardware. This means that for a given level of network investment, an ASIC-secured network has more hash power and is therefore more expensive to attack.
 
-### Dedicated Investment
+### Committed Hardware
 
-ASIC miners have no alternative use for their hardware. This means their investment is fully committed to the network. If they attack the network or behave dishonestly, their hardware becomes worthless. This creates a strong alignment between miners and network health.
+ASIC miners have no alternative use for their hardware. This means their hardware is fully committed to the network. If they attack the network or behave dishonestly, their hardware becomes worthless. This creates a strong alignment between miners and network health.
 
 A GPU miner, by contrast, can switch to mining a different coin at any time with zero switching cost. This makes GPU-mined networks potentially more vulnerable to "drive-by" attacks from hash power that temporarily migrates from other networks.
 
@@ -131,11 +131,11 @@ GPUs are available from multiple manufacturers (NVIDIA, AMD, Intel), sold throug
 GPU miners can:
 
 - Switch between mining algorithms instantly
-- Mine whichever coin is most profitable at any given moment
+- Move between networks as their priorities change
 - Repurpose their hardware for gaming, AI, or other computing tasks
-- Sell their hardware at fair market value to non-miners
+- Hand the hardware on to non-miners
 
-This flexibility dramatically reduces the risk of mining. If a particular coin becomes unprofitable, the miner's capital is not stranded in a single-purpose machine.
+This flexibility reduces the risk of mining: the hardware is not stranded in a single-purpose machine.
 
 ### Broader Participation
 
@@ -165,33 +165,37 @@ Some cryptocurrency projects deliberately design their mining algorithms to resi
 | Zcash | Equihash | Memory-hard puzzle | ASICs were eventually developed |
 | Ravencoin | KAWPOW | GPU-optimized variant of ProgPoW | Largely GPU-mined |
 
-The history shows that simple ASIC resistance measures are often overcome given sufficient economic incentive. More sophisticated approaches, like RandomX's random program execution or algorithms requiring fundamentally diverse computation, have proven more durable.
+The history shows that simple ASIC resistance measures are often overcome once a network is large enough to justify custom hardware. More sophisticated approaches, like RandomX's random program execution or algorithms requiring fundamentally diverse computation, have proven more durable.
 
-## KeccakCollision: A Modern ASIC-Resistant Approach
+## KeccakCollision: An Experimental Design
 
-EVMORE's KeccakCollision algorithm represents a newer approach to ASIC resistance that leverages the structure of the mining puzzle itself, rather than relying solely on memory size or algorithmic complexity.
+EVMORE's KeccakCollision algorithm is an experiment in a different puzzle shape: instead of one hash below a target, it asks for several hashes that agree on some bits. Whether that shape actually resists ASICs is an open question. The algorithm's real cost has not been benchmarked yet, and there is no analysis showing it is memory-hard ([#6](https://github.com/cryptuon/evmore/issues/6)).
+
+> **Status:** EVMORE is an experimental research project. The token is a testnet demo with no value and is not deployed to mainnet; any mainnet deployment would happen only by community consensus.
 
 ### How KeccakCollision Works
 
-Traditional proof-of-work mining requires finding a single input whose hash is below a numeric target. KeccakCollision requires something fundamentally different: finding multiple values whose keccak256 hashes share matching bit patterns.
+Traditional proof-of-work mining requires finding a single input whose hash is below a numeric target. KeccakCollision requires something different: finding multiple values whose keccak256 hashes share matching bit patterns.
 
-Specifically, a miner must find K values (EVMORE uses K=4) such that when each value is hashed with the current mining challenge using keccak256, the resulting hashes share matching patterns in their first N bits (EVMORE uses N=16).
+Specifically, a miner must find K = 4 strictly ascending 32-byte values such that, when each value is hashed with the current mining challenge using keccak256, the resulting hashes share their lowest `difficulty` bits. Difficulty starts at 8 bits.
 
 ```
-Given challenge C, find values v1, v2, v3, v4 such that:
-  first_N_bits(keccak256(C + v1)) == first_N_bits(keccak256(C + v2))
-  == first_N_bits(keccak256(C + v3)) == first_N_bits(keccak256(C + v4))
+Given challenge C and difficulty d, find v1 < v2 < v3 < v4 such that:
+  low_d_bits(keccak256(C ++ v1)) == low_d_bits(keccak256(C ++ v2))
+  == low_d_bits(keccak256(C ++ v3)) == low_d_bits(keccak256(C ++ v4))
 ```
 
-### Why This Resists ASICs
+### The ASIC-Resistance Hypothesis
 
-The collision-finding requirement creates ASIC resistance through several mechanisms:
+The idea behind the design is:
 
-**Memory bandwidth dependency.** Finding collisions requires computing many hashes and storing them to check for matches. The more hashes you can store and compare, the more efficiently you find collisions. This creates a memory bandwidth bottleneck that limits the advantage of raw hashing speed.
+**Memory bandwidth dependency.** Finding collisions efficiently means computing many hashes and storing them to check for matches. If storage and comparison dominate, raw hashing speed matters less.
 
-**Non-linear scaling.** In traditional mining, doubling your hash rate exactly doubles your probability of finding a block. In collision finding, the relationship between hash rate and collision discovery is more complex. The birthday paradox means that the probability of finding collisions scales with the square root of the number of hashes computed, but only if those hashes can be efficiently stored and compared. This favors architectures with high memory bandwidth relative to compute, which describes GPUs and CPUs better than it describes typical ASICs.
+**Non-linear scaling.** Because of the birthday paradox, collision discovery does not scale linearly with hash rate when hashes must be stored and compared. That could favour architectures with high memory bandwidth relative to compute, which describes GPUs and CPUs better than typical ASICs.
 
-**On-chain verification.** KeccakCollision solutions are verified by an on-chain smart contract (KeccakCollisionVerifier.vy). The verification is lightweight (just recompute the hashes and check the bit patterns), but the solution finding is memory-intensive. This asymmetry between finding and verifying is the same principle that underlies all proof-of-work systems, but the specific nature of collision finding favors general-purpose hardware.
+**On-chain verification.** Solutions are verified by an on-chain contract (`KeccakCollisionVerifier.vy`) that recomputes four hashes and compares bits. Verifying is cheap; finding is the work.
+
+These are hypotheses, not results. At today's 8-bit difficulty a CPU finds a solution in a few hundred hashes, so no memory pressure arises at all, and the contract's difficulty retarget can currently only fall ([#4](https://github.com/cryptuon/evmore/issues/4)). A real cost benchmark is tracked in [#6](https://github.com/cryptuon/evmore/issues/6).
 
 ## Head-to-Head: ASIC vs GPU Mining Comparison
 
@@ -255,18 +259,17 @@ For miners deciding between ASIC and GPU mining in 2026, the decision depends on
 
 ### Consider Smart Contract Mining If:
 
-- You want to mine tokens that are immediately composable with DeFi
-- You prioritize fair-launch projects with no premine
-- You prefer ASIC-resistant algorithms like KeccakCollision
-- You want verifiable mining rules enforced by immutable smart contracts
-- You are interested in projects like EVMORE that combine Bitcoin-style scarcity with Ethereum-based programmability
+- You want to study proof-of-work rules enforced by a smart contract
+- You are interested in fair-launch designs with no premine
+- You want to experiment with puzzle designs like KeccakCollision on a local network
+- You are comfortable that research tokens like EVMORE's are testnet demos with no value
 
 ## Conclusion
 
 The ASIC versus GPU mining debate is fundamentally a debate about who gets to participate in cryptocurrency networks. ASICs maximize efficiency at the cost of accessibility and decentralization. GPUs sacrifice peak efficiency for flexibility, broad availability, and lower barriers to entry.
 
-Neither approach is universally superior. For Bitcoin, with its massive network effect and $1 trillion+ market cap, ASIC mining provides an enormous security budget that helps justify its position as the premier store of value. For newer projects focused on fair distribution and decentralization, ASIC-resistant algorithms that keep mining accessible on commodity hardware are the more appropriate choice.
+Neither approach is universally superior. For Bitcoin, with its very large network, ASIC mining provides a large security budget. For newer designs focused on fair distribution, keeping mining accessible on commodity hardware is the more natural goal.
 
-Projects like EVMORE, with its KeccakCollision algorithm, represent a deliberate design decision to prioritize decentralized participation over raw hashing efficiency. By requiring memory-hard collision finding rather than simple hash-below-target computation, KeccakCollision keeps mining viable on the GPUs and CPUs that hundreds of millions of people already own.
+EVMORE's KeccakCollision is one experiment toward that goal. Its design aims at collision finding rather than simple hash-below-target computation, but whether it favours GPUs and CPUs in practice has not been measured yet ([#6](https://github.com/cryptuon/evmore/issues/6)). EVMORE itself is a research project: the token is a testnet demo with no value, and any mainnet deployment would happen only by community consensus.
 
 The battle for decentralization in mining is ongoing. As new algorithms emerge and hardware evolves, the balance between efficiency and accessibility will continue to shift. But the underlying principle remains constant: the more people who can mine, the more decentralized the network, and decentralization is the property that makes cryptocurrency fundamentally different from every financial system that came before it.

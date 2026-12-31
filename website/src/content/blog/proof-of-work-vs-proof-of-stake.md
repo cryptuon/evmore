@@ -2,7 +2,7 @@
 title: "Proof of Work vs Proof of Stake: The Complete 2026 Comparison"
 description: "Proof of Work uses computational power to secure blockchains while Proof of Stake uses locked capital. Compare security, decentralization, energy use, and where each model fits in 2026."
 date: 2026-03-23
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [proof-of-work, proof-of-stake, consensus, mining, blockchain]
 seoKeywords: ["proof of work vs proof of stake", "PoW vs PoS", "consensus mechanism comparison"]
 comparison: true
@@ -41,9 +41,9 @@ Not all Proof of Work is the same. Different algorithms target different types o
 | Ethash | Ethereum Classic | GPU-optimized | Partially |
 | RandomX | Monero | CPU-optimized | Yes |
 | Equihash | Zcash | Memory-intensive | Partially |
-| KeccakCollision | EVMORE | Memory-hard | Yes |
+| KeccakCollision | EVMORE (research, testnet only) | Collision search, not yet benchmarked | Unproven (#6) |
 
-The choice of algorithm directly impacts decentralization. SHA-256 mining is now dominated by a handful of companies operating massive ASIC farms. Memory-hard algorithms like KeccakCollision are specifically designed to keep mining accessible to individuals using consumer hardware.
+The choice of algorithm directly impacts decentralization. SHA-256 mining is now dominated by a handful of companies operating massive ASIC farms. Memory-hard algorithms like Ethash and RandomX were designed to keep mining accessible to individuals using consumer hardware.
 
 ## How Proof of Stake Functions
 
@@ -121,7 +121,7 @@ This efficiency advantage is real and significant. However, it comes with a trad
 |----------------|-----|-----|
 | Revenue model | Block rewards + fees | Staking rewards + fees |
 | Capital requirements | Ongoing (electricity) | Upfront (stake) |
-| Yield on investment | Variable, competitive | More predictable (4-7% typical) |
+| Return profile | Varies with hashrate and costs | Tied to stake size and network issuance |
 | Token distribution | Miners sell to cover costs | Validators compound |
 | Inflation recipients | Active participants | Capital holders |
 | Entry/exit speed | Slow (hardware acquisition) | Moderate (staking queues) |
@@ -152,7 +152,7 @@ The censorship concern is particularly noteworthy. In the months following The M
 
 Despite the industry trend toward PoS, Proof of Work continues to serve critical functions:
 
-**Store of value.** Bitcoin's PoW security model is a core reason it is treated as digital gold. The physical cost of mining creates an anchor to real-world value that PoS systems lack.
+**Externally measurable security.** Bitcoin's PoW security rests on a physical cost of mining that can be observed from outside the system, which PoS security does not have in the same form.
 
 **Censorship resistance.** PoW mining can be done anonymously. Miners do not need to register, identify themselves, or maintain uptime records. This makes PoW networks more resistant to regulatory pressure and censorship.
 
@@ -178,13 +178,13 @@ PoS has clear advantages in several areas:
 
 The binary PoW vs PoS framing misses an important development: hybrid approaches that combine elements of both models.
 
-**EVMORE's approach** is instructive. As an ERC-20 token on Ethereum, EVMORE uses PoW mining for token distribution while inheriting Ethereum's PoS consensus for transaction finality. Miners compete using the KeccakCollision algorithm to earn EVMORE tokens, but the mining solutions are verified and recorded on Ethereum's PoS-secured blockchain.
+**EVMORE** is a research example of this. It is an experimental ERC-20 (its token is a testnet demo with no value, running only on local networks today) that uses PoW mining for token distribution while relying on the host chain's PoS consensus for transaction finality. Miners solve KeccakCollision puzzles, and a contract on the PoS-secured chain verifies each solution before minting test tokens.
 
-This hybrid model captures key benefits of both systems:
-- Fair, work-based distribution (PoW benefit)
+The hybrid design aims to combine:
+- Work-based distribution without a sale (PoW benefit)
 - Energy-efficient base layer security (PoS benefit)
-- ASIC-resistant, accessible mining (memory-hard PoW benefit)
-- Smart contract composability (Ethereum PoS benefit)
+- Accessible mining, if the puzzle's hardware behaviour holds up once benchmarked (#6)
+- Issuance rules that anyone can read in a smart contract
 
 Other hybrid approaches include:
 - **Merged mining**: Mining multiple chains with the same work
@@ -210,6 +210,6 @@ There is no universally correct answer in the PoW vs PoS debate. The right choic
 
 Proof of Work and Proof of Stake are not competing solutions to the same problem -- they are different tools optimized for different priorities. PoW provides unmatched security guarantees anchored in physical reality and enables fair token distribution. PoS offers environmental efficiency, scalability, and economic elegance.
 
-The most interesting developments in 2026 are happening at the intersection, where projects leverage the strengths of both models. EVMORE exemplifies this approach: using memory-hard KeccakCollision proof-of-work mining for fair token distribution while building on Ethereum's proof-of-stake security for transaction finality. This combination delivers the fair launch and ASIC resistance of PoW with the efficiency and composability of the PoS ecosystem.
+Some of the most interesting experiments in 2026 sit at the intersection. EVMORE is one: proof-of-work mining for token distribution on top of a proof-of-stake chain for finality. It is research, with known open problems (proofs that can be front-run, owner powers until renounced, a difficulty retarget that can only fall, and an unbenchmarked puzzle), and any mainnet deployment would happen only by community consensus.
 
-Understanding both mechanisms -- their strengths, weaknesses, and appropriate use cases -- is essential for anyone participating in the blockchain ecosystem, whether as a developer, investor, or user.
+Understanding both mechanisms -- their strengths, weaknesses, and appropriate use cases -- is essential for anyone participating in the blockchain ecosystem, whether as a developer, researcher or user.

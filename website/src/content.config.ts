@@ -9,7 +9,7 @@ const blog = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    author: z.string().default('EVMORE Team'),
+    author: z.string().default('Cryptuon Research contributors'),
     tags: z.array(z.string()),
     image: z.string().optional(),
     imageAlt: z.string().optional(),

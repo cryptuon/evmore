@@ -2,7 +2,7 @@
 title: "Cross-Chain Bridges: How Crypto Moves Between Blockchains"
 description: "Cross-chain bridges transfer crypto between blockchains using lock-and-mint or burn-and-mint models, but carry security risks as shown by Ronin and Wormhole hacks."
 date: 2026-04-05
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [bridges, cross-chain, security, multi-chain, interoperability]
 seoKeywords: ["cross-chain bridge explained", "crypto bridge", "how bridges work"]
 comparison: false
@@ -13,7 +13,7 @@ The cryptocurrency ecosystem is not a single network. It is a collection of inde
 
 Cross-chain bridges emerged to solve this fragmentation problem. They allow tokens and data to move between blockchains without relying on a centralized intermediary. In theory, bridges unlock the full potential of a multi-chain ecosystem, letting users access DeFi protocols, liquidity, and applications across any chain. In practice, bridges have also become one of the largest sources of security risk in the entire cryptocurrency industry, with over $2.5 billion stolen in bridge exploits between 2021 and 2024.
 
-This article explains how cross-chain bridges work, what security risks they carry, the major bridge designs currently in use, and how newer projects like EVMORE are approaching the bridge challenge with caution.
+This article explains how cross-chain bridges work, what security risks they carry, the major bridge designs currently in use, and how a research project like EVMORE approaches bridge design on paper.
 
 ## What Is a Cross-Chain Bridge?
 
@@ -186,43 +186,35 @@ Some bridges implement regular proof-of-reserve audits, where the locked collate
 
 Rather than deploying a fully automated bridge from day one, some projects take a staged approach, starting with more conservative mechanisms and gradually increasing automation as the system proves itself.
 
-## EVMORE's Approach to Cross-Chain Bridging
+## EVMORE's Bridge Design (Research Only)
 
-EVMORE takes a deliberately cautious, staged approach to cross-chain expansion. Rather than launching with a bridge immediately, the project implements bridges as part of a multi-stage deployment architecture, with each stage activated only when the project reaches specific treasury milestones.
+EVMORE is an experimental research project. Its token is a testnet demo with no value, it is not deployed to mainnet, and its bridge contracts are a roadmap design only: they are not deployed and have no audit ([#34](https://github.com/cryptuon/evmore/issues/34)). Any mainnet deployment, and with it any real bridge, would happen only by community consensus.
 
-### Stage 1: Ethereum Only
+The design sketches a staged path rather than launching with a bridge:
 
-In the initial stage, EVMORE operates exclusively on Ethereum. There is no bridge, no cross-chain complexity, and no additional attack surface. All mining, verification, and token transfers happen on a single chain.
+### Stage 1: One Chain, No Bridge
 
-This single-chain phase allows the project to establish a security track record and build community confidence before introducing cross-chain complexity.
+The first stage runs on a single chain. There is no bridge, no cross-chain complexity and no additional attack surface. All mining, verification and token transfers happen on one chain. Today even this stage exists only on local development networks; a public L2 testnet is planned ([#25](https://github.com/cryptuon/evmore/issues/25)).
 
-### Stage 2: Manual Processing Bridge (Polygon)
+### Stage 2: Manually Processed Bridge
 
-The second stage introduces a bridge to Polygon, but with a critical design choice: manual processing. Rather than fully automated validator-based transfers, the bridge uses a controlled process that limits the speed and scale of cross-chain transfers.
+The second stage sketches a bridge with manual processing rather than fully automated validator-based transfers. `contracts/bridges/` contains draft source-chain and wrapped-token contracts for this design. Manual processing adds latency but reduces the attack surface: a compromised validator cannot drain the bridge instantly because transfers require human review. The trade-off is that the bridge depends on whoever does the review.
 
-The EVMOREBridgeStage2 smart contract implements the source-chain side of the bridge, while the wEVMOREPolygon contract handles the wrapped token on Polygon. This dual-contract architecture ensures that bridge logic is transparent and auditable on both chains.
+### Stages 3 and 4: More Chains and Federated Mining
 
-Manual processing adds latency but dramatically reduces the attack surface. A compromised validator cannot drain the bridge instantly because transfers require human review and approval. This design explicitly trades convenience for security.
+Later stages describe more chains and cross-chain mining. They are research notes, not plans with dates.
 
-### Stage 3: Multi-Chain Expansion
+### Design Principles and Open Problems
 
-The third stage extends bridge support to additional chains (Arbitrum, Base), adding more pathways for cross-chain transfer. By this point, the bridge contracts have been live and tested on the Ethereum-Polygon pathway, providing confidence in their design.
+The design borrows from the lessons of bridge exploits:
 
-### Stage 4: Federated Mining
+**Minimized locked value:** Each stage limits bridge capacity, avoiding large locked token pools that attract attackers.
 
-The final stage introduces cross-chain mining, where miners on different chains can participate in EVMORE mining and have their rewards reflected across the multi-chain deployment. This is the most complex stage and is only activated once the project has substantial treasury backing and a proven bridge track record.
+**Upgrade through migration:** Rather than upgrading bridge contracts in place, the design migrates between distinct contracts for each stage.
 
-### Design Principles
+**Bridge hooks in the token, with a real risk today:** The `EvmoreToken` contract includes bridge functions (`setBridgeContract`, `enableBridgeMint`, `enableBridgeBurn`, `bridgeMint`, `bridgeBurn`) that are off at deployment. Once the owner enables them, there is no function to switch them off again, and the bridge address can mint up to the 21M cap to anyone without mining and burn tokens from any holder without approval. Fair launch only holds once these owner powers are removed or renounced ([#2](https://github.com/cryptuon/evmore/issues/2)). This is exactly the kind of trusted-party risk the exploits above illustrate.
 
-EVMORE's bridge approach reflects several principles drawn from the lessons of bridge exploits:
-
-**Minimized locked value:** Each stage introduces limited bridge capacity, avoiding the accumulation of massive locked token pools that attract attackers.
-
-**Treasury-gated activation:** Bridge stages are activated only when the EVMORE treasury reaches specific thresholds (1K EVMORE for Stage 2, 10K for Stage 3, 100K for Stage 4). This ensures that bridge complexity is only introduced when the project has sufficient resources to monitor and maintain it.
-
-**Upgrade through migration:** Rather than upgrading bridge contracts in place (which has been a source of vulnerabilities), EVMORE uses migration between distinct contracts for each stage. This avoids the risks associated with in-place upgrades.
-
-**Built-in bridge hooks:** The EvmoreToken contract includes bridge functions (setBridgeContract, bridgeMint, bridgeBurn) that are dormant until activated. This means the token contract is bridge-ready from deployment, but no bridge functionality is exposed until explicitly enabled.
+Earlier versions of this design gated each stage on treasury thresholds. The contracts have no treasury, so those triggers have been dropped.
 
 ## Best Practices for Bridge Users
 
@@ -278,6 +270,6 @@ Cross-chain bridges solve a fundamental problem in the multi-chain cryptocurrenc
 
 The history of bridge exploits, from Ronin to Wormhole to Nomad, demonstrates that bridge security is not a theoretical concern. Billions of dollars have been lost to bridge vulnerabilities, and the complexity of cross-chain verification continues to be a rich attack surface.
 
-Projects like EVMORE are taking a measured approach, introducing cross-chain capabilities through staged deployment rather than launching with full bridge functionality from day one. This philosophy -- start simple, prove security, then expand -- reflects hard-learned lessons from the bridge exploits of recent years.
+Research designs like EVMORE's sketch a staged approach instead of launching with full bridge functionality from day one. The philosophy (start simple, prove security, then expand) reflects hard-learned lessons from the bridge exploits of recent years, but a design on paper proves nothing until it is built, audited and run.
 
 For users, the practical advice is straightforward: understand the security model of any bridge you use, prefer battle-tested designs, and never assume that a bridge is as secure as the underlying blockchains it connects. Cross-chain interoperability is essential for the future of cryptocurrency, but achieving it safely remains one of the industry's most important open challenges.

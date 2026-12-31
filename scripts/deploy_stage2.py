@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 EVMORE Stage 2 Deployment Script
-Deploy Polygon bridge when treasury reaches 1K EVMORE
+Deploy Polygon bridge when the deployer balance reaches 1K EVMORE
 """
 
 import sys
@@ -16,7 +16,7 @@ def log_info(message):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print(f"[{timestamp}] {message}")
 
-def check_treasury_requirement(evmore_contract, deployer_address, threshold=1000):
+def check_deployer_balance(evmore_contract, deployer_address, threshold=1000):
     """Check if deployer has enough EVMORE for Stage 2"""
     balance = evmore_contract.balanceOf(deployer_address)
     balance_evmore = balance / 10**18
@@ -25,7 +25,7 @@ def check_treasury_requirement(evmore_contract, deployer_address, threshold=1000
     log_info(f"🎯 Required for Stage 2: {threshold} EVMORE")
 
     if balance_evmore >= threshold:
-        log_info(f"✅ Treasury requirement met!")
+        log_info(f"✅ Deployer balance threshold met!")
         return True
     else:
         log_info(f"❌ Need {threshold - balance_evmore:.2f} more EVMORE")
@@ -111,10 +111,10 @@ def deploy_stage2():
             deployer = accounts[0]
             log_info(f"👤 Deployer: {deployer.address}")
 
-            # Check treasury requirement
+            # Check deployer balance threshold
             evmore = project.EvmoreToken.at(evmore_address)
-            if not check_treasury_requirement(evmore, deployer.address):
-                log_info("❌ Insufficient EVMORE treasury for Stage 2")
+            if not check_deployer_balance(evmore, deployer.address):
+                log_info("❌ Deployer balance below the Stage 2 threshold")
                 sys.exit(1)
 
             # Deploy bridge on Ethereum
@@ -214,7 +214,7 @@ def deploy_stage2():
     print("   📋 Manual Processing: Bridge operator reviews each transaction")
     print("   🔒 Security First:   Conservative limits for initial rollout")
     print("   ⚡ Speed:            1-6 hours processing time")
-    print("   🏦 Revenue:          Bridge fees accumulate for treasury")
+    print("   🏦 Fees:             Bridge fees go to the fee recipient set in the bridge contract")
     print()
     print("🚀 BRIDGE OPERATIONS:")
     print("   1. Ethereum → Polygon:")
@@ -227,7 +227,7 @@ def deploy_stage2():
     print("      • Operator verifies and mints EVMORE on Ethereum")
     print()
     print("📈 NEXT MILESTONES:")
-    print("   🎯 Stage 3 Threshold: 10K EVMORE treasury")
+    print("   🎯 Stage 3 Threshold: 10K EVMORE deployer balance")
     print("   🌐 Additional Networks: Arbitrum, Base")
     print("   🤖 Automated Processing: Multi-sig validators")
     print("   🏛️ Governance: Community voting")

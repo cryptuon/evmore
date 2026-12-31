@@ -8,12 +8,13 @@ const posts = (await getCollection('blog'))
   .slice(0, 3);
 
 const faqItems = [
-  { q: 'What is EVMORE?', a: 'EVMORE is a fair-launch ERC-20 digital gold cryptocurrency on Ethereum that uses KeccakCollision proof-of-work mining. It has a fixed 21 million supply cap with Bitcoin-style halving.' },
-  { q: 'How do I mine EVMORE?', a: 'EVMORE uses the KeccakCollision algorithm, which is memory-hard and ASIC-resistant. You can mine using a CPU or GPU by finding collision patterns that satisfy the current difficulty requirement.' },
-  { q: 'What makes EVMORE different from Bitcoin?', a: 'EVMORE is an ERC-20 token on Ethereum with ASIC-resistant mining, smart contract programmability, and a staged cross-chain architecture. Unlike Bitcoin, mining solutions are verified on-chain.' },
-  { q: 'Is EVMORE a fair launch?', a: 'Yes. EVMORE has zero premine, no ICO, and no venture capital funding. All tokens are mined by the community through proof-of-work.' },
-  { q: 'What is the EVMORE halving schedule?', a: 'The initial block reward is 50 EVMORE. Rewards halve every 210,000 blocks, identical to Bitcoin\'s scarcity model, until the 21 million supply cap is reached.' },
-  { q: 'What is KeccakCollision mining?', a: 'KeccakCollision is a memory-hard proof-of-work algorithm where miners must find multiple values whose keccak256 hashes share matching bit patterns. This resists ASIC optimization and keeps mining accessible.' },
+  { q: 'What is EVMORE?', a: 'EVMORE is an experimental, open-source 21-million-cap ERC-20 written in Vyper. Its supply is issued only through proof-of-work mining checked by an on-chain verifier. It is research infrastructure, not a financial product.' },
+  { q: 'Does the EVMORE token have value?', a: 'No. EVMORE is a testnet research demo. It is not deployed to mainnet, has no value, and cannot be bought or traded. Anyone offering to sell, airdrop or list EVMORE is running a scam. Any mainnet deployment would happen only by community consensus.' },
+  { q: 'How do I mine EVMORE?', a: 'Today you can mine on a local development network: miners search off-chain for four ascending values whose keccak256 hashes share their lowest difficulty bits, then submit the proof on-chain. Mining earns only test tokens. A public L2 testnet is planned.' },
+  { q: 'What makes EVMORE different from Bitcoin?', a: 'EVMORE is an ERC-20 contract on an EVM chain, not its own blockchain. Every mining solution is verified on-chain by a 62-line Vyper verifier, and issuance follows a Bitcoin-style 21M cap with halving.' },
+  { q: 'Is EVMORE a fair launch?', a: 'The design has no premine, presale or team allocation. Fair launch only holds once the owner powers (pause and bridge minting) are removed or renounced, which is tracked in issue #2. There has been no third-party audit.' },
+  { q: 'What is the EVMORE halving schedule?', a: 'The initial block reward is 50 EVMORE. Rewards halve every 210,000 mined blocks until the 21 million supply cap is reached.' },
+  { q: 'What is KeccakCollision mining?', a: 'KeccakCollision is a proof-of-work puzzle where miners find several values whose keccak256 hashes share matching low bits. Its real cost has not been benchmarked yet, and there is no analysis showing it is memory-hard or ASIC-resistant (issue #6).' },
 ];
 
 const faqJsonLd = {
@@ -33,20 +34,16 @@ const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'EVMORE',
-  applicationCategory: 'FinanceApplication',
-  operatingSystem: 'Ethereum',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Ethereum Virtual Machine',
+  isAccessibleForFree: true,
 };
 ---
 
 <BaseLayout
-  title="EVMORE - Digital Gold on Ethereum"
-  description="EVMORE is a fair-launch ERC-20 cryptocurrency with a 21 million supply cap, KeccakCollision ASIC-resistant mining, and Bitcoin-style halving. No premine, no ICO. Mine digital gold on Ethereum."
-  seoKeywords={['digital gold cryptocurrency', 'EVMORE', 'fair launch crypto', 'ASIC resistant mining', 'ERC-20 mining token', 'proof of work Ethereum', 'KeccakCollision']}
+  title="EVMORE - Experimental Fair-Launch Proof-of-Work ERC-20"
+  description="EVMORE is an experimental, open-source fair-launch ERC-20 with a 21 million supply cap, on-chain-verified KeccakCollision mining, and Bitcoin-style halving. The token is a testnet demo with no value."
+  seoKeywords={['fair launch token research', 'EVMORE', 'fair launch crypto', 'on-chain verified proof of work', 'ERC-20 mining token', 'proof of work Ethereum', 'KeccakCollision']}
   jsonLd={[faqJsonLd, softwareJsonLd]}
 >
   <!-- Hero -->
@@ -54,11 +51,15 @@ const softwareJsonLd = {
     <div class="max-w-3xl mx-auto">
       <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
         <span class="text-gradient">EVMORE</span><br />
-        Digital Gold on Ethereum
+        Fair-Launch Proof of Work, Verified On-Chain
       </h1>
       <p class="text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
-        A fair-launch proof-of-work cryptocurrency with ASIC-resistant KeccakCollision mining,
-        a 21 million supply cap, and Bitcoin-style halving. No premine. No ICO.
+        An experimental, open-source ERC-20 research project: KeccakCollision mining checked by an
+        on-chain verifier, a 21 million supply cap, and Bitcoin-style halving. No premine. No presale.
+      </p>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
+        Token status: testnet research demo with no value. Not deployed to mainnet. No third-party audit.
+        Any mainnet deployment would happen only by community consensus.
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="/app/dashboard/" class="btn-primary text-base px-6 py-3">Launch Dashboard</a>
@@ -69,7 +70,7 @@ const softwareJsonLd = {
 
   <!-- Token Economics -->
   <section class="py-12">
-    <h2 class="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">Token Economics</h2>
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">Supply Design</h2>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
       <div class="card p-6 text-center">
         <p class="text-3xl font-bold text-primary-500">21M</p>
@@ -95,20 +96,20 @@ const softwareJsonLd = {
     <h2 class="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">Why EVMORE?</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
       <div class="card p-6">
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">ASIC-Resistant Mining</h3>
-        <p class="text-gray-600 dark:text-gray-400">KeccakCollision is memory-hard, preventing ASIC dominance and keeping mining accessible to everyone with a CPU or GPU.</p>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Simple, Checkable Mining</h3>
+        <p class="text-gray-600 dark:text-gray-400">At the launch difficulty a CPU can find KeccakCollision solutions on a local network. Its real cost and ASIC resistance have not been benchmarked yet (issue #6).</p>
       </div>
       <div class="card p-6">
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Fair Launch</h3>
-        <p class="text-gray-600 dark:text-gray-400">Zero premine, zero ICO, zero venture funding. Every token is earned through proof-of-work mining by the community.</p>
+        <p class="text-gray-600 dark:text-gray-400">No premine, presale or team allocation in the design. New supply comes only from mining, once the owner powers are renounced (issue #2).</p>
       </div>
       <div class="card p-6">
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">On-Chain Verification</h3>
-        <p class="text-gray-600 dark:text-gray-400">Mining solutions are verified directly on-chain by smart contracts, enabling trustless integration with DeFi and other protocols.</p>
+        <p class="text-gray-600 dark:text-gray-400">Mining solutions are verified directly on-chain by a 62-line Vyper verifier, so the issuance rules can be read and checked, not just claimed.</p>
       </div>
       <div class="card p-6">
-        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Cross-Chain Vision</h3>
-        <p class="text-gray-600 dark:text-gray-400">A staged architecture progressively expands from Ethereum-only to federated cross-chain mining across Polygon, Arbitrum, and Base.</p>
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Open Research</h3>
+        <p class="text-gray-600 dark:text-gray-400">Known design issues (front-running, Sybil reward split, difficulty that can only fall) are tracked in public. Cross-chain bridges are roadmap designs only and are not deployed.</p>
       </div>
     </div>
   </section>

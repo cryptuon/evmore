@@ -10,17 +10,17 @@ const breadcrumbs = [
 const scholarlyJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ScholarlyArticle',
-  name: 'EVMORE: Digital Gold on Ethereum',
-  author: { '@type': 'Organization', name: 'EVMORE' },
-  description: 'Technical whitepaper describing the EVMORE digital gold cryptocurrency, KeccakCollision proof-of-work algorithm, and staged cross-chain deployment architecture.',
+  name: 'EVMORE: A Fair-Launch Proof-of-Work ERC-20 with On-Chain Verification',
+  author: { '@type': 'Organization', name: 'Cryptuon Research contributors' },
+  description: 'Technical whitepaper describing the EVMORE research design: the KeccakCollision proof-of-work puzzle, on-chain verification, and a staged cross-chain architecture that exists only as a roadmap design.',
   url: new URL('/whitepaper/', Astro.site).href,
 };
 ---
 
 <BaseLayout
   title="EVMORE Whitepaper"
-  description="Read the EVMORE whitepaper covering the KeccakCollision proof-of-work algorithm, digital gold economics, and staged cross-chain deployment architecture."
-  seoKeywords={['EVMORE whitepaper', 'KeccakCollision algorithm', 'digital gold cryptocurrency whitepaper', 'proof of work ERC-20']}
+  description="Read the EVMORE whitepaper covering the KeccakCollision proof-of-work algorithm, supply and halving design, and staged cross-chain architecture. EVMORE is experimental and its token has no value."
+  seoKeywords={['EVMORE whitepaper', 'KeccakCollision algorithm', 'fair launch token design', 'proof of work ERC-20']}
   jsonLd={scholarlyJsonLd}
 >
   <Breadcrumbs items={breadcrumbs} />
@@ -28,23 +28,31 @@ const scholarlyJsonLd = {
   <div class="max-w-4xl mx-auto">
     <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">EVMORE Whitepaper</h1>
     <p class="text-lg text-gray-600 dark:text-gray-400 mb-10">
-      The EVMORE whitepaper describes the design and implementation of a digital gold cryptocurrency on Ethereum
-      using KeccakCollision proof-of-work mining.
+      The EVMORE whitepaper describes the design of a fixed-supply ERC-20 whose tokens are issued only through
+      KeccakCollision proof-of-work mining verified on-chain.
     </p>
+    <div class="card p-5 mb-10 text-sm text-gray-600 dark:text-gray-400">
+      <strong>Read this first.</strong> The whitepaper is a design document, and parts of it describe goals the
+      current contracts do not meet yet. EVMORE is experimental: the token is a testnet research demo with no
+      value, it is not deployed to mainnet, and there has been no third-party audit. The owner keeps significant
+      powers until they are renounced (issue #2), and known design issues are tracked in issues #1, #3, #4 and #6.
+      Any mainnet deployment would happen only by community consensus. Where the PDF and the README disagree,
+      the README and the contracts are current.
+    </div>
 
     <div class="card p-8 mb-10">
       <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Abstract</h2>
       <p class="text-gray-600 dark:text-gray-400 mb-4">
-        EVMORE introduces a digital gold token on Ethereum that combines Bitcoin's proven scarcity model with
-        smart contract programmability and ASIC-resistant mining. The KeccakCollision algorithm requires miners to
-        find collision patterns in keccak256 hashes, creating a memory-hard proof-of-work that resists hardware
-        specialization while enabling on-chain verification.
+        EVMORE is an ERC-20 design that pairs Bitcoin's issuance schedule with smart-contract verification of
+        every mining solution. The KeccakCollision puzzle asks miners to find several values whose keccak256
+        hashes share matching low bits, which a short Vyper contract can check on-chain. Whether it resists
+        hardware specialization has not been measured yet (issue #6).
       </p>
       <p class="text-gray-600 dark:text-gray-400 mb-4">
-        A 4-stage deployment architecture allows the network to bootstrap from a single Ethereum deployment and
-        progressively expand to federated cross-chain mining as the community-driven treasury grows. With a fixed
-        21 million supply cap, Bitcoin-style halving, and zero premine, EVMORE delivers the economic properties
-        of physical gold in a decentralized, programmable form.
+        The paper also sketches a staged architecture that would expand from a single chain to federated
+        cross-chain mining. That architecture is a roadmap design only: no bridge is deployed, and the contracts
+        have no treasury. The supply side is a fixed 21 million cap, Bitcoin-style halving and no premine. The
+        project makes no claim about the token's value.
       </p>
     </div>
 
@@ -53,19 +61,19 @@ const scholarlyJsonLd = {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="card p-5">
           <h3 class="font-semibold text-gray-900 dark:text-white mb-2">KeccakCollision Algorithm</h3>
-          <p class="text-sm text-gray-600 dark:text-gray-400">A novel proof-of-work scheme based on finding collision patterns in keccak256 hashes, providing memory-hardness and ASIC resistance while being efficiently verifiable on-chain.</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400">A proof-of-work puzzle based on matching low bits across several keccak256 hashes, cheap to verify on-chain. Its cost and ASIC resistance are not yet benchmarked (issue #6).</p>
         </div>
         <div class="card p-5">
           <h3 class="font-semibold text-gray-900 dark:text-white mb-2">On-Chain Mining Verification</h3>
-          <p class="text-sm text-gray-600 dark:text-gray-400">Mining solutions are verified by a smart contract, enabling trustless integration with DeFi protocols and eliminating the need for centralized mining pools.</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400">Mining solutions are verified by a 62-line Vyper contract, so anyone can read and check the issuance rules instead of trusting a server.</p>
         </div>
         <div class="card p-5">
           <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Staged Cross-Chain Architecture</h3>
-          <p class="text-sm text-gray-600 dark:text-gray-400">A self-funding deployment model that progressively expands from Ethereum-only to federated mining across multiple chains as the treasury grows organically.</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400">A roadmap design for expanding from one chain to federated mining across several chains. Not deployed; any stage beyond testnet needs community consensus.</p>
         </div>
         <div class="card p-5">
-          <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Digital Gold Economics</h3>
-          <p class="text-sm text-gray-600 dark:text-gray-400">21 million supply cap, Bitcoin-style halving every 210,000 blocks, zero premine, and difficulty-adjusted 10-minute block targets create predictable scarcity.</p>
+          <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Supply Design</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-400">21 million supply cap, halving every 210,000 mined blocks, no premine, and at least 10 minutes between blocks. Difficulty can currently only fall (issue #4).</p>
         </div>
       </div>
     </section>
@@ -83,7 +91,7 @@ const scholarlyJsonLd = {
               <li>On-Chain Verification</li>
             </ul>
           </li>
-          <li>Token Economics
+          <li>Supply Design
             <ul>
               <li>Supply Schedule and Halving</li>
               <li>Difficulty Adjustment</li>

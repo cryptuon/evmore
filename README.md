@@ -73,7 +73,7 @@ flowchart LR
     Owner(["Owner address"])
 
     subgraph Dashboard["Dashboard"]
-        API["backend/ (Rust, axum + alloy): /api/overview, /api/price"]
+        API["backend/ (Rust, axum + alloy): /api/overview, /api/price (ETH/USD only)"]
         UI["frontend/ (Vue 3 + ethers.js)"]
     end
 
@@ -135,6 +135,8 @@ uv run python scripts/deploy_testnet.py
 ```
 
 Hardhat and Vyper both target the `cancun` EVM (`ape-config.yaml`). The dashboard is not in CI ([#11](https://github.com/cryptuon/evmore/issues/11)): `cd backend && cargo build` and `cd frontend && npm ci && npm run build`.
+
+The dashboard's `/api/price` endpoint returns only the ETH/USD price and its 24-hour change from CoinGecko. The dashboard shows it as an "ETH Price" tile. The response also has `evmore_usd` and `evmore_usd_24h_change` fields, which are always `null`. There is no EVMORE price: the token is a testnet demo with no value and is not traded anywhere.
 
 ## Project layout
 

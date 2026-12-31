@@ -1,8 +1,8 @@
 ---
 title: "ERC-20 Tokens Explained: How Tokens Work on Ethereum"
-description: "ERC-20 is Ethereum's standard interface for fungible tokens, defining transfer, balance, and approval functions. Learn how ERC-20 tokens work, how they differ from ETH, and how they power DeFi."
+description: "ERC-20 is Ethereum's standard interface for fungible tokens, defining transfer, balance, and approval functions. Learn how ERC-20 tokens work, how they differ from ETH, and how applications use them."
 date: 2026-03-26
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [ERC-20, Ethereum, tokens, smart-contracts, DeFi]
 seoKeywords: ["ERC-20 tokens explained", "what is ERC-20", "Ethereum token standard"]
 comparison: false
@@ -15,7 +15,7 @@ ERC-20 is a technical standard for creating fungible tokens on the Ethereum bloc
 
 Before ERC-20, every token on Ethereum implemented its own interface. Wallets, exchanges, and other applications had to write custom code to interact with each token. ERC-20 solved this by defining a common set of functions and events that all compliant tokens must implement. Once a wallet supports ERC-20, it automatically works with every ERC-20 token -- whether it was created in 2015 or yesterday.
 
-As of 2026, there are over 500,000 ERC-20 tokens deployed on Ethereum mainnet. They represent everything from stablecoins (USDC, USDT, DAI) and governance tokens (UNI, AAVE, MKR) to meme coins and mining-based digital assets like EVMORE. The standard has been so successful that virtually every smart contract platform (Polygon, Arbitrum, Base, BNB Chain) has adopted compatible token standards.
+As of 2026, there are over 500,000 ERC-20 tokens deployed on Ethereum mainnet. They represent everything from stablecoins (USDC, USDT, DAI) and governance tokens (UNI, AAVE, MKR) to meme coins. Research projects such as EVMORE, an experimental mineable ERC-20 that runs only on local test networks today, use the same standard. The standard has been so successful that virtually every smart contract platform (Polygon, Arbitrum, Base, BNB Chain) has adopted compatible token standards.
 
 ## How ERC-20 Tokens Differ from ETH
 
@@ -49,7 +49,7 @@ The ERC-20 standard defines six mandatory functions and two events. Every compli
 function totalSupply() view returns (uint256)
 ```
 
-For fixed-supply tokens, this returns a constant. For tokens with minting or burning mechanisms, this value changes over time. EVMORE's `totalSupply` increases as miners discover new blocks, up to the 21 million hard cap.
+For fixed-supply tokens, this returns a constant. For tokens with minting or burning mechanisms, this value changes over time. In EVMORE's experimental contract, `totalSupply` increases as mining rewards are claimed, up to the 21 million hard cap.
 
 **`balanceOf(address)`** -- Returns the token balance of a specific address. Also read-only and gas-free.
 
@@ -115,7 +115,7 @@ Common minting approaches:
 - **Owner-controlled minting:** A privileged address (the contract owner or a minting role) can create new tokens. Stablecoins like USDC use this model.
 - **Programmatic minting:** Tokens are minted according to rules encoded in the contract. This includes staking rewards, liquidity mining, and proof-of-work mining.
 
-EVMORE uses programmatic minting through proof-of-work mining. New tokens are minted only when a miner submits a valid KeccakCollision solution to the smart contract. The contract verifies the solution on-chain and, if valid, mints the block reward to the miner's address. No entity can mint tokens outside this process.
+EVMORE's experimental contract uses programmatic minting through proof-of-work mining. Miners submit KeccakCollision solutions, the contract verifies them on-chain, and after an epoch closes, each recorded submitter calls `claimReward` to mint their share of the reward. One exception remains: until the owner role is renounced, the owner can enable bridge minting, after which a bridge address can mint without mining ([#2](https://github.com/cryptuon/evmore/issues/2)).
 
 ### Transfers and Trading
 
@@ -151,7 +151,7 @@ Token supply decreases over time through burning mechanisms. Some tokens burn a 
 
 ### Halving Supply Tokens
 
-Inspired by Bitcoin, these tokens decrease their minting rate on a predetermined schedule. EVMORE follows this model, with block rewards halving at set intervals until the 21 million supply cap is reached. This creates predictable scarcity and a supply curve that early adopters can model.
+Inspired by Bitcoin, these tokens decrease their minting rate on a predetermined schedule. EVMORE's experimental contract follows this model: the reward starts at 50 tokens and halves every 210,000 mined blocks, up to the 21 million cap. The supply curve is predictable from the source code.
 
 ### Supply Comparison
 
@@ -193,17 +193,15 @@ Most ERC-20 tokens are created through simple minting by a privileged address or
 
 This approach offers several unique advantages:
 
-**Fair distribution.** Tokens are earned through verifiable work, not purchased from insiders. There is no ICO, no pre-sale, and no allocation that gives anyone a head start.
+**Fair distribution.** Tokens are issued for verifiable work, not sold by insiders. There is no ICO, no pre-sale, and no allocation that gives anyone a head start, provided the contract has no admin path to mint outside the rules.
 
 **On-chain verification.** Mining solutions are submitted to and verified by the token's smart contract. Every minting event is transparent and auditable.
 
 **Built-in scarcity.** Mining-based tokens typically implement supply caps and halving schedules, creating programmatic scarcity without relying on governance decisions.
 
-**Commodity characteristics.** Tokens that are mined through proof-of-work have a stronger argument for commodity classification under securities law, since they are not investment contracts sold by an issuer.
+EVMORE implements this model as an ERC-20 token with integrated KeccakCollision mining. The smart contract serves as both the token contract and the mining coordinator. A miner calls `submitProof` (or `submitProofBatch`) with a KeccakCollision solution, and the contract verifies it with a `staticcall` to the verifier. After the epoch closes (epochs are at least 10 minutes long), each recorded submitter calls `claimReward` to mint an equal share of the epoch's reward.
 
-EVMORE implements this model as an ERC-20 token with integrated KeccakCollision mining. The smart contract serves as both the token contract and the mining coordinator. When a miner calls the mining function with a valid KeccakCollision solution, the contract verifies the solution, adjusts difficulty, and mints the reward -- all on-chain, all in a single transaction.
-
-This architecture means EVMORE tokens have the full interoperability of any ERC-20 token. They can be traded on Uniswap, used as collateral on Aave, bridged to Layer 2 networks, and integrated into any application that supports the ERC-20 standard. The mining mechanism is the distribution method, but the resulting token is fully standard and composable.
+Because the result is a standard ERC-20, any wallet or tool that supports the standard can read balances and transfers. That is a technical property only. EVMORE's token is a testnet demo with no value: it is not deployed to mainnet, there is no market for it, and any mainnet deployment would happen only by community consensus. The design also has known open issues: proofs can be front-run ([#1](https://github.com/cryptuon/evmore/issues/1)), equal per-address shares favour Sybil addresses ([#3](https://github.com/cryptuon/evmore/issues/3)), and difficulty can currently only fall ([#4](https://github.com/cryptuon/evmore/issues/4)).
 
 ## Common ERC-20 Pitfalls
 
@@ -223,7 +221,7 @@ ERC-20 tokens store balances as integers with an implied decimal point. Most tok
 
 ### Fake Tokens
 
-Anyone can create an ERC-20 token with any name and symbol. There is nothing preventing someone from deploying a token called "USDC" or "EVMORE" with a different contract address. Always verify a token's contract address through official sources before interacting with it.
+Anyone can create an ERC-20 token with any name and symbol. There is nothing preventing someone from deploying a token called "USDC" or "EVMORE" with a different contract address. Always verify a token's contract address through the project's own repository before interacting with it. EVMORE has no official public deployment, so any token claiming to be EVMORE on a public network is not from the project.
 
 ## Beyond ERC-20: Related Standards
 
@@ -245,4 +243,4 @@ ERC-20 is one of the most consequential standards in blockchain history. By defi
 
 Understanding how ERC-20 works -- the balance mappings, the transfer functions, the approval mechanism -- is fundamental knowledge for anyone participating in the Ethereum ecosystem. Whether you are trading tokens on a DEX, providing liquidity, or participating in governance, you are interacting with ERC-20 contracts.
 
-Projects like EVMORE demonstrate that the ERC-20 standard is flexible enough to support novel distribution mechanisms like proof-of-work mining while maintaining full compatibility with the broader Ethereum ecosystem. By implementing mining logic directly in the ERC-20 contract, EVMORE combines the fair distribution properties of Bitcoin-style mining with the composability and interoperability that make Ethereum's token ecosystem so powerful.
+Research projects like EVMORE show that the ERC-20 standard is flexible enough to support novel distribution mechanisms like proof-of-work mining. By implementing mining logic directly in the ERC-20 contract, EVMORE explores Bitcoin-style distribution inside a standard token interface. It remains an experiment with no audit, and its token has no value.

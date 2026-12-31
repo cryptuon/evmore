@@ -1,53 +1,53 @@
 ---
 title: "The Economics of Deflationary Tokens: Scarcity by Design"
-description: "Deflationary tokens use fixed supply caps, halving schedules, and burn mechanisms to create digital scarcity, driving long-term value through predictable monetary policy."
+description: "Deflationary tokens use fixed supply caps, halving schedules and burn mechanisms to make supply predictable. Here is how the models work, what they cannot promise, and how EVMORE's experimental contract implements one."
 date: 2026-04-03
-author: "EVMORE Team"
-tags: [economics, tokenomics, deflationary, scarcity, digital-gold]
+author: "Cryptuon Research contributors"
+tags: [economics, tokenomics, deflationary, scarcity, supply-design]
 seoKeywords: ["deflationary token economics", "deflationary cryptocurrency", "crypto scarcity"]
 comparison: false
 draft: false
 ---
 
-In traditional economics, deflation -- a sustained decrease in the general price level -- is often viewed with concern. Central banks target modest inflation (typically 2% per year) as a sign of a healthy economy, and deflationary spirals are associated with recessions and economic stagnation. But in the world of cryptocurrency, deflation has taken on a different meaning and a decidedly positive connotation.
+In traditional economics, deflation (a sustained decrease in the general price level) is often viewed with concern. Central banks target modest inflation, typically 2% per year, and deflationary spirals are associated with recessions. In cryptocurrency, "deflationary" usually means something narrower: a token whose total supply is fixed or shrinks over time.
 
-Deflationary tokens are digital assets designed so that their total supply either remains fixed or decreases over time. This built-in scarcity stands in stark contrast to fiat currencies, where central banks can (and regularly do) expand the money supply. For proponents of deflationary cryptocurrency, this scarcity is not a bug but a feature -- the core value proposition that makes digital assets a compelling alternative to inflationary monetary systems.
+This article explains how those supply designs work, the models that exist, what they can and cannot promise, and how Bitcoin and the experimental EVMORE contract implement a fixed supply at the protocol level.
 
-This article explores the economics of deflationary tokens: how they work, why they attract investors and builders, what models exist, and how projects like Bitcoin and EVMORE implement scarcity at the protocol level.
+> **Status:** EVMORE is an experimental research project. Its token is a testnet demo with no value, it is not deployed to mainnet, and any mainnet deployment would happen only by community consensus. Nothing here is financial advice, and nothing here claims that any token has or will have value.
 
 ## What Makes a Token Deflationary?
 
-A token is considered deflationary if its supply dynamics favor scarcity over time. This can manifest in several ways.
+A token is usually called deflationary if its supply rules favour scarcity over time. This can take several forms.
 
 ### Fixed Supply Cap
 
-The simplest form of deflation: a hard limit on the total number of tokens that will ever exist. Bitcoin's 21 million cap is the most famous example. Once all tokens are mined or distributed, no new supply enters circulation. As demand grows (or even remains constant) while supply is fixed, the price per unit tends to increase -- this is deflation in terms of purchasing power.
+The simplest form is a hard limit on the total number of tokens that will ever exist. Bitcoin's 21 million cap is the best-known example. Once all tokens are mined or distributed, no new supply enters circulation.
 
 ### Decreasing Emission Rate
 
-Many fixed-supply tokens also feature a decreasing rate of new supply entering circulation. Bitcoin's halving (which cuts the block reward in half approximately every four years) means that the inflation rate drops continuously. Even before the last Bitcoin is mined, the effective inflation rate approaches zero.
+Many fixed-supply tokens also issue new supply at a decreasing rate. Bitcoin's halving cuts the block reward in half approximately every four years, so the issuance rate falls step by step toward zero.
 
 ### Burn Mechanisms
 
-Some tokens actively remove supply from circulation. Ethereum's EIP-1559, implemented in 2021, burns a portion of every transaction fee, creating a mechanism where high network activity can lead to net deflationary periods. Other projects implement regular token burns tied to revenue, buybacks, or protocol activity.
+Some tokens actively remove supply from circulation. Ethereum's EIP-1559, implemented in 2021, burns a portion of every transaction fee, so high network activity can lead to net-deflationary periods. Other projects burn tokens tied to protocol activity or buybacks.
 
 ### Lost Tokens
 
-In practice, all cryptocurrencies experience some degree of accidental deflation through lost private keys, sent-to-wrong-address errors, and abandoned wallets. An estimated 3-4 million Bitcoin (roughly 15-20% of the total supply) are believed to be permanently lost. This unintentional supply reduction amplifies the deflationary effect of intentional scarcity mechanisms.
+All cryptocurrencies lose some supply by accident: lost private keys, sends to wrong addresses, abandoned wallets. An estimated 3-4 million bitcoin are believed to be permanently lost.
 
-## The Economic Case for Scarcity
+## Why Projects Design for Scarcity
 
-Why do crypto projects deliberately engineer scarcity? The reasoning draws from both traditional economics and the unique properties of digital assets.
+Proponents give three main reasons for engineering a fixed or shrinking supply:
 
-### Store of Value Theory
+- **No discretionary issuance.** Nobody can decide to create more units later.
+- **Predictability.** Anyone can calculate the future supply from the rules alone.
+- **Credible distribution.** If the cap is fixed and distribution is rule-based, it is easier to check that nobody received an unfair share.
 
-The most fundamental argument for deflationary tokens is the store-of-value thesis. An asset that maintains or increases its purchasing power over time is inherently useful for saving and wealth preservation. Gold has served this function for thousands of years, not because it generates yield, but because its supply grows very slowly relative to demand.
+Proponents also often argue that scarcity makes an asset a good store of value. That is a claim about demand, not supply, and supply rules cannot guarantee it. A supply cap does not give a token value.
 
-Digital assets with fixed supplies offer an even stronger version of this property. Unlike gold, whose supply can increase if mining becomes more economical, a cryptographically enforced supply cap is absolute and verifiable. There is no equivalent of "discovering a new gold deposit" for Bitcoin or other fixed-supply tokens.
+### Stock-to-Flow
 
-### Stock-to-Flow Model
-
-The stock-to-flow (S2F) model, popularized in cryptocurrency analysis, quantifies scarcity by comparing the existing supply (stock) to the annual production rate (flow). A higher S2F ratio indicates greater scarcity.
+The stock-to-flow (S2F) ratio compares existing supply (stock) to annual production (flow). A higher ratio means slower relative supply growth.
 
 | Asset | Stock-to-Flow Ratio (approximate) |
 |---|---|
@@ -57,25 +57,19 @@ The stock-to-flow (S2F) model, popularized in cryptocurrency analysis, quantifie
 | Bitcoin (post-2028 halving) | ~112 |
 | Palladium | ~1.1 |
 
-Bitcoin's S2F ratio approximately doubles with each halving event. After the 2028 halving, Bitcoin's S2F will exceed that of gold, making it the scarcest widely-held asset by this measure.
-
-The S2F model has been controversial -- critics argue it does not account for demand-side dynamics and has produced inaccurate price predictions. However, the underlying principle that scarcity influences value is well-established in economics, even if the precise relationship is debated.
+S2F is a useful description of supply. Models that use it to predict prices have been widely criticised for ignoring demand and have produced inaccurate predictions.
 
 ### Monetary Policy Transparency
 
-One of the most underappreciated advantages of deflationary tokens is the transparency and predictability of their monetary policy. Anyone can examine the code of Bitcoin, EVMORE, or any open-source cryptocurrency and determine exactly how many tokens will exist at any point in the future.
-
-This stands in sharp contrast to fiat monetary policy, where supply decisions are made by committees behind closed doors and can change dramatically in response to political or economic pressures. The expansion of the M2 money supply during 2020-2021 (increasing by over 40% in the United States) is a recent illustration of how quickly fiat supply dynamics can change.
-
-For investors and savers who value predictability, a cryptographically enforced supply schedule is compelling.
+A real advantage of rule-based supply is transparency. Anyone can read the code of Bitcoin, EVMORE or any open-source token and determine how many tokens can exist at any point in the future. Fiat supply decisions are made by committees and can change quickly, as the expansion of the US M2 money supply in 2020-2021 showed.
 
 ## Models of Deflationary Token Design
 
-Not all deflationary tokens work the same way. Several distinct models have emerged, each with different trade-offs.
+Several distinct models have emerged, each with different trade-offs.
 
 ### Model 1: Fixed Supply with Halving (Bitcoin Model)
 
-The Bitcoin model establishes a fixed supply cap and distributes tokens through mining rewards that halve at regular intervals. This creates a smooth, predictable supply curve that asymptotically approaches the cap.
+A fixed supply cap, distributed through mining rewards that halve at regular intervals. The supply curve approaches the cap smoothly and predictably.
 
 **Characteristics:**
 - Total supply: Fixed (e.g., 21 million)
@@ -84,51 +78,33 @@ The Bitcoin model establishes a fixed supply cap and distributes tokens through 
 - Terminal supply growth: Zero
 - Security budget: Transitions from rewards to transaction fees
 
-**Projects using this model:** Bitcoin, Litecoin, EVMORE
+**Designs using this model:** Bitcoin, Litecoin, and the experimental EVMORE contract
 
-The halving model has proven resilient over Bitcoin's 17-year history. The predictable schedule allows miners, investors, and application developers to plan around known supply dynamics. The main concern is the long-term security budget: as block rewards shrink toward zero, transaction fees must eventually sustain network security. For Bitcoin, this remains an open question. For EVMORE, the question is different because Ethereum's own validators (not EVMORE miners) provide chain security.
+The main open question for a standalone chain is the long-term security budget: as block rewards shrink, transaction fees must sustain network security. For a contract-based token like EVMORE the question is different, because the host chain's own consensus secures transactions and mining only decides who receives new tokens.
 
 ### Model 2: Burn Mechanism (Ethereum EIP-1559 Model)
 
-Ethereum's approach burns a portion of transaction fees rather than distributing them entirely to validators. During periods of high network activity, the burn rate can exceed the issuance rate, making ETH temporarily net-deflationary.
+Ethereum burns a portion of transaction fees rather than paying them all to validators. When activity is high, burns can exceed issuance.
 
 **Characteristics:**
 - Total supply: No fixed cap
 - Distribution: Staking rewards (proof of stake)
 - Burn mechanism: Base fee burned per transaction
-- Net supply change: Variable (inflationary or deflationary depending on activity)
-- Dynamic: More usage leads to more burns
+- Net supply change: Variable, depending on activity
 
-This model ties deflation to economic activity rather than a predetermined schedule. It creates an interesting dynamic where the token becomes scarcer as the network becomes more useful.
+### Model 3: Buyback and Burn
 
-### Model 3: Buyback and Burn (Exchange Token Model)
-
-Some projects, particularly exchange tokens like Binance's BNB, use revenue to periodically buy back and burn tokens. This creates deflation tied to the project's business performance.
-
-**Characteristics:**
-- Total supply: Decreasing over time
-- Distribution: Various (ICO, mining, airdrops)
-- Burn trigger: Revenue-based buybacks
-- Net supply change: Always decreasing (by design)
-- Dependency: Tied to platform revenue
-
-This model has been effective for exchange tokens but introduces dependency on a centralized entity's business performance.
+Some projects, particularly exchange-operated tokens, use company revenue to buy back and burn tokens. Supply then depends on a central operator's business decisions, which is the opposite of rule-based issuance.
 
 ### Model 4: Algorithmic Rebase
 
-Some experimental tokens adjust supply dynamically, increasing or decreasing the number of tokens in each wallet to target a specific price. These "rebase" tokens are technically deflationary when the supply contracts, but the mechanism is fundamentally different from fixed-supply models.
+Some experimental tokens adjust balances in every wallet to target a price. This model has proven risky, with several high-profile failures, and is generally not considered a reliable supply mechanism.
 
-This model has proven controversial and risky, with several high-profile failures. It is generally not considered a reliable deflationary mechanism.
+## Bitcoin's Supply in Practice
 
-## Bitcoin's Deflation in Practice
+Bitcoin is the longest-running case study in fixed-supply design.
 
-Bitcoin provides the longest-running case study in deflationary token economics. Its supply history illustrates several important dynamics.
-
-### The Halving Cycle
-
-Bitcoin has undergone four halving events (2012, 2016, 2020, 2024), each reducing the block reward by 50%. The current inflation rate is below 1% annually, making Bitcoin one of the lowest-inflation monetary assets in existence.
-
-| Halving | Year | Block Reward | Annual Inflation Rate |
+| Halving | Year | Block Reward | Annual Issuance Rate |
 |---|---|---|---|
 | Genesis | 2009 | 50 BTC | N/A (new network) |
 | 1st Halving | 2012 | 25 BTC | ~12% |
@@ -137,128 +113,73 @@ Bitcoin has undergone four halving events (2012, 2016, 2020, 2024), each reducin
 | 4th Halving | 2024 | 3.125 BTC | ~0.85% |
 | 5th Halving | ~2028 | 1.5625 BTC | ~0.4% |
 
-Each halving has historically been followed by significant price appreciation, though the causal relationship is debated. The reduction in sell pressure from miners (who must sell some tokens to cover operational costs) combined with steady or growing demand creates favorable supply-demand dynamics.
+The schedule has run as written for more than 17 years, which is the strongest evidence that rule-based issuance can work without central coordination.
 
-### Lost Supply
+## Contract-Based Fixed-Supply Tokens
 
-The phenomenon of lost Bitcoin amplifies the deflationary effect. Chainalysis and other blockchain analytics firms estimate that 3-4 million Bitcoin are permanently inaccessible. This means the effective circulating supply is significantly lower than the mined supply, making Bitcoin even scarcer than the raw numbers suggest.
-
-As the network ages, the proportion of lost coins as a fraction of total supply will only increase, creating a permanently shrinking effective supply.
-
-## ERC-20 Deflationary Tokens
-
-The rise of smart contract platforms has enabled a new category of deflationary tokens: ERC-20 tokens on Ethereum (and equivalents on other chains) that implement scarcity at the smart contract level.
+Smart contract platforms allow fixed-supply tokens that live as contracts on an existing chain.
 
 ### Smart Contract Enforcement
 
-Unlike Bitcoin, where the supply cap is enforced by node software that miners and users voluntarily run, ERC-20 deflationary tokens enforce their supply constraints through immutable smart contract code. Once deployed, the contract's rules cannot be changed -- the supply cap is as absolute as the mathematics of the Ethereum Virtual Machine.
+Instead of node software, the contract's code enforces the supply cap on every mint. This makes the rules easy to read and verify. It also adds dependencies: on the host chain, and on whoever holds any admin powers the contract keeps.
 
-This approach has advantages and disadvantages. The advantage is simplicity and composability: the token exists within a rich ecosystem of DeFi protocols and can be verified by anyone reading the contract source. The disadvantage is dependency on the host chain -- if Ethereum were to suffer a catastrophic failure, all ERC-20 tokens would be affected.
+### Challenges
 
-### Challenges for ERC-20 Deflation
+**Gas costs:** Every mining submission and claim is a transaction that costs gas on the host chain. On Ethereum L1 this makes contract mining largely impractical.
 
-Several challenges are specific to ERC-20 deflationary tokens:
+**Contract immutability:** If the rules cannot change, neither can bugs. Careful testing and an independent audit are needed before any public deployment.
 
-**Gas costs:** Every transaction (including mining submissions) requires ETH for gas. This creates an operational cost that does not exist for native-chain tokens.
+**Admin powers:** Many contracts keep owner functions that can override the intended rules. A fixed supply is only as credible as the limits on those functions.
 
-**Contract immutability:** While immutability ensures the supply rules cannot be changed, it also means bugs or suboptimal parameters cannot be corrected. Careful auditing and testing before deployment is essential.
+## How EVMORE Implements a Fixed Supply
 
-**Composability risks:** DeFi composability means deflationary tokens can be used in complex financial structures (lending, leverage, derivatives) that may interact with the scarcity properties in unexpected ways.
-
-## EVMORE's Approach to Deflationary Economics
-
-EVMORE combines elements of Bitcoin's proven deflationary model with the advantages of smart contract deployment.
+EVMORE is an experimental Vyper contract that applies the Bitcoin model to a smart contract. The token is a testnet demo with no value; today it runs only on local networks, and a public L2 testnet is planned ([#25](https://github.com/cryptuon/evmore/issues/25)).
 
 ### Fixed Supply and Halving
 
-Like Bitcoin, EVMORE has a hard cap of 21 million tokens and uses a halving schedule to control emission. This creates the same predictable, diminishing inflation rate that has proven compelling in Bitcoin's case.
-
-The halving parameters are encoded in the EvmoreToken smart contract on Ethereum. They cannot be modified after deployment -- no governance vote, no emergency key, and no upgrade mechanism can change the supply cap or halving schedule.
+`EvmoreToken.vy` has a hard cap of 21 million tokens (`MAX_SUPPLY`) checked on every mint. The reward starts at 50 EVMORE per mined block and halves every 210,000 mined blocks. Because a block can be mined at most once every 10 minutes, each era lasts at least about 4 years.
 
 ### Proof-of-Work Distribution
 
-EVMORE distributes all tokens through KeccakCollision proof-of-work mining. There is no premine, no team allocation, no investor allocation, and no foundation reserve. Every token in circulation was mined by someone who contributed computational work.
+The design has no premine, no team allocation, no investor allocation and no reserve. Tokens are minted only when miners submit valid KeccakCollision proofs, with one important exception: until the owner role is renounced, the owner can enable bridge minting, after which the bridge address can mint up to the cap without mining ([#2](https://github.com/cryptuon/evmore/issues/2)). Fair launch only holds once those powers are removed.
 
-This pure mining distribution means that EVMORE's supply curve is entirely determined by the mining algorithm and difficulty adjustment. Tokens enter circulation when miners successfully submit verified solutions, and the rate of new supply is controlled by the halving schedule.
+### Difficulty Adjustment, as It Actually Behaves
 
-### Difficulty Adjustment and Emission Stability
-
-EVMORE's smart contract includes a dynamic difficulty adjustment mechanism that ensures stable token emission regardless of the total mining hashpower. If more miners join the network and solutions are found too quickly, difficulty increases. If miners leave and solutions slow down, difficulty decreases.
-
-This mechanism is critical for maintaining the intended supply curve. Without difficulty adjustment, a sudden influx of mining power could accelerate emission and disrupt the halving schedule.
-
-### Scarcity in the DeFi Context
-
-Because EVMORE is an ERC-20 token, its deflationary properties interact directly with the DeFi ecosystem. Consider a few examples:
-
-**Lending and borrowing:** If EVMORE is used as collateral in lending protocols, a portion of the supply becomes locked in smart contracts, reducing circulating supply and amplifying scarcity.
-
-**Liquidity provision:** EVMORE paired with ETH or stablecoins in liquidity pools locks tokens in automated market makers, further reducing circulating supply.
-
-**Long-term holding:** DeFi analytics show that a significant portion of scarce tokens tends to be held in wallets that rarely transact, effectively removing them from active circulation.
-
-These DeFi-native dynamics create additional deflationary pressure beyond the built-in supply cap and halving schedule.
+The contract contains a Bitcoin-style retarget, but because epochs can never be shorter than 10 minutes, difficulty can currently only fall ([#4](https://github.com/cryptuon/evmore/issues/4)). Issuance is therefore limited by the 10-minute timer rather than by proof of work. Rewards in an epoch are split equally per address, which favours Sybil addresses ([#3](https://github.com/cryptuon/evmore/issues/3)), and pending proofs can be front-run ([#1](https://github.com/cryptuon/evmore/issues/1)). These are the issues the project is working on before any public deployment.
 
 ## Criticisms and Risks of Deflationary Models
 
-A balanced analysis must acknowledge the criticisms and risks associated with deflationary token economics.
-
 ### The Velocity Problem
 
-Economists argue that deflationary assets discourage spending -- if your money will be worth more tomorrow, why spend it today? This "velocity problem" is a valid concern for currencies intended for everyday transactions. However, for assets positioned as stores of value (like gold, Bitcoin, or EVMORE), low velocity is a feature, not a bug. You do not spend your gold bars at the grocery store.
+Economists argue that assets whose purchasing power is expected to rise discourage spending. That is a real concern for anything meant to work as everyday money.
 
 ### Security Budget Concerns
 
-For proof-of-work chains like Bitcoin, declining block rewards raise questions about long-term security funding. As mining rewards shrink, transaction fees must cover the cost of securing the network. If fees are insufficient, hashrate may decline, weakening security.
-
-EVMORE partially sidesteps this concern because Ethereum's validators (not EVMORE miners) provide chain security. The mining mechanism distributes tokens, but network security is provided by Ethereum's proof-of-stake consensus.
+For standalone proof-of-work chains, declining block rewards raise questions about long-term security funding. Contract-based tokens avoid this particular problem because the host chain provides security.
 
 ### Concentration Risk
 
-Deflationary assets can create wealth concentration over time. Early miners and buyers accumulate tokens at lower costs, and as scarcity drives prices upward, later participants receive fewer tokens for the same expenditure. This is a feature of all scarce assets (including gold and real estate) but is worth acknowledging as a systemic property.
+Early participants in any scarce asset can accumulate a large share at low cost. Rule-based distribution reduces insider allocations but does not prevent concentration.
 
 ### Smart Contract Risk
 
-For ERC-20 deflationary tokens specifically, the smart contract itself is a single point of risk. A bug in the contract could potentially compromise the token's economics. This risk is mitigated through auditing, formal verification, and conservative contract design, but it cannot be entirely eliminated.
+For contract-based tokens, the contract is a single point of failure. A bug or an unrestricted admin function can undo the intended economics. EVMORE has no third-party audit yet.
 
-## Historical Context: Deflation Across Asset Classes
+## Historical Context
 
-The concept of engineered scarcity is not new to cryptocurrency. It has precedents across multiple asset classes.
+Engineered scarcity has precedents. Gold's supply grows slowly through mining. Land in a given location is fixed. Collectibles are scarce by construction. Bitcoin showed that scarcity can be enforced by code with no physical constraint, and contract-based tokens apply the same idea on existing blockchains.
 
-**Gold:** The original scarce store of value. Annual gold production adds roughly 1.5-2% to the existing supply, creating low but persistent inflation. Gold's stock-to-flow ratio of approximately 62 means it would take 62 years of current production to double the existing supply.
+## How to Evaluate a Supply Design
 
-**Real estate:** Land in desirable locations is inherently scarce. Urban real estate in cities like London, Manhattan, and Tokyo has historically appreciated over decades, driven by fixed supply and growing demand.
+If you are studying a token's supply design, check:
 
-**Fine art and collectibles:** Unique, non-reproducible assets that derive value precisely from their scarcity. The analogy to non-fungible tokens (NFTs) is direct.
-
-**Bitcoin:** The first digitally native scarce asset. Bitcoin demonstrated that scarcity can be created and enforced through code, without any physical constraint.
-
-**ERC-20 deflationary tokens:** The next evolution, where scarcity is enforced by smart contracts on existing blockchains, with the added benefit of composability with DeFi protocols.
-
-## Evaluating Deflationary Tokens
-
-For anyone evaluating deflationary tokens as potential holdings, several factors deserve consideration.
-
-### Supply Verification
-
-Can you independently verify the token's supply cap and emission schedule? For open-source projects with on-chain supply logic, this should be straightforward. Read the contract, verify the parameters, confirm the deployment.
-
-### Distribution Fairness
-
-How were tokens initially distributed? A fixed supply means little if 50% of tokens were allocated to insiders before public availability. Projects with fair-launch, mining-only distribution (like Bitcoin and EVMORE) have the most credible claim to fair scarcity.
-
-### Demand Drivers
-
-Scarcity alone does not create value -- there must be demand. What creates demand for the token? Is it useful as collateral, medium of exchange, or speculative asset? Does the project have a growing community and ecosystem?
-
-### Time Horizon
-
-Deflationary economics tend to reward long-term holding. The longer the time horizon, the more pronounced the scarcity effects become. Short-term traders may not benefit from deflationary mechanics.
+- **Verifiability.** Can you read the supply cap and emission schedule in the source? Is the deployed code verified?
+- **Distribution.** Were tokens allocated to insiders before anyone else could take part?
+- **Admin powers.** Can anyone mint, burn or pause outside the stated rules?
+- **Behaviour in practice.** Does the difficulty adjustment or burn actually work as described?
 
 ## Conclusion
 
-Deflationary token economics represent one of cryptocurrency's most powerful innovations: the ability to create verifiable, absolute digital scarcity. From Bitcoin's pioneering 21 million cap to ERC-20 tokens like EVMORE that bring the same principles to the smart contract ecosystem, deflationary design has proven to be a compelling framework for building digital stores of value.
+Deflationary token design gives cryptocurrency something genuinely new: supply rules that anyone can read and nobody can quietly change. Bitcoin's 21 million cap has shown that such rules can run for decades. Contract-based designs like EVMORE try to bring the same idea to smart contracts, with their own open problems around admin powers and difficulty.
 
-The models vary -- fixed supply with halving, burn mechanisms, buyback and burn -- but the core principle remains the same: create predictable scarcity that participants can verify and trust. In a world of expanding fiat money supplies and opaque monetary policy, this transparency and predictability is a genuine value proposition.
-
-Whether deflationary tokens represent the future of money, a complementary asset class, or a speculative experiment is a question that the market will ultimately answer. What is clear is that the economic principles underpinning them -- scarcity, transparency, and trustless verification -- are as old as economics itself, now expressed in a new and powerful digital form.
+A predictable supply is a property of the rules, not a promise about value. EVMORE in particular is a research experiment whose token has no value.

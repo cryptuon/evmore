@@ -1,8 +1,8 @@
 ---
 title: "How Mining Difficulty Adjustment Protects Blockchain Networks"
-description: "Mining difficulty adjustment automatically calibrates how hard it is to mine new blocks, maintaining consistent block times regardless of hashrate changes. Learn how Bitcoin, Ethereum, and EVMORE handle it."
+description: "Mining difficulty adjustment automatically calibrates how hard it is to mine new blocks, maintaining consistent block times regardless of hashrate changes. Learn how Bitcoin and Ethereum handle it, and what EVMORE's experimental contract does today."
 date: 2026-03-28
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [mining, difficulty-adjustment, blockchain, proof-of-work, security]
 seoKeywords: ["mining difficulty adjustment", "how difficulty works", "blockchain difficulty"]
 comparison: false
@@ -179,11 +179,11 @@ When a halving occurs, mining revenue per block drops by 50%. If operating costs
 
 The interaction between halving and difficulty adjustment differs by implementation:
 
-**Bitcoin's experience:** After each halving, there is typically a brief period of slower blocks as less efficient miners exit. Bitcoin's two-week adjustment window means this period lasts until the next recalculation. In practice, the impact has been modest because Bitcoin's price tends to increase around halvings (due to reduced new supply), keeping mining profitable for most operators.
+**Bitcoin's experience:** After each halving, there is typically a brief period of slower blocks as less efficient miners exit. Bitcoin's two-week adjustment window means this period lasts until the next recalculation. In practice, the impact has been modest so far, because most operators have stayed online through each halving.
 
 **Fast-adjusting chains:** Chains with per-block or LWMA difficulty adjustment handle halvings more gracefully. Difficulty drops within hours to compensate for departed hashrate, and block times stabilize quickly.
 
-**EVMORE's approach:** As an ERC-20 token with on-chain mining, EVMORE implements dynamic difficulty adjustment within its smart contract. The difficulty recalculates based on the time between successful mining submissions. If miners leave after a halving event, difficulty decreases to maintain consistent mining opportunity. Because the adjustment happens on-chain and is governed by smart contract logic, it is transparent and deterministic -- anyone can verify exactly how difficulty will change given the current mining pace.
+**EVMORE's contract today:** EVMORE (an experimental research project whose token is a testnet demo with no value) implements difficulty adjustment in its smart contract: a Bitcoin-style retarget every 2,016 mined blocks, clamped to 4x either way, plus a congestion adjustment. Because the adjustment is on-chain, anyone can read exactly how it behaves. Reading it also shows a known bug: epochs can never be shorter than 10 minutes, so the retarget can only lower difficulty and the congestion adjustment never runs. Difficulty therefore stays at its 8-bit floor and issuance is limited by the 10-minute timer rather than by proof of work. Fixing this is tracked in [#4](https://github.com/cryptuon/evmore/issues/4).
 
 ## Target Block Time: Why It Matters
 
@@ -199,7 +199,7 @@ Different blockchains choose different target block times, and this choice inter
 
 Shorter block times provide faster transaction confirmations but increase orphan rates (multiple miners finding valid blocks simultaneously) and require more responsive difficulty adjustment. Longer block times are more forgiving of network latency and adjustment delays but mean users wait longer for confirmations.
 
-For mining-based ERC-20 tokens like EVMORE, the concept of "block time" takes on a different meaning. EVMORE does not produce its own blocks -- it runs on Ethereum, which produces blocks every 12 seconds. Instead, the difficulty adjustment targets a specific rate of successful mining submissions. The goal is to maintain a steady pace of token minting regardless of how many miners are competing.
+For mining-based ERC-20 tokens like EVMORE, "block time" means something different. EVMORE does not produce its own chain blocks; it runs inside an EVM chain. A mined "block" is a mining epoch, which in EVMORE's contract closes at most once every 10 minutes (`TARGET_BLOCK_TIME = 600`). A working retarget would aim for that pace regardless of how many miners compete.
 
 ## Difficulty Adjustment as a Security Mechanism
 
@@ -225,7 +225,7 @@ Difficulty adjustment ensures that the competitive landscape adjusts to current 
 
 Several trends are shaping how future proof-of-work systems handle difficulty:
 
-**On-chain verifiability.** Smart contract mining (as used by EVMORE) makes difficulty adjustment fully transparent and auditable. The algorithm, parameters, and every adjustment are visible on-chain.
+**On-chain verifiability.** Smart contract mining makes difficulty adjustment fully transparent. The algorithm, parameters and every adjustment are visible on-chain, which is also how bugs like EVMORE's one-way retarget get found.
 
 **Multi-metric adjustment.** Some proposals advocate adjusting based on multiple factors beyond just block time -- including network propagation latency, orphan rates, and miner distribution metrics.
 
@@ -239,4 +239,4 @@ Mining difficulty adjustment is one of the most underappreciated innovations in 
 
 From Bitcoin's conservative two-week cycles to modern per-block algorithms and on-chain smart contract implementations, difficulty adjustment has evolved alongside the broader blockchain ecosystem. The core principle remains the same: the network should work for its participants, automatically adapting to ensure that mining remains accessible, competitive, and fair.
 
-For projects like EVMORE that implement proof-of-work mining through smart contracts, difficulty adjustment is built directly into the on-chain logic -- making it transparent, deterministic, and auditable by anyone. This approach brings the time-tested security mechanism of difficulty adjustment into the programmable world of Ethereum, ensuring that token minting maintains a steady, predictable pace from launch through every halving event that follows.
+For projects that implement proof-of-work mining in smart contracts, difficulty adjustment lives in the on-chain logic, where anyone can read and test it. That transparency is valuable precisely because it exposes mistakes: EVMORE's current retarget can only fall, and fixing it ([#4](https://github.com/cryptuon/evmore/issues/4)) is part of the work before any public testnet.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-EVMORE Digital Gold Testnet Deployment Script
+EVMORE Testnet Deployment Script
 Comprehensive testnet infrastructure with monitoring and validation
 """
 
@@ -41,7 +41,7 @@ class DeploymentResult:
 
 class EVMORETestnetDeployer:
     """
-    EVMORE Digital Gold Testnet Deployer
+    EVMORE Testnet Deployer
 
     Features:
     - Automated contract deployment
@@ -105,7 +105,7 @@ class EVMORETestnetDeployer:
         """
         Deploy EVMORE smart contracts to testnet
         """
-        self.log_deployment_info("🚀 Starting EVMORE Digital Gold Testnet Deployment")
+        self.log_deployment_info("🚀 Starting EVMORE Testnet Deployment")
         self.log_deployment_info(f"📍 Network: {self.config.network_name}")
         self.log_deployment_info(f"💎 Initial Difficulty: {self.config.initial_difficulty} bits")
         self.log_deployment_info(f"🏆 Initial Reward: {self.config.initial_reward / 10**18} EVMORE")
@@ -312,7 +312,7 @@ class EVMORETestnetDeployer:
     def _print_deployment_summary(self, result: DeploymentResult):
         """Print comprehensive deployment summary"""
         print("\n" + "="*80)
-        print("🏆 EVMORE DIGITAL GOLD TESTNET DEPLOYMENT COMPLETE")
+        print("🏆 EVMORE TESTNET DEPLOYMENT COMPLETE (test tokens, no value)")
         print("="*80)
         print(f"🌐 Network: {self.config.network_name}")
         print(f"⏱️  Deployment Time: {result.deployment_time:.2f} seconds")
@@ -554,7 +554,7 @@ def print_deployment_summary(verifier, token, deployment_info):
 
 def main():
     """Deploy EVMORE testnet with full validation"""
-    print("🚀 EVMORE Digital Gold Testnet Deployment")
+    print("🚀 EVMORE Testnet Deployment")
     print("=" * 50)
 
     # Create deployment configuration
