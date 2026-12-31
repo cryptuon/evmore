@@ -52,15 +52,15 @@ pub async fn fetch_overview(cfg: &ChainConfig) -> anyhow::Result<Overview> {
     let token = Address::from_str(token_addr).context("invalid token address")?;
 
     let rpc = Url::parse(&cfg.rpc_url).context("invalid RPC URL")?;
-    let provider = ProviderBuilder::new().on_http(rpc);
+    let provider = ProviderBuilder::new().connect_http(rpc);
 
     let contract = IEvmoreToken::new(token, &provider);
 
-    let total_supply = contract.totalSupply().call().await?._0;
-    let blocks_mined = contract.blocksMined().call().await?._0;
-    let current_difficulty = contract.currentDifficulty().call().await?._0;
-    let current_challenge = contract.currentChallenge().call().await?._0;
-    let last_mining_timestamp = contract.lastMiningTimestamp().call().await?._0;
+    let total_supply = contract.totalSupply().call().await?;
+    let blocks_mined = contract.blocksMined().call().await?;
+    let current_difficulty = contract.currentDifficulty().call().await?;
+    let current_challenge = contract.currentChallenge().call().await?;
+    let last_mining_timestamp = contract.lastMiningTimestamp().call().await?;
     let latest_block = provider.get_block_number().await.unwrap_or(0);
 
     let now = std::time::SystemTime::now()
