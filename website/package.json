@@ -8,12 +8,12 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "@astrojs/vue": "^7.1.7",
     "@astrojs/sitemap": "^3.7.8",
     "vue": "^3.5.48",
     "pinia": "^4.1.1",
-    "ethers": "^6.17.0",
+    "ethers": "^6.18.0",
     "@heroicons/vue": "^2.2.0"
   },
   "devDependencies": {
