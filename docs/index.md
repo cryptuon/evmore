@@ -23,7 +23,7 @@ Welcome to the EVMORE documentation. This documentation is organized into severa
 
 - [Operational Overview](operational/README.md) - Complete guide to production operations
 - [Security Assessment](operational/security-assessment.md) - Comprehensive security analysis and vulnerability report
-- [Deployment Plan](operational/deployment-plan.md) - Step-by-step deployment strategy and procedures
+- [Deployment Plan](archive/operational/deployment-plan.md) - Archived; not current
 - [Monitoring Guide](operational/monitoring-guide.md) - Real-time monitoring and maintenance procedures
 
 ## Development Notes

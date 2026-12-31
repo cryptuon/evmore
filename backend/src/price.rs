@@ -7,8 +7,6 @@ use crate::state::AppState;
 pub struct PriceSnapshot {
     pub eth_usd: Option<f64>,
     pub eth_usd_24h_change: Option<f64>,
-    pub evmore_usd: Option<f64>,
-    pub evmore_usd_24h_change: Option<f64>,
     pub source: &'static str,
 }
 
@@ -28,8 +26,6 @@ pub async fn fetch_prices(state: &AppState) -> anyhow::Result<PriceSnapshot> {
     Ok(PriceSnapshot {
         eth_usd,
         eth_usd_24h_change,
-        evmore_usd: None,
-        evmore_usd_24h_change: None,
         source: "coingecko",
     })
 }

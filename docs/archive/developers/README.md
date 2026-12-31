@@ -1,3 +1,5 @@
+> **Archived design notes. Not current. The EVMORE token is a testnet demo with no value; any mainnet happens only by community consensus.**
+
 # EVMORE: Digital Gold for Developers
 
 ## 🏆 Building the Next Generation of Digital Gold

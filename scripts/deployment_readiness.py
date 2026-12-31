@@ -62,9 +62,9 @@ def check_documentation() -> Tuple[bool, List[str]]:
     """Verify documentation is complete"""
 
     required_docs = [
-        "docs/deployment/staged-deployment-plan.md",
-        "docs/strategy/bootstrap-launch-strategy.md",
-        "docs/architecture/digital-gold-architecture.md"
+        "docs/archive/deployment/staged-deployment-plan.md",
+        "docs/archive/strategy/bootstrap-launch-strategy.md",
+        "docs/archive/architecture/digital-gold-architecture.md"
     ]
 
     issues = []
@@ -151,7 +151,7 @@ def verify_bootstrap_strategy() -> Tuple[bool, List[str]]:
 
     issues = []
 
-    strategy_path = "docs/strategy/bootstrap-launch-strategy.md"
+    strategy_path = "docs/archive/strategy/bootstrap-launch-strategy.md"
     if os.path.exists(strategy_path):
         with open(strategy_path, 'r') as f:
             content = f.read()

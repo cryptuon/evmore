@@ -148,7 +148,7 @@ tests/           Ape/pytest tests for token, mining and security fixes
 backend/         Rust (axum + alloy) dashboard API
 frontend/        Vue 3 + TypeScript dashboard
 documentation/   MkDocs site published at docs.cryptuon.com/evmore
-docs/            internal and historical notes, some out of date (#12), and the whitepaper draft
+docs/            internal and historical notes, some out of date (#12); outdated design, economics, launch and whitepaper drafts are in docs/archive/
 website/         older copy of the marketing site (live site: cryptuon/evmore-cryptuon-com)
 deployments/     local deployment records
 ```
@@ -176,7 +176,7 @@ See the [org-wide contributors wall](https://github.com/cryptuon/.github/blob/ma
 
 ## Research
 
-The original design is written up in [`docs/whitepaper/evmore-whitepaper.pdf`](docs/whitepaper/evmore-whitepaper.pdf) ([LaTeX source](docs/whitepaper/evmore-whitepaper.tex)). It is an early draft: its claims that KeccakCollision is memory-hard or ASIC-resistant have no analysis or benchmark behind them ([#6](https://github.com/cryptuon/evmore/issues/6)), and its value and price language does not reflect the project's position. Where it differs from the code or this README, the code and this README are correct.
+The original design is written up in [`docs/archive/whitepaper/evmore-whitepaper.pdf`](docs/archive/whitepaper/evmore-whitepaper.pdf) ([LaTeX source](docs/archive/whitepaper/evmore-whitepaper.tex)). It is an early draft: its claims that KeccakCollision is memory-hard or ASIC-resistant have no analysis or benchmark behind them ([#6](https://github.com/cryptuon/evmore/issues/6)), and its value and price language does not reflect the project's position. Where it differs from the code or this README, the code and this README are correct.
 
 ---
 

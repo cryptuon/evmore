@@ -18,7 +18,7 @@ Comprehensive security analysis of the EVMORE smart contracts including:
 - 4 Medium severity vulnerabilities including front-running risks
 - 3 Low severity improvements for operational transparency
 
-### [Deployment Plan](deployment-plan.md)
+### [Deployment Plan](../archive/operational/deployment-plan.md) (archived, not current)
 Complete operational deployment strategy covering:
 - **Pre-deployment security hardening** requirements
 - Phased deployment approach with risk mitigation
@@ -92,7 +92,7 @@ Comprehensive monitoring and maintenance procedures including:
 
 ### For Operations Teams:
 1. Start with the [Security Assessment](security-assessment.md) to understand current vulnerabilities
-2. Review the [Deployment Plan](deployment-plan.md) for implementation strategy
+2. Review the [archived Deployment Plan](../archive/operational/deployment-plan.md) for the original implementation strategy
 3. Set up monitoring infrastructure using the [Monitoring Guide](monitoring-guide.md)
 
 ### For Developers:

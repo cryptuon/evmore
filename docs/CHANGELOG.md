@@ -402,11 +402,11 @@
 ## 🔗 Related Resources
 
 ### Documentation
-- [Complete Developer Guide](docs/developers/README.md)
-- [Digital Gold Architecture](docs/architecture/digital-gold-architecture.md)
+- [Complete Developer Guide](archive/developers/README.md)
+- [Digital Gold Architecture](archive/architecture/digital-gold-architecture.md)
 - [Security Assessment Report](docs/operational/security-assessment.md)
 - [Audit Preparation Guide](docs/audit/security-audit-preparation.md)
-- [Hardware Efficiency Guide](docs/mining/hardware-efficiency-guide.md)
+- [Hardware Efficiency Guide](archive/mining/hardware-efficiency-guide.md)
 
 ### Code
 - [Optimized Miner](mining/optimized_miner.py)
@@ -415,7 +415,7 @@
 - [Security Test Suite](tests/security/)
 
 ### Infrastructure
-- [Testnet Deployment Guide](docs/developers/getting-started.md)
+- [Testnet Deployment Guide](archive/developers/getting-started.md)
 - [Mining Setup Instructions](examples/mine_first_gold.py)
 - [Pool Operation Manual](mining/mining_pool.py)
 - [Monitoring Configuration](testnet_monitoring.json)
