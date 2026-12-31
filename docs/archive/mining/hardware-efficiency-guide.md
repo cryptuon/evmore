@@ -1,3 +1,5 @@
+> **Archived design notes. Not current. The EVMORE token is a testnet demo with no value; any mainnet happens only by community consensus.**
+
 # 🏆 EVMORE Digital Gold Mining Hardware Guide
 
 **Maximize your digital gold mining profits with optimal hardware selection and configuration**

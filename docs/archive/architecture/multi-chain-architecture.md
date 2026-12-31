@@ -1,3 +1,5 @@
+> **Archived design notes. Not current. The EVMORE token is a testnet demo with no value; any mainnet happens only by community consensus.**
+
 # 🌐 EVMORE Multi-Chain Architecture
 
 **Deploying Digital Gold across the entire EVM ecosystem**

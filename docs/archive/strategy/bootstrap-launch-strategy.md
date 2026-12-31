@@ -1,3 +1,5 @@
+> **Archived design notes. Not current. The EVMORE token is a testnet demo with no value; any mainnet happens only by community consensus.**
+
 # 🚀 EVMORE Bootstrap Launch Strategy
 
 **Building Digital Gold with Zero Budget Through Community and Economics**

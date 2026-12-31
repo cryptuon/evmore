@@ -330,4 +330,4 @@ The maximum supply of EVMORE tokens, the same cap as Bitcoin.
 
 ---
 
-*This glossary covers the most common terms. For technical details, see the [Developer Documentation](https://github.com/cryptuon/evmore/blob/main/docs/developers/README.md).*
+*This glossary covers the most common terms. For technical details, see the [Developer Documentation](../developers/getting-started.md).*

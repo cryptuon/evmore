@@ -1,3 +1,5 @@
+> **Archived design notes. Not current. The EVMORE token is a testnet demo with no value; any mainnet happens only by community consensus.**
+
 # EVMORE Developer Quick Start: Build on Digital Gold
 
 ## 🚀 Start Mining Digital Gold in 10 Minutes
@@ -780,8 +782,8 @@ if solutions:
 ### 4. Resources for Learning
 - [Architecture Deep Dive](../architecture/digital-gold-architecture.md)
 - [Mining Economics](../economics/digital-gold-economics.md)
-- [Smart Contract Source](../../contracts/)
-- [Test Examples](../../tests/)
+- [Smart Contract Source](../../../contracts/)
+- [Test Examples](../../../tests/)
 
 ## 🏆 Welcome to the Digital Gold Rush!
 

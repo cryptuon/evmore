@@ -1,3 +1,5 @@
+> **Archived design notes. Not current. The EVMORE token is a testnet demo with no value; any mainnet happens only by community consensus.**
+
 # 🏆 EVMORE Digital Gold - DEPLOYMENT READY
 
 **The world's first KeccakCollision-mined digital gold with revolutionary federated mining future**

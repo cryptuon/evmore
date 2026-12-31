@@ -41,8 +41,6 @@ export interface ApiOverview {
 export interface ApiPrice {
   eth_usd: number | null
   eth_usd_24h_change: number | null
-  evmore_usd: number | null
-  evmore_usd_24h_change: number | null
   source: string
 }
 
