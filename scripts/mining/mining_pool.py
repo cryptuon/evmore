@@ -1,5 +1,5 @@
 """
-EVMORE Digital Gold Mining Pool Protocol
+EVMORE Mining Pool Protocol
 Decentralized mining pool for fair reward distribution
 """
 
@@ -63,7 +63,7 @@ class PoolStats:
 
 class DigitalGoldMiningPool:
     """
-    EVMORE Digital Gold Mining Pool
+    EVMORE Mining Pool
 
     Features:
     - Proportional Pay-Per-Share (PPS) rewards
@@ -421,7 +421,7 @@ def main():
     test_challenge = os.urandom(32)
     work = pool.generate_work(1, test_challenge, 16)
 
-    print(f"🏊 EVMORE Digital Gold Mining Pool Started")
+    print(f"🏊 EVMORE Mining Pool Started")
     print(f"💎 Pool Address: {pool.pool_address}")
     print(f"💸 Pool Fee: {pool.pool_fee * 100}%")
     print(f"🎯 Share Difficulty: {pool.share_difficulty} bits")

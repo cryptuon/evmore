@@ -1,8 +1,8 @@
 ---
 title: "Top ASIC-Resistant Cryptocurrencies to Watch in 2026"
-description: "Explore the best ASIC-resistant cryptocurrencies in 2026 including Monero, Ravencoin, Ergo, and EVMORE, with algorithm comparisons and mining accessibility analysis."
+description: "Explore the best ASIC-resistant cryptocurrencies in 2026 including Monero, Ravencoin and Ergo, with algorithm comparisons, mining accessibility analysis, and where the EVMORE research experiment fits."
 date: 2026-03-29
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [mining, ASIC-resistance, GPU-mining, cryptocurrency]
 seoKeywords: ["ASIC resistant cryptocurrency 2026", "best GPU mining coins", "ASIC resistant crypto"]
 comparison: false
@@ -63,17 +63,17 @@ Ergo stands out for its advanced smart contract capabilities built on the extend
 
 **Best for:** GPU mining, smart contract platform, DeFi integration.
 
-### 4. EVMORE (EVMORE) -- KeccakCollision
+### 4. Research Example: EVMORE -- KeccakCollision
 
-EVMORE represents a newer approach to ASIC-resistant mining with its KeccakCollision algorithm. Unlike traditional proof-of-work systems that require finding a hash below a target difficulty (hash-prefix mining), KeccakCollision requires miners to find multiple values whose Keccak-256 hashes share matching bit patterns -- a collision-based approach.
+EVMORE is not a mineable coin in the sense of the other entries: it is an experimental research project, its token is a testnet demo with no value, and today it runs only on local networks. It is included because its KeccakCollision puzzle takes a different approach to proof of work. Unlike traditional proof-of-work systems that require finding a hash below a target difficulty (hash-prefix mining), KeccakCollision requires miners to find multiple values whose Keccak-256 hashes share matching bit patterns -- a collision-based approach.
 
-Specifically, miners must find K=4 distinct values where the Keccak-256 hashes of the challenge concatenated with each value share N=16 matching bits. This collision search is inherently memory-hard because miners must store and compare large numbers of intermediate hash results to find matching patterns efficiently.
+Specifically, miners must find K=4 strictly ascending values where the Keccak-256 hashes of the challenge concatenated with each value share their lowest `difficulty` bits (8 at launch). Whether this search is memory-hard or ASIC-resistant has not been benchmarked yet ([#6](https://github.com/cryptuon/evmore/issues/6)); at 8 bits a CPU finds a solution in a few hundred hashes.
 
-What makes EVMORE particularly interesting is that it is deployed as an ERC-20 token on Ethereum, with mining verification performed entirely on-chain through its KeccakCollisionVerifier smart contract. This means mining solutions can be verified by any Ethereum smart contract, opening the door for novel mining integrations within the DeFi ecosystem.
+What makes EVMORE interesting as research is that it is an ERC-20 contract whose mining verification runs entirely on-chain, in a 62-line Vyper contract (KeccakCollisionVerifier). The issuance rules can be read directly in the contract.
 
-EVMORE follows a Bitcoin-inspired economic model with a 21 million token hard cap and a halving schedule that reduces block rewards over time. It launched with no premine and no venture capital funding, following a true fair-launch philosophy.
+Its contract has a 21 million token hard cap and a Bitcoin-style halving schedule, with no premine or sale in the design. Fair launch only holds once the owner's powers are renounced ([#2](https://github.com/cryptuon/evmore/issues/2)), there has been no audit, and any mainnet deployment would happen only by community consensus.
 
-**Best for:** On-chain verified mining, ERC-20 composability, fair launch, Ethereum ecosystem.
+**Best for:** Studying on-chain verified mining. Not for anyone looking for something of value to mine.
 
 ### 5. Cortex (CTXC) -- CuckARoo/MinerAI
 
@@ -99,14 +99,14 @@ Neoxa also uses the KAWPOW algorithm, focusing on gaming integration and asset c
 
 | Feature | RandomX (Monero) | KAWPOW (Ravencoin) | Autolykos v2 (Ergo) | KeccakCollision (EVMORE) | Cuckoo Cycle (Cortex) |
 |---|---|---|---|---|---|
-| **Hardware Target** | CPU | GPU | GPU | GPU/CPU | GPU |
-| **Memory Requirement** | 2 GB+ | 4 GB+ VRAM | 2-4 GB+ VRAM | Memory-hard (variable) | 4 GB+ VRAM |
+| **Hardware Target** | CPU | GPU | GPU | Any CPU at current difficulty | GPU |
+| **Memory Requirement** | 2 GB+ | 4 GB+ VRAM | 2-4 GB+ VRAM | Not yet measured (#6) | 4 GB+ VRAM |
 | **ASIC Resistance Method** | Random code execution | Random program generation | Memory-hard k-sum | Collision search | Graph-cycle finding |
 | **PoW Type** | Hash-prefix | Hash-prefix | Hash-prefix | Collision-based | Graph-theoretic |
-| **On-Chain Verification** | No (native chain) | No (native chain) | No (native chain) | Yes (ERC-20 on Ethereum) | No (native chain) |
+| **On-Chain Verification** | No (native chain) | No (native chain) | No (native chain) | Yes (EVM contract) | No (native chain) |
 | **Supply Model** | Tail emission | 21B fixed | 97.7M fixed | 21M fixed (halving) | 210M+ fixed |
-| **Smart Contract Support** | Limited | Asset layer | Extended UTXO | Full EVM (via Ethereum) | AI inference |
-| **Launch Model** | Fair launch | Fair launch | Fair launch | Fair launch (no premine) | ICO |
+| **Smart Contract Support** | Limited | Asset layer | Extended UTXO | Full EVM (host chain) | AI inference |
+| **Launch Model** | Fair launch | Fair launch | Fair launch | Not launched; testnet demo, no value | ICO |
 
 ## Mining Accessibility in 2026
 
@@ -116,21 +116,21 @@ One of the most practical questions for anyone interested in ASIC-resistant mini
 
 **CPU Mining (Monero):** The lowest barrier to entry. Any modern desktop or laptop CPU can mine Monero. AMD Ryzen processors tend to outperform Intel counterparts due to their larger L3 cache, but even a basic quad-core processor can participate.
 
-**GPU Mining (Ravencoin, Ergo, EVMORE, Cortex, Flux):** Requires a dedicated graphics card with sufficient VRAM. Cards with 4 GB or more of VRAM are generally sufficient, though 8 GB+ is preferred for future-proofing. Both AMD and NVIDIA cards are competitive, depending on the specific algorithm.
+**GPU Mining (Ravencoin, Ergo, Cortex, Flux):** Requires a dedicated graphics card with sufficient VRAM. Cards with 4 GB or more of VRAM are generally sufficient, though 8 GB+ is preferred for future-proofing. Both AMD and NVIDIA cards are competitive, depending on the specific algorithm.
 
-**EVMORE Mining:** Because EVMORE is an ERC-20 token with on-chain verification, miners need to submit solutions as Ethereum transactions. This means miners also need ETH for gas fees, which is an additional consideration. However, the on-chain nature also means mining software can be simpler since verification logic lives in the smart contract itself.
+**EVMORE (research):** EVMORE can be mined on a local development network with any CPU, at no cost, and produces only test tokens. On a public chain every solution and claim would be an on-chain transaction paying gas, which is why the project targets an L2 testnet ([#25](https://github.com/cryptuon/evmore/issues/25)) rather than Ethereum L1.
 
 ### Software Ecosystem
 
 The maturity of mining software varies across projects. Monero benefits from well-maintained miners like XMRig. Ravencoin and other KAWPOW coins are supported by popular GPU miners such as T-Rex, NBMiner, and Gminer. Ergo has dedicated mining software including the Ergo Miner and support in multi-algorithm miners.
 
-EVMORE, as a newer project, has a growing software ecosystem. Mining solutions can be generated using the project's open-source Python scripts, and the on-chain verification model allows anyone to build custom mining software that interacts directly with the Ethereum smart contracts.
+EVMORE has reference Python scripts, including `scripts/demo_mining.py` for a local Hardhat node. Because verification is on-chain, anyone can write their own miner.
 
 ### Profitability Considerations
 
-Mining profitability depends on several factors: hardware cost, electricity rates, network difficulty, and token price. ASIC-resistant coins tend to have lower network hashrates than ASIC-dominated chains, which means smaller miners can earn a proportionally larger share of rewards. However, token prices for ASIC-resistant coins are generally lower than Bitcoin or Ethereum.
+Whether mining any coin covers its costs depends on hardware, electricity, network difficulty and market conditions, and it often does not. ASIC-resistant networks tend to have lower hashrates than ASIC-dominated chains, so small miners make up a larger share of participants. This article does not give financial advice, and EVMORE in particular has no value at all.
 
-For miners motivated by fair distribution and long-term value accumulation rather than short-term profitability, ASIC-resistant coins offer something that Bitcoin mining cannot: a relatively level playing field.
+The lasting argument for ASIC resistance is not returns but participation: it offers something Bitcoin mining no longer can, a relatively level playing field.
 
 ## The Future of ASIC Resistance
 
@@ -146,7 +146,7 @@ The proliferation of different mining algorithms creates a healthy ecosystem whe
 
 ### On-Chain Verification
 
-EVMORE's approach of verifying mining solutions directly on-chain through smart contracts represents an emerging trend. By embedding verification logic in a programmable blockchain, mining can be composed with other smart contract functionality -- rewards can be directed to DeFi protocols, mining pools can operate as DAOs, and verification becomes trustless and transparent.
+Verifying mining solutions directly in smart contracts, as the EVMORE experiment does, is an emerging research direction. It makes the issuance rules transparent and lets mining interact with other contract logic, though it also brings smart contract risks (EVMORE's own known issues include front-running and owner powers, #1 and #2).
 
 ### Hybrid Approaches
 
@@ -158,15 +158,15 @@ Selecting the right ASIC-resistant cryptocurrency depends on your specific situa
 
 **If you have a CPU and want simplicity:** Monero with RandomX is the clear choice. The barrier to entry is minimal, the software is mature, and the community is large.
 
-**If you have a GPU and want established networks:** Ravencoin and Ergo both have active communities, well-tested algorithms, and reasonable mining profitability relative to hardware costs.
+**If you have a GPU and want established networks:** Ravencoin and Ergo both have active communities and well-tested algorithms.
 
-**If you want ERC-20 composability and fair launch:** EVMORE offers a unique proposition as an Ethereum-native token with on-chain mining verification. Its collision-based PoW is a genuinely different approach, and its Bitcoin-inspired economics (21M supply, halving) combined with Ethereum's DeFi ecosystem create interesting possibilities.
+**If you want to study on-chain verified mining:** EVMORE's code is open source and runs on a local network. It is a research experiment with a testnet demo token that has no value, not something to mine for gain.
 
-**If you want to diversify:** Multi-algorithm mining software allows you to mine different coins and switch based on profitability. Having hardware that works across multiple ASIC-resistant algorithms gives you flexibility.
+**If you want to diversify:** Multi-algorithm mining software allows you to mine different coins and switch between them. Having hardware that works across multiple ASIC-resistant algorithms gives you flexibility.
 
 ## Conclusion
 
-ASIC resistance remains one of the most important properties for maintaining decentralized, fair, and accessible cryptocurrency mining. The projects highlighted in this article each take a different approach to achieving this goal, from Monero's CPU-optimized RandomX to EVMORE's collision-based KeccakCollision with on-chain verification.
+ASIC resistance remains one of the most important properties for maintaining decentralized, fair, and accessible cryptocurrency mining. The projects highlighted in this article each take a different approach to achieving this goal, from Monero's CPU-optimized RandomX to Ergo's Autolykos, with research experiments such as EVMORE's on-chain verified KeccakCollision exploring new directions.
 
 As the industry matures, the tension between mining efficiency and decentralization will continue to drive innovation. For individual miners, the current landscape offers more options than ever -- whether you prefer CPU mining from your desktop, GPU mining from a dedicated rig, or participating in novel on-chain mining mechanisms.
 

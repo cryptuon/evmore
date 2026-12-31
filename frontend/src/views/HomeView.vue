@@ -25,18 +25,18 @@ const supplyText = computed(() => {
 
 const features = [
   {
-    title: 'Mine Digital Gold',
-    description: 'Use KeccakCollision proof-of-work mining to earn EVMORE tokens',
+    title: 'Proof-of-Work Mining',
+    description: 'Mine test EVMORE with KeccakCollision proof of work. Test tokens have no value',
     icon: '&#9874;' // Hammer icon
   },
   {
     title: 'Fair Launch',
-    description: 'No premine, no ICO. 100% community-driven from day one',
+    description: 'No premine and no sale. Supply is issued only through mining',
     icon: '&#9878;' // Scales icon
   },
   {
     title: 'Cross-Chain Bridge',
-    description: 'Bridge EVMORE between Ethereum and Polygon seamlessly',
+    description: 'Bridge contracts are on the roadmap and not deployed',
     icon: '&#128279;' // Bridge icon
   },
   {
@@ -62,11 +62,11 @@ async function handleConnect() {
         <h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
           <span class="text-gradient">EVMORE</span>
           <br />
-          Digital Gold on Ethereum
+          Experimental Mined Token
         </h1>
         <p class="text-xl text-gray-600 dark:text-gray-400 mb-8">
-          A revolutionary proof-of-work cryptocurrency with KeccakCollision mining.
-          Fair launch, zero premine, and a deflationary economic model.
+          An experimental 21M-cap ERC-20 issued only through KeccakCollision proof of work.
+          Testnet demo: the token has no value and is not on mainnet.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <BaseButton

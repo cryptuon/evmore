@@ -34,13 +34,13 @@ class EVMOREMigrationManager:
                 from_stage="Stage 1 - Ethereum Only",
                 to_stage="Stage 2 - Polygon Bridge",
                 requirements={
-                    "treasury_balance": "1,000 EVMORE",
+                    "deployer_balance": "1,000 EVMORE",
                     "community_size": "500+ members",
-                    "monthly_volume": "10,000+ EVMORE traded",
+                    "monthly_volume": "10,000+ EVMORE transferred",
                     "technical_readiness": "Bridge contracts audited"
                 },
                 steps=[
-                    "Verify treasury threshold (1K EVMORE)",
+                    "Verify deployer balance threshold (1K EVMORE)",
                     "Deploy Stage 2 bridge on Ethereum",
                     "Deploy wEVMORE on Polygon",
                     "Activate bridge functionality",
@@ -57,13 +57,13 @@ class EVMOREMigrationManager:
                 from_stage="Stage 2 - Polygon Bridge",
                 to_stage="Stage 3 - Full Multi-Chain",
                 requirements={
-                    "treasury_balance": "10,000 EVMORE",
+                    "deployer_balance": "10,000 EVMORE",
                     "bridge_volume": "100,000+ EVMORE bridged",
                     "community_size": "2,000+ members",
                     "security_audit": "Professional audit completed"
                 },
                 steps=[
-                    "Verify treasury threshold (10K EVMORE)",
+                    "Verify deployer balance threshold (10K EVMORE)",
                     "Complete professional security audit",
                     "Deploy advanced bridge contracts",
                     "Set up multi-signature validators",
@@ -80,13 +80,13 @@ class EVMOREMigrationManager:
                 from_stage="Stage 3 - Full Multi-Chain",
                 to_stage="Stage 4 - Federated Mining",
                 requirements={
-                    "treasury_balance": "100,000 EVMORE",
-                    "total_value_locked": "$10M+ across all chains",
+                    "deployer_balance": "100,000 EVMORE",
+                    "bridged_amount": "10M+ EVMORE across all chains",
                     "community_size": "10,000+ members",
                     "oracle_infrastructure": "Cross-chain oracle network ready"
                 },
                 steps=[
-                    "Verify treasury threshold (100K EVMORE)",
+                    "Verify deployer balance threshold (100K EVMORE)",
                     "Deploy oracle coordination network",
                     "Develop federated mining contracts",
                     "Test federated mining on testnets",
@@ -120,7 +120,7 @@ class EVMOREMigrationManager:
 
             # Parse numeric requirements
             if "EVMORE" in req_value:
-                required_amount = float(req_value.replace(",", "").split()[0])
+                required_amount = float(req_value.replace(",", "").replace("+", "").split()[0])
                 if current_value < required_amount:
                     readiness["ready"] = False
                     readiness["missing_requirements"].append(
@@ -128,7 +128,7 @@ class EVMOREMigrationManager:
                     )
 
             elif "+" in req_value:
-                required_amount = int(req_value.replace("+", "").replace(",", ""))
+                required_amount = int(req_value.replace("+", "").replace(",", "").split()[0])
                 if current_value < required_amount:
                     readiness["ready"] = False
                     readiness["missing_requirements"].append(
@@ -177,14 +177,14 @@ class EVMOREMigrationManager:
         try:
             print("📋 Stage 1 → Stage 2 Migration Steps:")
 
-            # Step 1: Verify treasury
+            # Step 1: Verify deployer balance
             evmore_address = current_state.get("evmore_address")
             if not evmore_address:
                 return {"success": False, "error": "EVMORE address not provided"}
 
-            print("1️⃣  Verifying treasury balance...")
+            print("1️⃣  Verifying deployer balance...")
             # In production, would check actual balance
-            print("   ✅ Treasury requirement met (1K+ EVMORE)")
+            print("   ✅ Deployer balance threshold met (1K+ EVMORE)")
 
             # Step 2: Deploy bridge contracts
             print("2️⃣  Deploying bridge infrastructure...")
@@ -217,10 +217,10 @@ class EVMOREMigrationManager:
                 "new_capabilities": [
                     "Polygon bridge operations",
                     "Cheaper transactions on Polygon",
-                    "Cross-chain liquidity",
-                    "Bridge fee revenue"
+                    "Cross-chain transfers",
+                    "Bridge fees"
                 ],
-                "next_milestone": "Stage 3 at 10K EVMORE treasury"
+                "next_milestone": "Stage 3 at 10K EVMORE deployer balance"
             }
 
             print("\n🎉 Stage 2 migration completed successfully!")
@@ -271,7 +271,7 @@ class EVMOREMigrationManager:
                     "Advanced DeFi integrations",
                     "Professional audit certification"
                 ],
-                "next_milestone": "Stage 4 at 100K EVMORE treasury"
+                "next_milestone": "Stage 4 at 100K EVMORE deployer balance"
             }
 
             print("\n🎉 Stage 3 migration completed successfully!")
@@ -320,14 +320,14 @@ class EVMOREMigrationManager:
                     "Federated mining across all chains",
                     "Global challenge synchronization",
                     "Cross-chain oracle coordination",
-                    "Truly decentralized digital gold",
+                    "Decentralized mining coordination",
                     "Community governance"
                 ],
                 "achievement": "First federated cryptocurrency in history"
             }
 
             print("\n🏆 Stage 4 migration completed successfully!")
-            print("🌟 EVMORE is now the world's first federated digital gold!")
+            print("🌟 Federated mining is active.")
             return migration_result
 
         except Exception as e:
@@ -376,14 +376,14 @@ class EVMOREMigrationManager:
             recommendations.append("⏳ Migration requirements not yet met.")
 
             for missing in readiness["missing_requirements"]:
-                if "treasury" in missing.lower():
-                    recommendations.append("⛏️  Continue mining to build treasury.")
+                if "deployer_balance" in missing.lower():
+                    recommendations.append("⛏️  Continue mining to reach the deployer balance threshold.")
                 elif "community" in missing.lower():
                     recommendations.append("📢 Focus on community growth and engagement.")
                 elif "audit" in missing.lower():
                     recommendations.append("🔒 Schedule professional security audit.")
                 elif "volume" in missing.lower():
-                    recommendations.append("📊 Increase trading and bridge volume.")
+                    recommendations.append("📊 Increase transfer and bridge volume.")
 
         return recommendations
 
@@ -395,7 +395,7 @@ def main():
     # Example current state
     current_state = {
         "current_stage": "Stage 1",
-        "treasury_balance": 1500,  # EVMORE
+        "deployer_balance": 1500,  # EVMORE
         "community_size": 750,
         "monthly_volume": 15000,
         "evmore_address": "0x123...",

@@ -176,7 +176,7 @@ export const useBridgeStore = defineStore('bridge', () => {
       return 'Daily bridge limit has been reached. Try again tomorrow.'
     }
     if (message.includes('Bridge is not active')) {
-      return 'Bridge is currently inactive. Stage 2 requires 1K EVMORE treasury.'
+      return 'Bridge is currently inactive. Bridge contracts are not deployed.'
     }
     if (message.includes('Insufficient balance')) {
       return 'Insufficient EVMORE balance for this bridge operation.'

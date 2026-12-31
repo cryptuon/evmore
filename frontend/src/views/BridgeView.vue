@@ -136,7 +136,7 @@ function setMaxAmount() {
             Bridge Inactive
           </h3>
           <p class="mt-1 text-sm text-yellow-700 dark:text-yellow-300">
-            The EVMORE bridge is currently inactive. Stage 2 activation requires 1,000 EVMORE in the treasury.
+            The EVMORE bridge is currently inactive. The bridge contracts are on the roadmap and not deployed.
           </p>
         </div>
       </div>

@@ -2,7 +2,7 @@
 title: "How Cryptocurrency Mining Actually Works in 2026"
 description: "A step-by-step guide to how crypto mining works in 2026, covering hash functions, difficulty adjustment, rewards, mining pools, and modern mining approaches."
 date: 2026-03-16
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [crypto mining, mining guide, hash functions, mining pools, blockchain]
 seoKeywords: ["how cryptocurrency mining works", "crypto mining explained", "mining in 2026"]
 comparison: false
@@ -103,7 +103,7 @@ Every mining algorithm is built around a cryptographic hash function. Understand
 | Scrypt | Litecoin, Dogecoin | Memory-lite | ASICs available |
 | Ethash | Ethereum Classic | Memory-hard (DAG) | ASICs existed but less dominant |
 | RandomX | Monero | CPU-optimized | ASIC-resistant |
-| KeccakCollision | EVMORE | Memory-hard (collision) | ASIC-resistant by design |
+| KeccakCollision | EVMORE (research, testnet only) | Bit-pattern matching across keccak256 hashes | Not yet benchmarked (#6) |
 
 The choice of hash function determines what hardware mines most efficiently and, by extension, how decentralized the mining ecosystem is.
 
@@ -187,21 +187,21 @@ This approach has several advantages:
 
 **No infrastructure requirement.** Miners do not need to run a full node. They solve puzzles locally and submit solutions as transactions.
 
-**Instant composability.** Mined tokens are standard ERC-20 tokens that immediately work with all DeFi protocols, DEXes, and wallets.
+**Standard tokens.** Mined tokens are ordinary ERC-20 balances that standard wallets and tools can read.
 
-**Verifiable fairness.** The mining contract's code is public and immutable. Anyone can verify that the rules are being followed.
+**Verifiable rules.** The mining contract's code is public. Anyone can verify which rules it enforces, including any admin powers it keeps.
 
-**Novel algorithms.** Smart contract mining enables algorithm designs that would be impractical on standalone chains. For example, EVMORE's KeccakCollision algorithm requires miners to find multiple values whose keccak256 hashes share matching bit patterns. This collision-finding approach is inherently memory-hard because miners must store and compare many intermediate hash results.
+**Novel algorithms.** Smart contract mining enables algorithm designs that would be impractical on standalone chains. For example, EVMORE's KeccakCollision algorithm requires miners to find multiple values whose keccak256 hashes share matching bit patterns. Whether this approach is memory-hard or resists specialized hardware has not been measured yet; EVMORE tracks a real cost benchmark in [#6](https://github.com/cryptuon/evmore/issues/6).
 
-The mining process for a smart contract token like EVMORE looks like this:
+The mining process for a smart contract token like EVMORE looks like this (today EVMORE runs only on local networks, and its token is a testnet demo with no value):
 
 1. The miner reads the current challenge from the smart contract
 2. They search for values that produce keccak256 hash collisions meeting the difficulty requirement
-3. When a valid solution is found, the miner submits it as an Ethereum transaction
+3. When a valid solution is found, the miner submits it as a transaction
 4. The smart contract verifies the solution on-chain
 5. If valid, new tokens are minted and sent to the miner's address
 
-This entire process happens on Ethereum, inheriting its security and settlement guarantees while creating a new token with fair PoW distribution.
+The process runs inside an EVM chain, inheriting its security and settlement guarantees while distributing a token through proof of work. The catch is gas: every submission and claim is an on-chain transaction, which is why EVMORE targets an L2 testnet rather than Ethereum L1.
 
 ## Hardware for Mining in 2026
 
@@ -237,25 +237,25 @@ For someone new to mining in 2026, the most accessible entry points are:
 ### CPU Mining (Lowest Barrier)
 
 - **Monero (XMR):** Download XMRig, join a pool, mine with your CPU
-- **Smart contract tokens:** Some ERC-20 PoW tokens can be mined on standard hardware
+- **Smart contract tokens:** Some ERC-20 PoW experiments, including EVMORE on a local development network, can be mined on standard hardware. EVMORE mining produces only test tokens with no value.
 
 ### GPU Mining (Moderate Investment)
 
 - **Multi-algorithm mining:** Software like mining management tools can automatically switch between the most profitable coins
-- **Memory-hard tokens:** Projects using algorithms like KeccakCollision are designed to remain GPU/CPU competitive
+- **Memory-hard algorithms:** Algorithms such as Ethash and RandomX were designed to keep GPUs or CPUs competitive
 
 ### Before You Start
 
-1. **Calculate profitability.** Use online calculators that factor in your hardware, electricity cost, and current network difficulty.
-2. **Understand the costs.** Electricity is the ongoing expense. Hardware depreciates. Both are real costs that reduce your net returns.
+1. **Understand the costs.** Electricity is the ongoing expense and hardware depreciates. Mining often costs more than it produces, so treat it as an experiment, not income.
+2. **Check what you are mining.** Many mined tokens have no value at all. EVMORE, for example, is a testnet research demo.
 3. **Choose the right network.** Mining Bitcoin with a single GPU is not economically viable. Focus on networks where your hardware is competitive.
-4. **Secure your earnings.** Use a proper wallet, enable all available security features, and never mine to an exchange address.
+4. **Secure your keys.** Use a proper wallet, enable all available security features, and never mine to an exchange address.
 
 ## The Future of Mining
 
 Mining continues to evolve. The dominant trends in 2026 point toward:
 
-**Increasing algorithm diversity.** New mining algorithms continue to emerge, each with different hardware requirements and decentralization properties. Memory-hard and ASIC-resistant designs are increasingly popular among projects that prioritize decentralization.
+**Increasing algorithm diversity.** New mining algorithms continue to emerge, each with different hardware requirements and decentralization properties. Memory-hard and ASIC-resistant designs are popular among projects that prioritize decentralization, though the claims need benchmarks to back them.
 
 **Smart contract integration.** More projects are implementing mining directly in smart contracts, enabling PoW token distribution on existing platforms without launching new blockchains.
 
@@ -267,6 +267,6 @@ Mining continues to evolve. The dominant trends in 2026 point toward:
 
 Cryptocurrency mining in 2026 is a mature but still-evolving field. The fundamental mechanics remain the same as when Bitcoin launched: miners expend computational resources to secure networks and earn rewards. But the range of approaches, from industrial Bitcoin ASIC farms to smart contract mining on Ethereum, has never been wider.
 
-For those interested in participating, the key is matching your resources to the right network. If you have industrial-scale capital, Bitcoin mining remains the most established option. If you have a GPU or even just a CPU, newer networks and smart contract mining projects like EVMORE offer accessible entry points with fair distribution mechanics.
+For those interested in participating, the key is matching your resources to the right network. If you have industrial-scale capital, Bitcoin mining remains the most established option. If you have a GPU or a CPU and want to understand the mechanics, smart contract mining experiments like EVMORE can be run on a local network at no cost. EVMORE's token is a testnet demo with no value, and any mainnet deployment would happen only by community consensus.
 
-The most important thing to understand is that mining is not just about earning crypto. It is the mechanism that secures decentralized networks, distributes new currency fairly, and converts physical resources into digital scarcity. Whether you participate as a miner or simply hold mined tokens, understanding how mining works gives you a deeper appreciation for the security and fairness properties of proof-of-work cryptocurrencies.
+The most important thing to understand is that mining is not just about earning crypto. It is the mechanism that secures decentralized networks and distributes new currency without a sale. Understanding how mining works gives you a deeper appreciation for the security and fairness properties of proof-of-work cryptocurrencies.

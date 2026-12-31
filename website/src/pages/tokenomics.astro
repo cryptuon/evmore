@@ -19,18 +19,24 @@ const halvingSchedule = [
 ---
 
 <BaseLayout
-  title="EVMORE Tokenomics"
-  description="EVMORE has a fixed 21 million supply cap with Bitcoin-style halving every 210,000 blocks. Initial block reward is 50 EVMORE with ASIC-resistant KeccakCollision mining."
-  seoKeywords={['EVMORE tokenomics', 'crypto halving schedule', 'deflationary token', '21 million supply', 'ERC-20 mining token']}
+  title="EVMORE Supply and Issuance"
+  description="EVMORE's contract has a fixed 21 million supply cap with Bitcoin-style halving every 210,000 mined blocks and an initial reward of 50 EVMORE. The token is a testnet research demo with no value."
+  seoKeywords={['EVMORE supply', 'halving schedule', '21 million supply cap', 'ERC-20 mining token', 'fair launch design']}
 >
   <Breadcrumbs items={breadcrumbs} />
 
   <div class="max-w-4xl mx-auto">
-    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">EVMORE Tokenomics</h1>
-    <p class="text-lg text-gray-600 dark:text-gray-400 mb-10">
-      EVMORE replicates Bitcoin's proven scarcity model as an ERC-20 token on Ethereum. A fixed 21 million supply cap,
-      deterministic halving schedule, and ASIC-resistant mining create digital gold that is programmable, verifiable, and decentralized.
+    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">EVMORE Supply and Issuance</h1>
+    <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+      EVMORE's contract issues supply the way Bitcoin does: a fixed 21 million cap and a deterministic halving
+      schedule, with every new token created by proof-of-work mining that a Vyper contract verifies on-chain.
+      This page describes those mechanics as a design.
     </p>
+    <div class="card p-5 mb-10 text-sm text-gray-600 dark:text-gray-400">
+      <strong>Token status.</strong> EVMORE is a testnet research demo. It is not deployed to mainnet, has no value,
+      and cannot be bought or traded. There has been no third-party audit. Any mainnet deployment would happen only
+      by community consensus. A supply cap describes how tokens are created; it does not give a token value.
+    </div>
 
     <section class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Supply Model</h2>
@@ -48,8 +54,8 @@ const halvingSchedule = [
           <p class="text-sm text-gray-500 mt-1">Blocks per Halving</p>
         </div>
         <div class="card p-5 text-center">
-          <p class="text-2xl font-bold text-primary-500">~10 min</p>
-          <p class="text-sm text-gray-500 mt-1">Target Block Time</p>
+          <p class="text-2xl font-bold text-primary-500">10 min</p>
+          <p class="text-sm text-gray-500 mt-1">Minimum Time Between Blocks</p>
         </div>
       </div>
     </section>
@@ -57,7 +63,8 @@ const halvingSchedule = [
     <section class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Halving Schedule</h2>
       <p class="text-gray-600 dark:text-gray-400 mb-4">
-        Like Bitcoin, EVMORE's block reward halves at regular intervals, creating predictable deflation and increasing scarcity over time.
+        The block reward halves every 210,000 mined blocks (<code>INITIAL_REWARD &gt;&gt; epoch</code> in
+        <code>EvmoreToken.vy</code>), so issuance slows over time until the cap is reached.
       </p>
       <ComparisonTable
         headers={['Block Range', 'Block Reward', 'Cumulative Supply', '% of Max']}
@@ -66,34 +73,29 @@ const halvingSchedule = [
     </section>
 
     <section class="mb-12">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Mining Economics</h2>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">How Mining Works Today</h2>
       <div class="prose max-w-none">
-        <p>EVMORE uses the KeccakCollision proof-of-work algorithm, which is memory-hard and resistant to ASIC mining hardware. This keeps mining accessible to anyone with a standard CPU or GPU, preventing the centralization that has affected Bitcoin and other SHA-256 mined tokens.</p>
-        <p>The difficulty adjusts dynamically to target a 10-minute block time. When more miners join the network, difficulty increases. When miners leave, it decreases. This self-balancing mechanism ensures consistent token emission regardless of total hash power.</p>
-        <p>All mining solutions are verified on-chain by the KeccakCollisionVerifier smart contract, enabling trustless integration with DeFi protocols, DAOs, and other smart contracts.</p>
+        <p>Miners search off-chain for four strictly ascending 32-byte values whose <code>keccak256(challenge, value)</code> hashes share their lowest <code>difficulty</code> bits, then submit the solution on-chain. The KeccakCollisionVerifier contract checks it. Today this runs on local development networks, and mining earns only test tokens. A public L2 testnet is planned (issue #25).</p>
+        <p>KeccakCollision's real cost has not been benchmarked, and there is no analysis yet showing it is memory-hard or ASIC-resistant (issue #6).</p>
+        <p>The contract contains a Bitcoin-style difficulty retarget, but because blocks can never be closer than 10 minutes apart, difficulty can currently only fall. Issuance is limited by the 10-minute timer rather than by proof of work (issue #4).</p>
+        <p>Other known design issues: a pending proof is not bound to its submitter and can be front-run (issue #1), and rewards are split equally per address, which favours Sybil addresses (issue #3).</p>
       </div>
     </section>
 
     <section class="mb-12">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Fair Distribution</h2>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Distribution Design</h2>
       <div class="prose max-w-none">
-        <p><strong>Zero premine.</strong> No tokens were created before public mining began.</p>
-        <p><strong>Zero ICO.</strong> No tokens were sold to investors or the public.</p>
-        <p><strong>Zero allocation.</strong> No tokens are reserved for founders, advisors, or the treasury. Every single EVMORE token is mined through proof-of-work by the community.</p>
-        <p>This makes EVMORE one of the most fairly distributed ERC-20 tokens in existence. The only way to acquire EVMORE is to mine it or trade for it on the open market.</p>
+        <p><strong>No premine.</strong> The contract mints nothing at deployment.</p>
+        <p><strong>No sale.</strong> There is no ICO, presale or public sale, and none is planned.</p>
+        <p><strong>No allocation.</strong> No tokens are reserved for founders, advisors or any treasury. New supply comes only from mining.</p>
+        <p><strong>Owner powers.</strong> Until ownership is renounced, the deployer can pause the contract and switch on bridge minting, which could mint up to the cap without mining. Fair launch only holds once these powers are removed (issue #2).</p>
       </div>
     </section>
 
     <section>
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Staged Deployment</h2>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Roadmap</h2>
       <div class="prose max-w-none">
-        <p>EVMORE uses a self-funding 4-stage deployment model where the treasury accumulated from mining fees triggers each expansion:</p>
-        <ul>
-          <li><strong>Stage 1</strong> - Ethereum-only mining (current)</li>
-          <li><strong>Stage 2</strong> - Polygon bridge activation (at 1K EVMORE treasury)</li>
-          <li><strong>Stage 3</strong> - Multi-chain expansion to Arbitrum and Base (at 10K EVMORE treasury)</li>
-          <li><strong>Stage 4</strong> - Federated mining across all chains (at 100K EVMORE treasury)</li>
-        </ul>
+        <p>The next milestones are engineering ones: fix the mining design issues above (milestone M0.5), then a verifiable launch on an L2 testnet with verified source (M1). Cross-chain bridges and federated mining exist only as roadmap designs and are not deployed. There is no treasury and no funding trigger for any stage. Going beyond testnet would need community consensus.</p>
       </div>
     </section>
   </div>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 EVMORE Stage 1 Deployment Script
-Deploy immediately to Ethereum mainnet for ~$500 gas cost
+Mainnet deployment script. Do not run (issue #7); any mainnet deployment needs community consensus
 """
 
 import sys
@@ -20,7 +20,7 @@ def deploy_stage1():
     """Deploy EVMORE Stage 1 to Ethereum mainnet"""
 
     log_info("🚀 Starting EVMORE Stage 1 Deployment")
-    log_info("💎 Deploying Digital Gold to Ethereum Mainnet")
+    log_info("Deploying EVMORE to Ethereum mainnet (do not run: see issue #7; any mainnet needs community consensus)")
 
     # Check network
     try:
@@ -114,9 +114,9 @@ def deploy_stage1():
             "stage": "Stage 1 - Ethereum Only",
             "bridge_status": "Ready for Stage 2 activation",
             "next_steps": [
-                "Start mining to accumulate treasury",
-                "Build community and establish price",
-                "Activate bridge when treasury reaches 1K EVMORE"
+                "Start mining to accumulate the deployer balance used as the Stage 2 threshold",
+                "Build the contributor community",
+                "Activate bridge when the deployer balance reaches 1K EVMORE"
             ]
         }
 
@@ -145,10 +145,10 @@ def deploy_stage1():
         print(f"   🔢 Current Epoch:  {epoch}")
         print()
         print("🚀 NEXT STEPS:")
-        print("   1. Start mining immediately (low competition advantage)")
-        print("   2. Create Uniswap liquidity pool")
-        print("   3. Build community and establish price discovery")
-        print("   4. Accumulate 1K EVMORE treasury for Stage 2")
+        print("   1. Start mining")
+        print("   2. Publish and verify the contract source")
+        print("   3. Build the contributor community")
+        print("   4. Reach a 1K EVMORE deployer balance for Stage 2")
         print()
         print("📊 QUICK START MINING:")
         print(f"   export EVMORE_TOKEN={evmore.address}")
@@ -159,7 +159,7 @@ def deploy_stage1():
         print("   - Bridge contracts: ✅ Pre-built")
         print("   - Migration hooks: ✅ Integrated")
         print("   - Polygon support: ✅ Ready")
-        print("   - Activation threshold: 1K EVMORE treasury")
+        print("   - Activation threshold: 1K EVMORE deployer balance")
         print()
         print(f"📄 Deployment saved to: {filename}")
         print("="*80)
@@ -171,7 +171,7 @@ def deploy_stage1():
         sys.exit(1)
 
 if __name__ == "__main__":
-    log_info("EVMORE Stage 1 Deployment - Digital Gold Launch")
+    log_info("EVMORE Stage 1 Deployment")
 
     # Confirm deployment
     response = input("Deploy EVMORE Stage 1 to Ethereum mainnet? (y/N): ").lower().strip()
@@ -185,8 +185,8 @@ if __name__ == "__main__":
             deployment_info = deploy_stage1()
 
         print("\n🎉 Stage 1 deployment completed successfully!")
-        print("🏁 EVMORE Digital Gold is now live on Ethereum!")
-        print("⛏️  Start mining to begin the digital gold rush!")
+        print("🏁 EVMORE Stage 1 is deployed on Ethereum.")
+        print("⛏️  Mining is open. The token has no value.")
 
     except KeyboardInterrupt:
         print("\n❌ Deployment cancelled by user")

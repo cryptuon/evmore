@@ -158,9 +158,7 @@ def verify_bootstrap_strategy() -> Tuple[bool, List[str]]:
 
             bootstrap_elements = [
                 "mining economics",
-                "treasury accumulation",
-                "community building",
-                "price discovery"
+                "community building"
             ]
 
             for element in bootstrap_elements:
@@ -254,12 +252,12 @@ def main():
         print("   1. Set up Ethereum mainnet connection in ape-config.yaml")
         print("   2. Fund deployer account with 0.02+ ETH (~$50)")
         print("   3. Run: python scripts/deploy_stage1.py")
-        print("   4. Start mining immediately for early advantage")
-        print("   5. Build community while accumulating treasury")
+        print("   4. Confirm community consensus for any mainnet deployment")
+        print("   5. Build the contributor community")
         print()
-        print("💎 DIGITAL GOLD LAUNCH SEQUENCE READY")
+        print("💎 LAUNCH CHECKS PASSED")
         print("   • Revolutionary KeccakCollision mining")
-        print("   • Self-funding through mining economics")
+        print("   • Supply issued only through mining")
         print("   • Seamless multi-chain migration path")
         print("   • Path to federated mining future")
 

@@ -160,7 +160,7 @@ async function handleClaimReward(epoch: bigint) {
         <ol class="list-decimal list-inside space-y-2 text-gray-600 dark:text-gray-400">
           <li>Get the current challenge from the contract</li>
           <li>Find 4 values that create a keccak256 collision with matching N-bit patterns</li>
-          <li>Submit your solution to earn rewards</li>
+          <li>Submit your solution to receive test-token rewards (no value)</li>
           <li>Claim your rewards after the epoch ends</li>
         </ol>
         <p class="text-gray-600 dark:text-gray-400 mt-4">
@@ -210,7 +210,7 @@ async function handleClaimReward(epoch: bigint) {
 
       <div v-else class="text-center py-8">
         <p class="text-gray-500 dark:text-gray-400">
-          No rewards to claim. Start mining to earn EVMORE!
+          No rewards to claim. Mine to receive test EVMORE (no value).
         </p>
       </div>
     </BaseCard>

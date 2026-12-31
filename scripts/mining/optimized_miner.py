@@ -1,5 +1,5 @@
 """
-EVMORE Digital Gold Mining Software
+EVMORE Mining Software
 Optimized for CPU and GPU efficiency with advanced algorithms
 """
 
@@ -43,7 +43,7 @@ class MiningResult:
 
 class OptimizedMiner:
     """
-    High-performance EVMORE digital gold miner
+    High-performance EVMORE miner
 
     Features:
     - Multi-threaded CPU mining
@@ -248,7 +248,7 @@ class OptimizedMiner:
         Returns:
             MiningResult if solution found, None otherwise
         """
-        print(f"🏆 Starting EVMORE Digital Gold Mining")
+        print(f"🏆 Starting EVMORE Mining")
         print(f"💎 Difficulty: {self.config.difficulty} bits")
         print(f"🔢 Target values: {self.config.k_values}")
         print(f"🧵 CPU threads: {self.config.cpu_threads}")
@@ -333,11 +333,11 @@ def main():
 
     miner = OptimizedMiner(config)
 
-    # Mine digital gold
+    # Mine
     result = miner.mine_digital_gold(challenge, max_time=60)
 
     if result and result.solution:
-        print(f"\n🏆 Digital Gold Mined Successfully!")
+        print(f"\n🏆 Solution found")
         print(f"💎 Solution: {result.solution.hex()}")
         print(f"📊 Performance: {result.hash_rate:,.0f} H/s")
     else:

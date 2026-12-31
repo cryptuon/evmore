@@ -2,7 +2,7 @@
 title: "The Crypto Mining Energy Debate: Facts vs Fiction"
 description: "An evidence-based look at crypto mining energy consumption, comparisons to other industries, renewable energy adoption, and how memory-hard algorithms reduce mining's footprint."
 date: 2026-04-08
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [mining, energy, environment, proof-of-work, sustainability]
 seoKeywords: ["crypto mining energy", "Bitcoin energy consumption", "is mining bad for environment"]
 comparison: false
@@ -128,21 +128,23 @@ This distinction matters for energy consumption in several ways:
 
 ### KeccakCollision: A Case Study in Efficient Mining
 
-EVMORE's KeccakCollision algorithm illustrates how thoughtful algorithm design can reduce mining's energy footprint. Rather than requiring miners to perform trillions of hash computations to find a value below a difficulty target, KeccakCollision requires finding multiple values whose Keccak-256 hashes share specific collision patterns.
+EVMORE's KeccakCollision algorithm is an experiment in a different puzzle shape. Rather than finding one hash below a difficulty target, a miner finds four ascending values whose Keccak-256 hashes share their lowest `difficulty` bits.
 
-This approach is inherently memory-hard because miners must store and compare large numbers of hash results to find collisions. The algorithm's energy profile is determined more by memory access patterns than by raw computational throughput, resulting in lower power consumption per unit of useful work.
+The hypothesis is that at higher difficulties, storing and comparing hash results would dominate, so the energy profile would depend more on memory access than on raw hashing. That has not been measured: the algorithm's real cost is unbenchmarked and there is no analysis showing it is memory-hard ([#6](https://github.com/cryptuon/evmore/issues/6)). At today's 8-bit starting difficulty a CPU finds a solution in a few hundred hashes.
 
-Additionally, KeccakCollision's on-chain verification is gas-efficient, meaning that the blockchain overhead of validating mining solutions is minimal. This is an often-overlooked aspect of mining energy consumption -- the energy cost of maintaining the blockchain itself.
+On-chain verification is cheap: the verifier recomputes four hashes and compares bits. That keeps the blockchain overhead of checking each solution small.
+
+> **Status:** EVMORE is an experimental research project. Its token is a testnet demo with no value and is not deployed to mainnet; any mainnet deployment would happen only by community consensus.
 
 ## Comparing Mining to Other Industries
 
 ### The Gold Mining Comparison
 
-The comparison between cryptocurrency mining and gold mining is particularly apt because both produce assets whose value is derived from scarcity and the cost of production.
+The comparison between cryptocurrency mining and gold mining comes up often because both involve spending energy to produce a scarce asset.
 
 Gold mining consumes an estimated 130-240 TWh of energy per year when you account for extraction, processing, refining, and transportation. It also produces significant environmental externalities: mercury contamination, cyanide leaching, deforestation, and habitat destruction. The gold mining industry displaces communities, contaminates water supplies, and generates enormous quantities of toxic waste.
 
-Cryptocurrency mining, by contrast, produces no physical waste, requires no chemical processing, and does not contaminate water supplies. Its environmental impact is limited to energy consumption and the embodied energy of hardware manufacturing. On a per-dollar-of-value basis, cryptocurrency mining's environmental footprint is arguably smaller than gold mining's.
+Cryptocurrency mining, by contrast, produces no physical waste, requires no chemical processing, and does not contaminate water supplies. Its environmental impact is limited to energy consumption and the embodied energy of hardware manufacturing.
 
 ### The Streaming and Data Center Comparison
 
@@ -154,13 +156,13 @@ We do not typically describe the energy consumed by data centers as "wasted," ev
 
 ### Hybrid Approaches
 
-The future of cryptocurrency likely involves hybrid approaches that combine the security properties of proof of work with the energy efficiency of proof of stake. Projects like EVMORE, which use proof of work for fair token distribution while deploying on Ethereum's proof-of-stake network, represent one such approach.
+The future of cryptocurrency likely involves hybrid approaches that combine the security properties of proof of work with the energy efficiency of proof of stake. Contract-based designs, such as the experimental EVMORE, explore one such approach: proof of work for token distribution on top of a proof-of-stake chain.
 
-In this model, proof-of-work computation happens off-chain (on miners' hardware), and only the verification happens on-chain (in the smart contract). The blockchain itself is secured by Ethereum's proof of stake, so the mining energy is used solely for token distribution rather than network security. This dramatically reduces the total energy required compared to a standalone proof-of-work blockchain.
+In this model, proof-of-work computation happens off-chain (on miners' hardware), and only the verification happens on-chain (in the smart contract). The host chain is secured by proof of stake, so the mining energy is used only for token distribution rather than network security. That can reduce total energy compared to a standalone proof-of-work blockchain.
 
 ### Algorithmic Efficiency
 
-As mining algorithms evolve, their energy efficiency improves. Memory-hard algorithms like KeccakCollision represent a significant step forward from SHA-256 in terms of energy consumption per unit of economic value produced. Future algorithms may push this efficiency even further, potentially incorporating verifiable delay functions or other cryptographic primitives that require minimal energy but provide strong proof-of-work guarantees.
+As mining algorithms evolve, so does their energy profile. Experimental designs like KeccakCollision try different trade-offs from SHA-256, though their real costs still need to be measured. Future algorithms may push this efficiency even further, potentially incorporating verifiable delay functions or other cryptographic primitives that require minimal energy but provide strong proof-of-work guarantees.
 
 ### Renewable Integration
 
@@ -178,7 +180,7 @@ When we look at the evidence dispassionately, several conclusions emerge:
 
 3. **Mining can accelerate renewable energy adoption** by providing a flexible, location-independent buyer for excess renewable generation.
 
-4. **Algorithm design matters enormously**. Memory-hard algorithms like KeccakCollision consume significantly less energy than SHA-256 ASICs for comparable economic output.
+4. **Algorithm design matters**. Different puzzle designs have different energy and hardware profiles, and claims about them, including those for experimental designs like KeccakCollision, should be backed by benchmarks.
 
 5. **Hybrid models** that use proof of work for distribution while deploying on proof-of-stake networks represent a promising path toward minimizing total energy consumption.
 
@@ -190,6 +192,6 @@ The crypto mining energy debate deserves better than the simplistic narratives t
 
 The mining industry is evolving rapidly. Renewable energy adoption is increasing. New algorithms are reducing power consumption. Hybrid deployment models are minimizing total energy requirements. And the value that proof-of-work mining provides -- fair distribution, censorship resistance, and permissionless participation -- is real and worth protecting.
 
-Projects like EVMORE demonstrate what the future of mining looks like: memory-hard algorithms that resist ASIC centralization, on-chain verification that leverages existing proof-of-stake infrastructure, and a deployment model that minimizes environmental impact while preserving the properties that make proof of work valuable.
+Research projects like EVMORE explore one possible direction: puzzle designs aimed at commodity hardware, on-chain verification on top of existing proof-of-stake infrastructure, and proof of work used only for distribution. Whether such designs deliver on their goals has to be shown with measurements.
 
 The question is not whether mining should exist, but how we can make it as efficient and sustainable as possible. The evidence suggests we are already well on our way.

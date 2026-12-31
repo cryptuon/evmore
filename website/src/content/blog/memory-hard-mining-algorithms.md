@@ -1,8 +1,8 @@
 ---
 title: "Memory-Hard Mining Algorithms: Keeping Crypto Decentralized"
-description: "Memory-hard mining algorithms resist ASIC dominance by requiring large amounts of RAM, keeping cryptocurrency mining accessible. Learn how Ethash, Scrypt, Equihash, and KeccakCollision work."
+description: "Memory-hard mining algorithms resist ASIC dominance by requiring large amounts of RAM, keeping cryptocurrency mining accessible. Learn how Ethash, Scrypt, Equihash and RandomX work, and where the unbenchmarked KeccakCollision puzzle fits."
 date: 2026-03-24
-author: "EVMORE Team"
+author: "Cryptuon Research contributors"
 tags: [mining, algorithms, ASIC-resistance, decentralization, KeccakCollision]
 seoKeywords: ["memory hard mining algorithm", "ASIC resistant algorithm", "KeccakCollision mining"]
 comparison: false
@@ -113,23 +113,23 @@ RandomX has proven remarkably ASIC-resistant since its deployment. Monero mining
 
 ### KeccakCollision
 
-**Used by:** EVMORE
+**Used by:** EVMORE (experimental research project; testnet demo token with no value, local networks only)
 **Introduced:** 2025
-**Memory requirement:** Memory-hard with configurable parameters
+**Memory requirement:** Not yet measured ([#6](https://github.com/cryptuon/evmore/issues/6))
 
-KeccakCollision is a newer algorithm built on the Keccak hash function (the same primitive underlying SHA-3, which is the NIST-standardized hash function). It combines the well-studied security properties of Keccak with a collision-finding puzzle that requires significant memory.
+KeccakCollision is a newer algorithm built on the Keccak hash function (the same primitive underlying SHA-3, which is the NIST-standardized hash function). It combines Keccak with a collision-finding puzzle. Unlike the algorithms above, its memory behaviour has not been benchmarked yet, so it belongs in this list as a candidate, not a proven memory-hard design.
 
 The algorithm works as follows:
-1. **Challenge derivation:** A mining challenge is derived from the current blockchain state
-2. **Collision search:** Miners must find multiple values (K=4 in EVMORE's configuration) where the keccak256 hash of the challenge concatenated with each value shares matching bit patterns in the first N bits (N=16 in EVMORE's configuration)
-3. **Memory requirement:** Efficiently searching for collisions requires building and querying large lookup tables in memory, similar to birthday attack optimizations
+1. **Challenge derivation:** The token contract exposes a challenge that changes each mining epoch
+2. **Collision search:** Miners must find multiple values (K=4 in EVMORE's configuration) where the keccak256 hash of the challenge concatenated with each value shares the same lowest `difficulty` bits (difficulty starts at 8 bits in EVMORE's contracts, and the values must be strictly ascending)
+3. **Memory requirement (hypothesis):** At higher difficulties, an efficient search would build and query lookup tables in memory, similar to birthday-attack optimizations. At 8 bits there are only 256 buckets and the table is tiny
 4. **On-chain verification:** Solutions are verified directly in smart contracts, with the verification process requiring only the candidate values (not the full search table)
 
-The key properties that make KeccakCollision suitable for mining:
+The properties KeccakCollision is designed around:
 
-**Asymmetric difficulty.** Finding collisions requires extensive memory and computation. Verifying them requires only computing a few hashes and comparing bit patterns. This asymmetry is ideal for blockchain mining where verification must be cheap.
+**Asymmetric difficulty.** Finding collisions takes many hash computations. Verifying them requires only four hashes and a bit comparison. This asymmetry is ideal for blockchain mining where verification must be cheap.
 
-**Configurable parameters.** The N (bit pattern length) and K (number of required values) parameters can be adjusted to tune difficulty and memory requirements. This gives the protocol flexibility to respond to hardware developments.
+**Configurable parameters.** The number of matching bits (difficulty) and K (number of required values) set the work. In the current contract, difficulty retargeting can only fall ([#4](https://github.com/cryptuon/evmore/issues/4)), so it stays at the 8-bit floor.
 
 **Well-studied cryptographic foundation.** Keccak has been extensively analyzed by the cryptographic community since its selection as the SHA-3 standard. Using a well-known primitive reduces the risk of hidden weaknesses that have affected some novel mining algorithms.
 
@@ -144,7 +144,7 @@ The key properties that make KeccakCollision suitable for mining:
 | Ethash | 1-4+ GB | Moderate | Low (cache-based) | Keccak-256/512 | Growing DAG excludes devices |
 | Equihash | ~144 MB | Low (ASICs exist) | Moderate | Blake2b | Insufficient complexity |
 | RandomX | 2 GB | High | High (VM execution) | AES/Blake2b | CPU-specific optimization |
-| KeccakCollision | Configurable | High | Low (hash comparison) | Keccak-256 | Newer, less battle-tested |
+| KeccakCollision | Not measured | Not measured (#6) | Low (hash comparison) | Keccak-256 | Unbenchmarked; tiny at 8-bit difficulty |
 
 ## The Tradeoffs of Memory-Hardness
 
@@ -192,12 +192,12 @@ Bitcoin mining is concentrated among a small number of operators in a few geogra
 
 By contrast, Monero (using RandomX) maintains a more distributed mining network. Without specialized hardware requirements, mining occurs on consumer devices across the globe. No single entity or small group can dominate through hardware advantages.
 
-For new projects launching in 2026, memory-hard and ASIC-resistant algorithms represent the most practical path to decentralized mining. EVMORE's choice of KeccakCollision reflects this reality -- by building on Keccak's well-studied foundation with memory-hard collision search requirements, the algorithm aims to keep mining accessible to anyone with standard computing hardware.
+For new projects in 2026, memory-hard and ASIC-resistant algorithms are the most practical path to decentralized mining, provided the claims are backed by measurement. EVMORE's KeccakCollision aims to keep mining accessible to standard hardware, but that remains a hypothesis until the benchmark in [#6](https://github.com/cryptuon/evmore/issues/6) is done.
 
 ## Conclusion
 
 Memory-hard mining algorithms exist to preserve one of cryptocurrency's core promises: that anyone can participate. When mining centralizes around specialized hardware, the network's censorship resistance, geographic distribution, and economic fairness all degrade.
 
-The evolution from Scrypt's early attempts through Ethash and RandomX to newer approaches like KeccakCollision shows a maturing understanding of what memory-hardness requires. Modern algorithms combine well-studied cryptographic foundations with configurable parameters and efficient on-chain verification.
+The evolution from Scrypt's early attempts through Ethash and RandomX shows a maturing understanding of what memory-hardness requires. Newer experiments such as KeccakCollision add on-chain verification to the mix, but have yet to go through the years of measurement the established algorithms have.
 
-For miners and cryptocurrency users, understanding the algorithm behind a project is not just a technical detail -- it directly predicts how decentralized the network will remain over time. Projects that invest in genuine ASIC resistance are making a long-term commitment to accessible, decentralized participation. In an industry increasingly dominated by institutional players and specialized hardware, that commitment matters more than ever.
+For miners and cryptocurrency users, understanding the algorithm behind a project is not just a technical detail -- it directly predicts how decentralized the network will remain over time. Projects that back their ASIC-resistance claims with benchmarks are making a real commitment to accessible, decentralized participation. In an industry increasingly dominated by institutional players and specialized hardware, that commitment matters more than ever.
