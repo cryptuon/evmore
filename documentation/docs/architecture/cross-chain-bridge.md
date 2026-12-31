@@ -1,6 +1,9 @@
 # Cross-Chain Bridge
 
-EVMORE uses a **hub-and-spoke** bridge architecture with Ethereum as the hub. All EVMORE tokens are minted on Ethereum; on other chains, wrapped versions (wEVMORE) are minted when tokens are locked on the hub.
+EVMORE's bridge design is a **hub-and-spoke** architecture with one chain as the hub (Ethereum in the original design). All tokens are minted on the hub; on other chains, wrapped versions (wEVMORE) are minted when tokens are locked on the hub.
+
+!!! warning "Design only"
+    The bridge contracts in `contracts/bridges/` are not deployed and have not been audited ([#34](https://github.com/cryptuon/evmore/issues/34)). The token is a testnet demo with no value and is not on mainnet; any bridge deployment would come after a mainnet decision made by community consensus. Enabling the token's bridge hooks is an owner power that can mint without mining ([#2](https://github.com/cryptuon/evmore/issues/2)).
 
 ---
 
@@ -123,15 +126,9 @@ All bridge requests have a configurable delay (default: 1 hour) between confirma
 
 ---
 
-## Fee Revenue
+## Bridge Fees
 
-Bridge fees accumulate in the bridge contract and contribute to the project treasury. These fees fund subsequent stage deployments:
-
-| Volume (Monthly) | Fee Revenue (Polygon, 0.1%) |
-|-------------------|-----------------------------|
-| 100,000 EVMORE | 100 EVMORE |
-| 1,000,000 EVMORE | 1,000 EVMORE |
-| 10,000,000 EVMORE | 10,000 EVMORE |
+The bridge contracts charge a per-chain percentage fee (0.1% to 0.3% in the design values), which accumulates in the bridge contract. The original design proposed using these fees to pay for later stage deployments. EVMORE has no treasury, and fees in a token with no value fund nothing, so that idea is not part of the current plan. Whether to keep a fee at all is an open design question.
 
 ---
 
@@ -141,7 +138,7 @@ Bridge fees accumulate in the bridge contract and contribute to the project trea
 |---------|---------|---------|
 | Chains | Ethereum + Polygon | 6 chains |
 | Processing | Manual operator | Automated multi-sig |
-| Limits | 1-10K EVMORE | Up to 1M EVMORE/day |
+| Limits | 1-10K tokens per request | Up to 1M tokens/day |
 | Validators | Single operator | 3-20 validators |
 | Delay | 1 hour | Configurable |
 

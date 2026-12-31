@@ -74,7 +74,7 @@ Earlier versions of these docs called the algorithm memory-hard and ASIC-resista
 
 ## Difficulty Adjustment
 
-The network automatically adjusts mining difficulty to maintain a consistent ~10 minute block time.
+The token contract adjusts mining difficulty, aiming for a ~10 minute block time.
 
 | Parameter | Value |
 |-----------|-------|
@@ -85,9 +85,11 @@ The network automatically adjusts mining difficulty to maintain a consistent ~10
 
 **How it works:**
 
-- If blocks are found **faster** than 10 minutes, difficulty increases (more bits must match)
+- If blocks are found **faster** than 10 minutes, difficulty is meant to increase (more bits must match)
 - If blocks are found **slower** than 10 minutes, difficulty decreases (fewer bits must match)
 - The maximum adjustment per interval is capped at 4x to prevent instability
+
+In the current contract the increase does not take effect, so difficulty stays at the 8-bit floor and issuance is limited by the 10-minute timer ([#4](https://github.com/cryptuon/evmore/issues/4)).
 
 ---
 
@@ -110,7 +112,7 @@ The verification contract (`KeccakCollisionVerifier.vy`) is only 62 lines. It co
 | SHA-256 | Bitcoin | ASIC-dominated | Low | Off-chain |
 | Ethash | Ethereum (legacy) | GPU-optimized | High (DAG) | Off-chain |
 | RandomX | Monero | CPU-optimized | High | Off-chain |
-| **KeccakCollision** | **EVMORE** | **GPU/CPU fair** | **High** | **On-chain** |
+| **KeccakCollision** | **EVMORE** | **Not benchmarked ([#6](https://github.com/cryptuon/evmore/issues/6))** | **Low at current sizes** | **On-chain** |
 
 ---
 

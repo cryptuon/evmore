@@ -1,6 +1,9 @@
 # Frequently Asked Questions
 
-Comprehensive answers to common questions about EVMORE digital gold.
+Answers to common questions about EVMORE, an experimental fixed-supply, proof-of-work ERC-20 written in Vyper.
+
+!!! warning "Token status"
+    EVMORE is a testnet research demo. It is not deployed to mainnet, has no value, and nobody should expect to receive it. Any mainnet deployment would happen only by community consensus.
 
 ---
 
@@ -8,101 +11,91 @@ Comprehensive answers to common questions about EVMORE digital gold.
 
 ### What is EVMORE?
 
-EVMORE is a digital gold cryptocurrency built on Ethereum. It uses a unique KeccakCollision proof-of-work algorithm to create verifiable digital scarcity, similar to how physical gold requires real effort to mine.
+EVMORE is an experimental ERC-20 token design with a 21 million cap whose supply can only be issued through proof-of-work mining. A miner submits a KeccakCollision solution, and a small on-chain Vyper verifier decides whether it is valid. The project studies whether a fair-launch, "mined from zero, checked by bytecode" distribution can be made practical on EVM chains.
 
-### Why is EVMORE called "digital gold"?
+### Why is gold sometimes used as a comparison?
 
-EVMORE shares the key economic properties of physical gold:
-- **Fixed supply**: Maximum 21 million tokens (like gold's finite reserves)
-- **Requires work to obtain**: Mining requires computational effort
-- **Increasing difficulty**: Gets harder to mine over time
-- **Store of value**: Designed to preserve purchasing power
+Older material described EVMORE as "digital gold". The comparison is only about the issuance mechanism, not about value:
+
+- **Fixed supply**: a hard cap of 21 million tokens, checked on every mint
+- **Issued through work**: new tokens are minted only for valid proof-of-work solutions
+- **Halving**: the block reward halves every 210,000 mined blocks
+
+EVMORE is not a store of value or a financial product. The token has no value.
 
 ### How is EVMORE different from Bitcoin?
 
 | Aspect | Bitcoin | EVMORE |
 |--------|---------|--------|
-| Supply | 21 million | 21 million |
-| Mining | SHA-256 (ASIC required) | KeccakCollision (GPU/CPU) |
-| Smart Contracts | Limited | Full ERC-20 + DeFi |
-| Mining Accessibility | Industrial only | Consumer hardware |
-| Ecosystem | Separate chain | Ethereum ecosystem |
+| Supply | 21 million | 21 million cap |
+| Mining | SHA-256 | KeccakCollision (hardness not yet analysed, [#6](https://github.com/cryptuon/evmore/issues/6)) |
+| Form | Its own chain | ERC-20 token contract on an EVM chain |
+| Status | Live network | Experimental research project, no public deployment |
 
 ### How is EVMORE different from Ethereum?
 
 | Aspect | Ethereum | EVMORE |
 |--------|----------|--------|
-| Consensus | Proof-of-Stake | Proof-of-Work |
-| Supply | Unlimited | 21 million cap |
-| Token Type | Native chain | ERC-20 token |
-| Distribution | Validator rewards | Mining rewards |
+| Consensus | Proof-of-Stake chain | Not a chain: a token contract that issues supply for proof-of-work proofs |
+| Supply | No fixed cap | 21 million cap |
+| Token type | Native chain asset | ERC-20 token |
+| Distribution | Validator rewards | Mining rewards, minted by the contract |
 
 ### Is EVMORE an ERC-20 token?
 
-Yes. EVMORE is a standard ERC-20 token deployed on Ethereum, making it compatible with all Ethereum wallets, exchanges, and DeFi protocols.
+Yes. `EvmoreToken.vy` implements a standard ERC-20 with 18 decimals, so it works with ordinary Ethereum wallets and tooling. Today it is deployed only on local development networks.
 
 ### Was there a premine or ICO?
 
-No. EVMORE has a completely fair launch:
-- Zero premine
-- No initial coin offering
-- No team allocation
-- No investor tokens
-- 100% distributed through mining
+No. The design has no premine, no ICO or presale, no team allocation and no investor tokens. Supply is meant to come only from mining. One caveat: until ownership is renounced, the owner can switch on the bridge hooks and mint without mining ([#2](https://github.com/cryptuon/evmore/issues/2)).
 
 ### Who created EVMORE?
 
-EVMORE was created by a community of developers passionate about fair, decentralized digital money. The code is open-source and available on GitHub.
+EVMORE is an open-source project by Cryptuon Research contributors. Cryptuon Research is community-driven and has no company behind it. The code is on [GitHub](https://github.com/cryptuon/evmore) under the MIT license.
 
-### Is EVMORE a security?
+### Can I buy EVMORE or invest in it?
 
-EVMORE is designed as a utility token and commodity-like digital asset. It has no premine, no ICO, and is earned entirely through computational work (mining). However, regulatory treatment varies by jurisdiction. Consult a legal professional for specific advice.
+No. EVMORE is not sold, listed or traded anywhere, and it has no value. The project makes no claim about price, return, yield or future value, and nothing in these docs is financial advice.
 
 ---
 
-## Supply and Economics
+## Supply and Issuance
 
 ### What is the total supply of EVMORE?
 
-The maximum supply is **21 million EVMORE**. This is a hard cap enforced by the smart contract.
+The maximum supply is **21 million EVMORE**. This hard cap (`MAX_SUPPLY`) is enforced by the contract on every mint.
 
 ### How are new EVMORE created?
 
-New EVMORE tokens are created only through mining. When miners submit valid proof-of-work solutions, new tokens are minted as rewards.
+New tokens are created through mining. Miners submit valid proof-of-work solutions during an epoch, and after the epoch closes each contributor calls `claimReward(epoch)` to mint their share. The bridge hooks are the exception noted above ([#2](https://github.com/cryptuon/evmore/issues/2)).
 
 ### What is the block reward?
 
-The initial reward is **50 EVMORE per block**. This amount halves every 210,000 blocks (approximately every 4 years).
+The initial reward is **50 EVMORE per mined block**. It halves every 210,000 mined blocks.
 
 ### What is the halving schedule?
 
-| Period | Reward | Total Supply |
-|--------|--------|--------------|
-| Years 0-4 | 50 EVMORE | 10.5M (50%) |
-| Years 4-8 | 25 EVMORE | 15.75M (75%) |
-| Years 8-12 | 12.5 EVMORE | 18.375M (87.5%) |
-| Years 12-16 | 6.25 EVMORE | 19.69M (93.75%) |
-| Years 16-20 | 3.125 EVMORE | 20.34M (96.88%) |
+Because mined blocks are at least 10 minutes apart, an era of 210,000 blocks takes at least about 4 years.
+
+| Era | Reward per block | Cumulative supply at end of era |
+|-----|------------------|---------------------------------|
+| 1 | 50 EVMORE | 10.5M (50%) |
+| 2 | 25 EVMORE | 15.75M (75%) |
+| 3 | 12.5 EVMORE | 18.375M (87.5%) |
+| 4 | 6.25 EVMORE | 19.69M (93.75%) |
+| 5 | 3.125 EVMORE | 20.34M (96.88%) |
 
 ### What happens when all EVMORE is mined?
 
-Once all 21 million EVMORE are mined (estimated in 100+ years), no new tokens will be created. Miners will then be incentivized by transaction fees rather than block rewards.
+Once the cap is reached, the contract mints no more tokens. EVMORE has no protocol fee, so mining then has no reward. This is far in the future and only relevant if the design is ever deployed.
 
 ### How does difficulty adjustment work?
 
-The mining difficulty adjusts automatically based on network hashrate:
-- More miners join → difficulty increases → block time stays consistent
-- Miners leave → difficulty decreases → block time stays consistent
+The contract contains a Bitcoin-style retarget every 2,016 blocks (clamped to ±4×) and a congestion adjustment. In practice, because epochs can never be shorter than 10 minutes, the retarget can only lower difficulty, and the congestion adjustment never runs. Issuance is currently limited by the 10-minute timer, not by proof of work. Fixing this is tracked in [#4](https://github.com/cryptuon/evmore/issues/4).
 
-This maintains predictable token issuance regardless of network size.
+### Is the supply inflationary or deflationary?
 
-### Is EVMORE inflationary or deflationary?
-
-EVMORE is **disinflationary** (decreasing inflation over time):
-- Early years: Higher inflation from mining rewards
-- Each halving: Inflation rate cuts in half
-- Eventually: Near-zero new supply
-- If tokens are lost: Effectively deflationary
+The issuance schedule is disinflationary: new supply per block halves every era and stops at the cap. This describes the mechanism only. It says nothing about value, which the token does not have.
 
 ---
 
@@ -110,183 +103,66 @@ EVMORE is **disinflationary** (decreasing inflation over time):
 
 ### Can I mine EVMORE with my computer?
 
-Yes. At the current difficulty a solution takes a few hundred Keccak hashes, which any CPU can do. There is no official deployment yet, and the claim that the algorithm resists ASICs has not been analysed ([#6](https://github.com/cryptuon/evmore/issues/6)).
+Yes, on a local development network. At the current difficulty a solution takes a few hundred Keccak hashes, which any CPU can do. There is no public deployment yet, and the claim that the algorithm resists ASICs has not been analysed ([#6](https://github.com/cryptuon/evmore/issues/6)).
 
 ### What hardware do I need to mine?
 
-**Minimum requirements:**
-- Modern CPU (Intel i5/AMD Ryzen 5 or better) OR GPU
-- 8GB+ RAM (algorithm is memory-intensive)
-- Stable internet connection
-- Small amount of ETH for gas fees
+Any modern computer that can run the Python reference miner and a local Ethereum development node. The puzzle is cheap at today's difficulty, so a GPU is not needed.
 
-**Recommended:**
-- Gaming GPU (RTX 3060 or better)
-- 16GB+ RAM
-- SSD storage
+### What do I get from mining?
 
-### How much can I earn from mining?
-
-Earnings depend on:
-- Your hardware hashrate
-- Total network hashrate (competition)
-- Current block reward
-- EVMORE market price
-- Electricity costs
-
-Use the profitability calculator in the [Mining Guide](../mining/mining-guide.md).
+Test tokens on whatever network you run, which today means a local devnet. They have no value. Mining is useful for studying the design, testing the contracts and improving the reference miner ([#18](https://github.com/cryptuon/evmore/issues/18)).
 
 ### Should I solo mine or join a pool?
 
-| Approach | Pros | Cons |
-|----------|------|------|
-| **Solo** | Keep 100% of rewards | Irregular income |
-| **Pool** | Steady payouts | Pool fees (1-3%) |
-
-**Recommendation:** Pool mining for most users, solo mining only for large operations.
+For local testing, solo mining with the reference miner is simplest. The reference pool in `scripts/mining/` is still in progress ([#16](https://github.com/cryptuon/evmore/issues/16)).
 
 ### How long does it take to mine a block?
 
-Target block time is 10 minutes. However, mining is probabilistic:
-- You might find a block quickly (luck)
-- You might go hours without one (bad luck)
-- On average, the network finds a block every 10 minutes
+Epochs are at least 10 minutes apart, enforced by timestamp. Finding a valid solution at the current difficulty takes far less time than that, so the timer, not the puzzle, sets the pace ([#4](https://github.com/cryptuon/evmore/issues/4)).
 
 ### What is an "epoch" in EVMORE mining?
 
-An epoch is a mining period. Multiple miners can submit proofs during an epoch, and rewards are distributed based on contribution at the end.
+An epoch is a mining period. Up to 100 addresses can submit valid proofs during an epoch. When the epoch closes, each contributing address can claim an equal share of the reward. Because the share is per address rather than per proof, splitting work across addresses yields more tokens, which is a known design issue ([#3](https://github.com/cryptuon/evmore/issues/3)).
 
 ### Do I need ETH to mine?
 
-Yes, a small amount. You need ETH to:
-- Submit mining proofs to the blockchain
-- Claim mining rewards
-- Transfer your earned EVMORE
-
-A few dollars worth of ETH is usually sufficient.
+You need the native gas token of the network you mine on, to submit proofs and claim rewards. On a local devnet the development accounts are prefunded. On Ethereum L1, gas would make mining impractical, which is why the roadmap targets a low-cost L2 testnet first ([#25](https://github.com/cryptuon/evmore/issues/25)).
 
 ---
 
-## Wallets and Storage
+## Wallets
 
-### What wallets support EVMORE?
+### What wallets work with EVMORE?
 
-Any Ethereum-compatible wallet works:
-- **Browser**: MetaMask, Rabby
-- **Mobile**: MetaMask, Rainbow, Trust Wallet
-- **Hardware**: Ledger, Trezor
-- **Desktop**: Frame
+Any Ethereum-compatible wallet that supports custom networks and custom ERC-20 tokens, for example MetaMask or Rabby, connected to your local development network.
 
 ### How do I add EVMORE to my wallet?
 
-1. Open your wallet
+1. Connect your wallet to the network where you deployed the contracts
 2. Find "Add Token" or "Import Token"
-3. Enter the EVMORE contract address
-4. Token details should auto-fill
-5. Confirm to add
+3. Enter the EVMORE contract address from your deployment output
+4. Confirm the token details
 
-### Is EVMORE safe to store in a hot wallet?
+### Should I use my everyday wallet for testing?
 
-For everyday use, yes. For large holdings:
-- Consider a hardware wallet
-- Use a separate wallet for daily transactions
-- Never store recovery phrases digitally
-
-### What if I lose my wallet password?
-
-Use your recovery phrase (12/24 words) to restore access. This is why securing your recovery phrase is critical.
-
-### What if I lose my recovery phrase?
-
-If you lose your recovery phrase AND lose access to your wallet, your funds are permanently lost. There is no recovery mechanism - this is true for all cryptocurrencies.
-
-**Prevention:**
-- Write it down on paper
-- Store in multiple secure locations
-- Consider metal backup plates for fire/water resistance
+No. Use a separate development wallet with test accounts only, and never put a real recovery phrase or mainnet funds into a test setup.
 
 ---
 
 ## Transactions
 
-### How long do transactions take?
-
-EVMORE transactions confirm when the Ethereum block containing them is mined:
-- Typical: 15-60 seconds
-- Busy network: 1-5 minutes
-- After confirmation: Usually wait for 2-3 more blocks for security
-
 ### What are transaction fees?
 
-You pay Ethereum gas fees (in ETH) for all transactions. EVMORE has no additional protocol fees.
-
-| Transaction Type | Typical Cost |
-|-----------------|--------------|
-| Simple transfer | $1-10 |
-| DEX swap | $5-30 |
-| Mining proof | $5-20 |
-
-*Costs vary based on network congestion*
+Every transaction pays the network's gas fee. EVMORE adds no protocol fee. On a local devnet the prefunded accounts cover gas.
 
 ### Can I reverse a transaction?
 
-No. Blockchain transactions are permanent and irreversible. Always:
-- Double-check recipient addresses
-- Send small test amounts first
-- Verify transaction details before confirming
+No. Blockchain transactions are final. When testing, double-check addresses and start with small amounts.
 
 ### Can I send EVMORE to a Bitcoin address?
 
-No. EVMORE is an Ethereum token. You can only send to Ethereum addresses (starting with 0x).
-
-### What if I send to the wrong address?
-
-Unfortunately, the funds are lost unless:
-- The recipient voluntarily returns them
-- You sent to a contract that has a recovery function
-
-Always triple-check addresses before sending.
-
----
-
-## DeFi and Trading
-
-### Where can I trade EVMORE?
-
-**Decentralized Exchanges (DEXs):**
-- Uniswap
-- Sushiswap
-- Other Ethereum DEXs
-
-**Centralized Exchanges:**
-- Listings will be announced as they happen
-
-### Can I use EVMORE in DeFi?
-
-Yes. As an ERC-20 token, EVMORE is compatible with:
-- **Lending**: Aave, Compound (once supported)
-- **DEXs**: Uniswap, Sushiswap
-- **Yield Farming**: Various protocols
-- **Derivatives**: Options, futures platforms
-
-### What is impermanent loss?
-
-When providing liquidity to DEXs, if the price ratio between tokens changes, you may have less value than if you just held. This is "impermanent loss." It becomes permanent when you withdraw.
-
-### Can I stake EVMORE?
-
-EVMORE itself uses proof-of-work mining, not staking. However, you may be able to:
-- Stake in DeFi protocols for yield
-- Provide liquidity for trading fees
-- Participate in governance (future feature)
-
-### What price should I expect for EVMORE?
-
-Price is determined by market supply and demand. The project makes no price predictions. EVMORE's value proposition is:
-- Digital scarcity (21M cap)
-- Fair distribution
-- Proof-of-work security
-- DeFi compatibility
+No. EVMORE is an ERC-20 token. It can only be sent to EVM addresses (starting with `0x`) on the network where the contract is deployed.
 
 ---
 
@@ -294,37 +170,31 @@ Price is determined by market supply and demand. The project makes no price pred
 
 ### Is EVMORE secure?
 
-EVMORE smart contracts have undergone:
-- Comprehensive security review
-- All critical vulnerabilities fixed
-- Reentrancy protection
-- Two-step ownership transfer
-- External audit preparation
+EVMORE has **not** had a third-party audit. Treat it as experimental software. What exists today:
 
-### What are the security features?
+- A reentrancy lock on `claimReward` and `withdraw`
+- Global solution-hash uniqueness, so a solution cannot be submitted twice
+- Two-step ownership transfer, plus `renounceOwnership`
+- Tests for the token, mining and security paths, run in CI
 
-1. **Solution replay prevention**: Mining solutions can't be reused
-2. **Global uniqueness**: Each solution is globally unique
-3. **Reentrancy guards**: Protection against financial attacks
-4. **Two-step ownership**: Prevents accidental ownership transfer
-5. **Fair reward calculation**: No precision loss in distributions
+### What are the known issues?
+
+- Proofs are not bound to the miner, so they can be front-run ([#1](https://github.com/cryptuon/evmore/issues/1))
+- The owner can mint through the bridge hooks and pause transfers until ownership is renounced ([#2](https://github.com/cryptuon/evmore/issues/2))
+- Rewards are split per address, which favours Sybil addresses ([#3](https://github.com/cryptuon/evmore/issues/3))
+- Difficulty cannot rise ([#4](https://github.com/cryptuon/evmore/issues/4))
 
 ### Has EVMORE been audited?
 
-The contracts have undergone comprehensive internal security review. External audit status will be updated in documentation.
+No. A third-party audit is on the roadmap and would be needed before any public deployment.
 
 ### What if there's a bug in the contract?
 
-- Minor bugs: May be fixable through governance
-- Critical bugs: Community would coordinate response
-- Design philosophy: Minimize upgrade ability to maximize decentralization
+The contracts are not upgradeable. Bugs are fixed in the repository and a new version is deployed. Nothing is deployed publicly today.
 
-### Can the team steal my funds?
+### Can the owner move my tokens?
 
-No. The smart contracts are designed so that:
-- Only you control your tokens
-- No admin can transfer your funds
-- No backdoors or special privileges
+Until ownership is renounced, the owner has significant powers. The owner can pause transfers, and once bridge burning is enabled, the bridge address can burn tokens from any holder without approval. See [Owner powers](https://github.com/cryptuon/evmore#owner-powers) and [#2](https://github.com/cryptuon/evmore/issues/2).
 
 ---
 
@@ -332,37 +202,39 @@ No. The smart contracts are designed so that:
 
 ### What blockchain is EVMORE on?
 
-EVMORE is deployed on **Ethereum mainnet**. Future bridges may enable use on other chains.
+None publicly. The contracts target EVM chains and are deployed only on local development networks. A public L2 testnet deployment with verified source is planned ([#25](https://github.com/cryptuon/evmore/issues/25)). The `stage1`/`stage2` deploy scripts target mainnet and must not be run ([#7](https://github.com/cryptuon/evmore/issues/7)). Any mainnet deployment would happen only by community consensus.
 
 ### What is the contract address?
 
-The official contract address will be published after mainnet deployment. Always verify addresses from official sources.
+There is no official contract address. Use the address printed by your own local deployment. Treat any "official EVMORE address" shared elsewhere as a scam.
 
 ### What programming language are the contracts written in?
 
-Vyper - a security-focused smart contract language that prioritizes simplicity and auditability over complexity.
+Vyper, a security-focused smart contract language that favours simplicity and auditability.
 
 ### Is the code open source?
 
-Yes. All smart contract code is available on GitHub for review, auditing, and contribution.
+Yes. All code is on GitHub under the MIT license, for review, auditing and contribution.
 
 ### What is KeccakCollision?
 
-KeccakCollision is EVMORE's mining algorithm:
-- Based on Keccak (the algorithm behind SHA-3)
-- Requires finding multiple values with matching hash patterns
-- Hardness (memory use, ASIC resistance) not yet analysed, see [#6](https://github.com/cryptuon/evmore/issues/6)
-- Verified on-chain by smart contracts
+KeccakCollision is EVMORE's mining puzzle:
+
+- Based on Keccak-256
+- A solution is four strictly ascending 32-byte values whose `keccak256(challenge ‖ value)` match on the lowest `difficulty` bits
+- Hardness (memory use, ASIC resistance) is not yet analysed, see [#6](https://github.com/cryptuon/evmore/issues/6)
+- Verified on-chain by the 62-line `KeccakCollisionVerifier.vy`
 
 ### How does on-chain verification work?
 
 When a miner submits a solution:
-1. The smart contract receives the values
-2. It computes the hashes
-3. It verifies the collision pattern meets difficulty
-4. If valid, the miner is credited
 
-This happens entirely on-chain, creating a transparent record.
+1. The token contract calls the verifier with `staticcall`
+2. The verifier computes the four hashes
+3. It checks that the masked low bits match at the current difficulty
+4. If the solution is valid and has not been used before, the submitter is recorded for the epoch
+
+This happens entirely on-chain, so anyone can check the rule.
 
 ---
 
@@ -370,31 +242,22 @@ This happens entirely on-chain, creating a transparent record.
 
 ### My transaction is stuck
 
-1. Check gas price - you may need higher gas
-2. Wait - network congestion can cause delays
-3. Speed up - in MetaMask, you can speed up pending transactions
-4. Cancel - you can cancel and retry with higher gas
+1. Check that your wallet is on the right network and the node is running
+2. Reset the wallet's account nonce if you restarted a local devnet
+3. On a busy network, retry with a higher gas price
 
 ### I can't see EVMORE in my wallet
 
-1. Ensure you're on Ethereum mainnet
+1. Make sure the wallet is connected to the network where you deployed the contracts
 2. Add EVMORE as a custom token
-3. Use the correct contract address
+3. Use the contract address from your deployment output
 4. Refresh your wallet
 
 ### Mining isn't finding solutions
 
-1. Check your hardware is working correctly
-2. Verify mining software configuration
-3. Ensure internet connection is stable
-4. Check that the challenge is current
-
-### Gas fees are too high
-
-1. Wait for lower network congestion
-2. Use gas tracking tools to find optimal times
-3. Set appropriate (not excessive) gas limits
-4. Consider batching transactions
+1. Check that the miner reads the current challenge and difficulty from the contract
+2. Verify the miner configuration (RPC URL, contract address, account)
+3. Check whether the epoch is already full (100 addresses)
 
 See the [Troubleshooting Guide](troubleshooting.md) for more solutions.
 
@@ -405,9 +268,9 @@ See the [Troubleshooting Guide](troubleshooting.md) for more solutions.
 ### Where can I get support?
 
 1. **Documentation**: Check these docs first
-2. **FAQ**: You're here!
-3. **Discord**: Community chat support
-4. **GitHub Issues**: Technical problems
+2. **FAQ**: You're here
+3. **GitHub Discussions**: [questions and design discussion](https://github.com/cryptuon/evmore/discussions)
+4. **GitHub Issues**: [bugs and technical problems](https://github.com/cryptuon/evmore/issues)
 
 ### How do I report a bug?
 
@@ -418,12 +281,13 @@ See the [Troubleshooting Guide](troubleshooting.md) for more solutions.
    - Expected vs actual behavior
    - Screenshots if helpful
 
+Report security vulnerabilities as described in [SECURITY.md](https://github.com/cryptuon/evmore/blob/main/SECURITY.md).
+
 ### How can I contribute?
 
-- **Code**: Submit pull requests
+- **Code**: Submit pull requests for the contracts, miner, dashboard or frontend
 - **Documentation**: Improve guides
-- **Community**: Help others, answer questions
-- **Mining**: Strengthen the network
+- **Security review**: Read the contracts and report findings
 - **Testing**: Find and report bugs
 
 See [Community Resources](../community/resources.md) for more ways to participate.
@@ -434,15 +298,15 @@ See [Community Resources](../community/resources.md) for more ways to participat
 
 | Term | Meaning |
 |------|---------|
-| Block | A group of transactions confirmed together |
+| Block | One mined EVMORE reward period (an epoch transition) |
 | Challenge | The current mining puzzle to solve |
-| Difficulty | How hard the mining puzzle is |
+| Difficulty | How many low hash bits must match |
 | Epoch | A mining period for reward distribution |
-| Gas | Fee paid for Ethereum transactions |
-| Halving | Reduction of block reward by 50% |
+| Gas | Fee paid for EVM transactions |
+| Halving | Reduction of the block reward by 50% |
 | Hashrate | Mining computation speed |
 | Pool | Group of miners sharing rewards |
-| Proof-of-Work | Consensus requiring computational effort |
-| Wallet | Software/hardware storing crypto keys |
+| Proof-of-Work | Issuance that requires computational effort |
+| Wallet | Software or hardware holding keys |
 
 For more terms, see the [Glossary](glossary.md).

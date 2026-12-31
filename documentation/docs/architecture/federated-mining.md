@@ -1,6 +1,9 @@
 # Federated Mining
 
-Federated mining is the Stage 4 vision for EVMORE, where tokens can be mined **natively** on multiple EVM chains simultaneously, rather than being bridged from Ethereum. This eliminates bridge risk and distributes mining load across the network.
+Federated mining is the Stage 4 research idea in EVMORE's original design: tokens would be mined **natively** on multiple EVM chains at once instead of being bridged from one hub chain. The goal is to remove bridge risk and spread mining load across chains.
+
+!!! warning "Research design only"
+    There are no federated mining contracts. EVMORE runs only on local development networks today, the token is a testnet demo with no value, and nothing on this page is scheduled. Any mainnet or multi-chain deployment would happen only by community consensus.
 
 ---
 
@@ -122,7 +125,6 @@ sequenceDiagram
 | Native tokens | EVMORE exists natively on each chain, not as a wrapped version |
 | No bridge risk | No bridge exploit can drain supply |
 | Lower fees | Use the cheapest chain for transactions |
-| Unified liquidity | Combined liquidity from all chains |
 
 ### For the Ecosystem
 
@@ -140,18 +142,17 @@ sequenceDiagram
 |-----------|------------|
 | Oracle dependency | Multi-sig operators, decentralized oracle set |
 | Cross-chain latency | 10-minute epoch provides buffer for sync |
-| Higher complexity | Only deployed after ecosystem maturity (100K EVMORE treasury) |
-| Liquidity fragmentation | Coordinated market-making across chains |
+| Higher complexity | Only considered after single-chain and bridge stages are proven, audited and agreed by the community |
+| Supply accounting across chains | The oracle must enforce one global 21M cap; this is unsolved and needs formal analysis |
 
 ---
 
 ## Prerequisites
 
-Federated mining activates only when:
+Federated mining would only be considered when:
 
-- Treasury reaches **100,000 EVMORE** (Stage 4 threshold)
-- Cross-chain oracle infrastructure is deployed and tested
-- Multiple chains have established EVMORE communities
+- The community decides, by consensus, that it is worth building
+- Cross-chain oracle infrastructure is designed, deployed and tested
 - Security audits of the federated mining contracts are complete
 
 ---

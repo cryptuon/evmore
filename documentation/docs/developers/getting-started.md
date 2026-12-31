@@ -77,40 +77,12 @@ This deploys:
 
 ---
 
-## Deploy to Mainnet
+## Mainnet: do not deploy
 
-!!! warning
-    Mainnet deployment requires ETH for gas (~0.02-0.05 ETH for Stage 1).
+!!! danger "No mainnet deployment"
+    EVMORE is experimental and unaudited, and its token is a testnet demo with no value. `scripts/deploy_stage1.py` and `scripts/deploy_stage2.py` target mainnet and must not be run ([#7](https://github.com/cryptuon/evmore/issues/7)). The next deployment target is a public L2 testnet with verified source ([#25](https://github.com/cryptuon/evmore/issues/25)). Any mainnet deployment would happen only by community consensus, after the mining design fixes (#1 to #6) and an audit.
 
-### Configure Network
-
-Edit `ape-config.yaml` to add mainnet configuration:
-
-```yaml
-ethereum:
-  mainnet:
-    default_provider: alchemy
-    transaction_acceptance_timeout: 600
-```
-
-Set environment variables:
-
-```bash
-export WEB3_ALCHEMY_API_KEY="your-api-key"
-export DEPLOYER_PRIVATE_KEY="your-private-key"
-```
-
-### Check Readiness
-
-```bash
-uv run python scripts/deployment_readiness.py
-```
-
-### Deploy
-
-```bash
-uv run python scripts/deploy_stage1.py --network ethereum:mainnet
-```
+Use the local network above for development and testing. Never put a funded mainnet key in configuration, scripts or environment variables used with this repository.
 
 ---
 
@@ -124,7 +96,7 @@ evmore/
     EVMOREBridge.vy          # Multi-chain bridge (482 lines)
     bridges/                 # Stage 2 bridge contracts
   scripts/                   # Deployment and utility scripts
-    deploy_stage1.py         # Mainnet deployment
+    deploy_stage1.py         # Targets mainnet: do not run (#7)
     deploy_testnet.py        # Local deployment
     deploy.py                # Generic deployment
     generate_mining_solution.py  # Mining solution generator
@@ -165,7 +137,6 @@ evmore/
 | Compile contracts | `uv run ape compile` |
 | Run all tests | `uv run ape test` |
 | Deploy locally | `uv run python scripts/deploy_testnet.py` |
-| Deploy mainnet | `uv run python scripts/deploy_stage1.py --network ethereum:mainnet` |
 | Generate mining solution | `uv run python scripts/generate_mining_solution.py` |
 | Demo mining | `uv run python scripts/demo_mining.py` |
 | Check deployment readiness | `uv run python scripts/deployment_readiness.py` |

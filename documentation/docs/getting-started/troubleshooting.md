@@ -1,68 +1,95 @@
 # Troubleshooting Guide
 
-Solutions to common problems when using EVMORE.
+Solutions to common problems when building, testing and mining EVMORE.
+
+!!! note "Token status"
+    EVMORE is a testnet research demo with no value. It is not deployed to mainnet; today it runs on local development networks, and a public L2 testnet is planned ([#25](https://github.com/cryptuon/evmore/issues/25)). There is no official EVMORE token on any public network. Any mainnet deployment would happen only by community consensus.
+
+---
+
+## Setup and Test Issues
+
+### `ape test` or `ape compile` fails
+
+**Checklist:**
+
+1. **Check tool versions**
+   ```bash
+   uv --version
+   python --version  # Python 3.12+
+   node --version    # Node 20+
+   ```
+
+2. **Reinstall dependencies from the lock files**
+   ```bash
+   npm ci
+   uv sync --locked
+   ```
+
+3. **Run a subset to narrow it down**
+   ```bash
+   uv run --locked ape test tests/test_evmore.py -k mining
+   ```
+
+4. **Read the full error output**
+   - Common issues: wrong Python version, missing Node packages, an old Vyper in a global environment
+   - Both Hardhat and Vyper target the `cancun` EVM (`ape-config.yaml`)
+
+### The local Hardhat node won't start
+
+- Another process may already be using port 8545. Stop it, or stop any Hardhat node left over from an earlier run.
+- Run `npm ci` again if `node_modules/` is missing or out of date.
+
+### The docs build fails
+
+```bash
+uv run --no-sync mkdocs build --strict -f documentation/mkdocs.yml
+```
+
+With `--strict`, a broken link or a missing page in `mkdocs.yml` fails the build. The error names the file and the link.
 
 ---
 
 ## Wallet Issues
 
-### I can't see EVMORE in my wallet
+These apply if you connect a wallet to a local Hardhat node. Use only Hardhat's public test accounts, never a wallet that holds real funds.
 
-**Symptoms:**
-- EVMORE balance shows as 0
-- Token doesn't appear in token list
-- Sent EVMORE but it's not showing
+### I can't see EVMORE in my wallet
 
 **Solutions:**
 
 1. **Add EVMORE as a custom token**
-   - Open MetaMask → Import tokens → Custom token
-   - Enter the EVMORE contract address
-   - Click Add
+   - Open MetaMask, then Import tokens, then Custom token
+   - Enter the token address printed by the deploy script
+   - The symbol (EVMORE) and decimals (18) should fill in automatically
 
 2. **Check you're on the correct network**
-   - EVMORE is on Ethereum Mainnet
-   - Switch network in MetaMask if needed
+   - A local Hardhat node uses RPC URL `http://127.0.0.1:8545` and chain ID `31337`
+   - EVMORE is not on Ethereum mainnet or any public network
 
-3. **Refresh your wallet**
-   - Close and reopen the wallet
-   - Clear cache if available
-
-4. **Verify the transaction**
-   - Check Etherscan using your address
-   - Confirm the tokens were actually sent
+3. **Check the node is still running**
+   - A local chain resets when the node stops, so earlier deployments and balances are gone
+   - Re-deploy and re-import the new token address
 
 ### My wallet password isn't working
 
-**Solutions:**
-
 1. **Check caps lock** - passwords are case-sensitive
-
-2. **Try your recovery phrase**
-   - If you have your 12/24 word phrase
-   - Use "Import wallet" instead of unlocking
-
-3. **Check for updates**
-   - Update your wallet software
-   - Old versions may have bugs
+2. **Try your recovery phrase** - use "Import wallet" instead of unlocking
+3. **Update your wallet software** - old versions may have bugs
 
 ### I lost my recovery phrase
 
-**If you still have wallet access:**
-1. Create a new wallet immediately
-2. Write down the new recovery phrase
-3. Transfer all funds to the new wallet
+**If you still have wallet access:** create a new wallet, write down the new recovery phrase and move any funds to it.
 
-**If you've lost wallet access:**
-- Unfortunately, funds cannot be recovered
-- This is a feature, not a bug - it prevents theft
-- Learn from this for future wallets
+**If you've lost wallet access:** the wallet cannot be recovered. For a test account this costs nothing; for a wallet with real funds, the loss is permanent.
 
 ---
 
 ## Transaction Issues
 
 ### Transaction is stuck (pending)
+
+On a local Hardhat node, transactions are mined immediately, so a stuck transaction usually means the node stopped or the wallet's nonce is out of sync. On a public network:
 
 **Causes:**
 - Gas price too low
@@ -72,250 +99,88 @@ Solutions to common problems when using EVMORE.
 **Solutions:**
 
 1. **Wait** - transactions often confirm eventually
-
-2. **Speed up the transaction** (MetaMask)
-   - Click the pending transaction
-   - Select "Speed up"
-   - Increase gas price
-   - Confirm
-
-3. **Cancel and retry**
-   - Click pending transaction
-   - Select "Cancel"
-   - Re-submit with higher gas
-
-4. **Check gas prices**
-   - Visit [Etherscan Gas Tracker](https://etherscan.io/gastracker)
-   - Use "Fast" gas price for urgent transactions
+2. **Speed up the transaction** in your wallet with a higher gas price
+3. **Cancel and retry** with higher gas
+4. **Reset the account** (MetaMask, Settings, Advanced) after restarting a local node, so the nonce matches the fresh chain
 
 ### Transaction failed
-
-**Common causes:**
 
 | Error | Meaning | Solution |
 |-------|---------|----------|
 | Out of gas | Gas limit too low | Increase gas limit |
-| Reverted | Contract rejected it | Check requirements |
-| Insufficient funds | Not enough ETH | Add more ETH |
-| Nonce too low | Transaction already processed | Reset nonce |
+| Reverted | Contract rejected it | Read the revert reason (see Mining Issues below) |
+| Insufficient funds | Not enough ETH for gas | Use a funded test account |
+| Nonce too low | Transaction already processed | Reset the account nonce |
 
-**General solutions:**
+**General checks:**
 
-1. Check you have enough ETH for gas
-2. Increase gas limit by 20-50%
-3. Verify the receiving address is correct
-4. Check the contract isn't paused
+1. You have enough ETH for gas (test accounts on Hardhat are pre-funded)
+2. The receiving address is correct
+3. The contract isn't paused (`paused()` returns `false`)
 
 ### I sent to the wrong address
 
-**Unfortunately:**
-- Blockchain transactions are irreversible
-- There is no undo button
-- Funds are likely permanently lost
+Blockchain transactions are irreversible. On a local network this only affects test tokens, and you can redeploy. To avoid mistakes anywhere:
 
-**If you sent to:**
-- **A typo address** → Funds are lost (address likely doesn't exist)
-- **Wrong but valid address** → Contact recipient, ask for return
-- **Smart contract** → Funds may be recoverable if contract has function
-
-**Prevention:**
 - Always double-check addresses
 - Send a small test amount first
-- Use address book for frequent recipients
-
-### Gas fees are too high
-
-**Immediate solutions:**
-
-1. **Wait for lower congestion**
-   - Weekends typically have lower fees
-   - Early morning (US time) often cheaper
-   - Check [Etherscan Gas Tracker](https://etherscan.io/gastracker)
-
-2. **Set custom gas price**
-   - Use "Slow" option if not urgent
-   - Set manual gas price below current average
-
-3. **Optimize transaction**
-   - Batch multiple operations when possible
-   - Avoid peak times
-
-**Long-term solutions:**
-- Use Layer 2 when EVMORE bridges are available
-- Plan transactions during low-fee periods
+- Use an address book for frequent recipients
 
 ---
 
 ## Mining Issues
 
-### Mining software won't start
+The [Mining Guide](../mining/mining-guide.md) covers how mining works. These are the common failure modes.
 
-**Checklist:**
+### Mining software won't start
 
 1. **Check dependencies**
    ```bash
-   uv --version  # Should show version
-   python --version  # Python 3.12+
+   uv sync --locked
    ```
-
-2. **Reinstall dependencies**
-   ```bash
-   uv sync
-   ```
-
-3. **Check for error messages**
-   - Read the full error output
-   - Common issues: missing packages, wrong Python version
-
-4. **Verify configuration**
-   - Check wallet address format
-   - Verify RPC URL is accessible
+2. **Read the full error output** - common issues are missing packages and the wrong Python version
+3. **Verify configuration**
+   - The RPC URL points at a running node (for example `http://127.0.0.1:8545`)
+   - The token address matches the current deployment
 
 ### No solutions found
 
-**Possible causes:**
-- Hardware working correctly but low probability
-- Configuration issues
-- Network connectivity problems
+At the starting difficulty of 8 bits, a solution takes about 140 hashes on average, so it should appear almost immediately ([#4](https://github.com/cryptuon/evmore/issues/4), [#6](https://github.com/cryptuon/evmore/issues/6)). If the miner finds nothing:
 
-**Solutions:**
-
-1. **Be patient** - mining is probabilistic
-   - Solutions may take minutes or hours
-   - This is normal, not a problem
-
-2. **Check hashrate**
-   - If hashrate is 0, there's a problem
-   - If hashrate is normal, just wait
-
-3. **Verify challenge is current**
-   - Old challenges won't be accepted
-   - Restart miner to get fresh challenge
-
-4. **Check network connection**
-   - Test RPC endpoint is responding
-   - Verify internet is stable
-
-### Low hashrate
-
-**Causes and solutions:**
-
-| Cause | Symptom | Solution |
-|-------|---------|----------|
-| Thermal throttling | High temps | Improve cooling |
-| Power limits | GPU limiting power | Increase power limit |
-| Background apps | High CPU/GPU usage | Close other apps |
-| Driver issues | Errors in logs | Update drivers |
-| Memory issues | Low RAM available | Close apps, add RAM |
-
-**Optimization steps:**
-
-1. **Monitor temperatures**
-   - GPU should be under 80°C
-   - CPU should be under 85°C
-
-2. **Check power settings**
-   - Set Windows to High Performance
-   - Disable power saving on GPU
-
-3. **Update drivers**
-   - Latest GPU drivers
-   - Chipset drivers for CPU mining
-
-4. **Verify RAM is accessible**
-   - Mining needs significant memory
-   - Close memory-heavy applications
+1. **Check the challenge and difficulty** - read `currentChallenge()` and `currentDifficulty()` from the token and confirm the miner uses the same values
+2. **Check the solution format** - four 32-byte values in strictly ascending order, 128 bytes in total
+3. **Check the network connection** - the RPC endpoint must respond
 
 ### Submitted solution rejected
 
-**Causes:**
+`submitProof` reverts with one of these reasons:
 
-1. **Stale solution** - challenge changed before submission
-2. **Invalid solution** - computation error
-3. **Duplicate** - someone else submitted first
-4. **Low gas** - transaction not included in time
+| Revert reason | Cause | Fix |
+|---------------|-------|-----|
+| `Invalid solution` | Wrong challenge or difficulty, wrong value order, or a computation error | Re-read `currentChallenge()` and `currentDifficulty()`; the challenge changes at every epoch transition |
+| `Solution already used` | That exact solution was submitted before | Generate a new solution |
+| `Contract is paused` | The owner paused the contract | Wait until it is unpaused |
 
-**Solutions:**
+A pending proof is not bound to your address, so on a public network someone could copy it from the mempool and submit it first ([#1](https://github.com/cryptuon/evmore/issues/1)).
 
-1. **Reduce time between finding and submitting**
-   - Use faster RPC endpoint
-   - Increase gas for faster confirmation
+### Reward claim fails
 
-2. **Verify solution locally before submitting**
-   - Check logs for validation errors
+`claimReward(epoch)` reverts with one of these reasons:
 
-3. **Switch pools if using pool mining**
-   - Some pools have lower latency
+| Revert reason | Cause |
+|---------------|-------|
+| `Epoch not finished` | The epoch is still current. It closes when a submission arrives at least 10 minutes after the last mined block |
+| `Already claimed` | This address already claimed that epoch |
+| `Not a miner in epoch` | This address did not submit a valid proof in that epoch |
+| `Max supply reached` | The 21M cap would be exceeded |
 
-### Gas too expensive for mining
+On a local node you can advance time instead of waiting 10 minutes; the demo script (`scripts/demo_mining.py`) shows one way.
 
-**Solutions:**
+### Mining transactions use a lot of gas
 
-1. **Batch submissions**
-   - If possible, submit multiple proofs together
-
-2. **Time your submissions**
-   - Submit during low gas periods
-   - Set gas price alerts
-
-3. **Calculate profitability**
-   - Ensure mining profit > gas costs
-   - May need to wait for better conditions
-
-4. **Consider pool mining**
-   - Pool handles submissions
-   - Lower individual gas costs
-
----
-
-## DeFi Issues
-
-### Swap failed on DEX
-
-**Common causes:**
-
-1. **Slippage too low**
-   - Increase slippage tolerance (try 1-3%)
-   - High volatility needs higher slippage
-
-2. **Insufficient liquidity**
-   - Large trades may not have enough liquidity
-   - Try smaller amounts
-
-3. **Token approval needed**
-   - First transaction approves token spending
-   - Second transaction is the actual swap
-
-4. **Insufficient balance**
-   - Check you have enough tokens AND ETH for gas
-
-**Solutions:**
-- Increase slippage to 2-3%
-- Split large trades into smaller ones
-- Approve token first, then swap
-- Add more ETH for gas
-
-### Can't add liquidity
-
-**Checklist:**
-
-1. Do you have both tokens in correct ratio?
-2. Have you approved both tokens?
-3. Is there enough ETH for gas?
-4. Is the pool accepting new liquidity?
-
-### Impermanent loss concerns
-
-**Understanding IL:**
-- IL occurs when token prices change after providing liquidity
-- You end up with different ratios than you deposited
-- It's "impermanent" until you withdraw
-
-**Mitigation:**
-- Only provide liquidity for stable pairs
-- Consider LP token yield vs IL risk
-- Monitor your positions regularly
-- Understand IL fully before providing liquidity
+- `submitProofBatch` submits up to 10 proofs in one transaction
+- On a local node gas is free; on a public testnet it is paid with free testnet ETH
+- There is no measured gas benchmark yet ([#6](https://github.com/cryptuon/evmore/issues/6))
 
 ---
 
@@ -323,63 +188,39 @@ Solutions to common problems when using EVMORE.
 
 ### I think my wallet was compromised
 
-**Immediate actions:**
+1. **Create a new wallet**, on a clean device if possible
+2. **Revoke token approvals** with [Revoke.cash](https://revoke.cash)
+3. **Move any remaining funds** to the new wallet
+4. **Review the transaction history** in a block explorer to find the malicious transaction
 
-1. **Don't panic, but act fast**
+Never use a wallet that holds real funds for EVMORE testing.
 
-2. **Create a new wallet**
-   - On a clean device if possible
-   - Write down new recovery phrase
+### Someone offers to sell, airdrop or list EVMORE
 
-3. **Transfer remaining funds**
-   - Move all tokens to new wallet
-   - Revoke all token approvals first if safe
-
-4. **Check what happened**
-   - Review transaction history on Etherscan
-   - Identify the malicious transaction
-
-5. **Revoke approvals**
-   - Use [Revoke.cash](https://revoke.cash)
-   - Remove all unnecessary token approvals
-
-**Prevention for future:**
-- Never share recovery phrase
-- Use hardware wallet for significant funds
-- Be cautious of phishing sites
-- Don't click unknown links
+There is no official EVMORE token on any public network, no sale and no exchange listing. Any offer to buy, sell, claim or trade EVMORE is a scam. Do not connect your wallet or send anything.
 
 ### Suspicious tokens in my wallet
 
-**What they are:**
-- Scam tokens airdropped to your address
-- Usually valueless or malicious
-- May have fake high values
-
-**What to do:**
-- **Do NOT interact with them**
-- Don't try to sell or transfer
-- Hide them in your wallet if possible
-- They can't harm you if you don't interact
-
-**Why ignoring is important:**
-- Interacting may trigger malicious code
-- Could lead to approvals you don't want
-- Selling may incur unexpected costs
+- Scam tokens are often airdropped to addresses unasked
+- **Do not interact with them** - interacting can trigger malicious approvals
+- Hide them in your wallet if possible; they can't harm you if you leave them alone
 
 ### Phishing attempt detected
 
 **Signs of phishing:**
-- Unexpected emails/DMs asking for recovery phrase
+- Unexpected messages asking for a recovery phrase or private key
 - Websites that look slightly wrong
 - Urgent requests for action
 - Offers that seem too good to be true
 
 **Protection:**
-- Never share your recovery phrase
-- Bookmark official sites, don't click links
-- Verify URLs carefully (evmore.org vs evmor3.org)
-- Enable 2FA on exchanges
+- Never share a recovery phrase
+- Use the links in the [README](https://github.com/cryptuon/evmore) rather than links from messages
+- Verify URLs carefully
+
+### I found a vulnerability in the contracts
+
+See [SECURITY.md](https://github.com/cryptuon/evmore/blob/main/SECURITY.md). By default, open a public issue with the `security` label; findings are tracked in public while the project is pre-launch. Known issues #1 to #4 need no new report.
 
 ---
 
@@ -387,32 +228,22 @@ Solutions to common problems when using EVMORE.
 
 ### Before asking for help
 
-1. **Search existing resources**
-   - Check this troubleshooting guide
-   - Read the [FAQ](faq.md)
-   - Search community Discord
-
-2. **Gather information**
-   - Error messages (exact text)
-   - Transaction hashes
-   - Steps to reproduce
-   - Screenshots if helpful
+1. **Search existing resources** - this guide, the [FAQ](faq.md) and [existing issues](https://github.com/cryptuon/evmore/issues)
+2. **Gather information** - the exact error text, the command you ran, the commit you tested and, for on-chain problems, the transaction hash
 
 ### Where to get help
 
 | Issue Type | Where to Ask |
 |------------|--------------|
-| General questions | Discord - #help channel |
-| Technical bugs | GitHub Issues |
-| Transaction issues | Include TX hash |
-| Security concerns | DM trusted moderators |
+| General questions | [GitHub Discussions](https://github.com/cryptuon/evmore/discussions) |
+| Bugs | [GitHub Issues](https://github.com/cryptuon/evmore/issues) |
+| Security findings | [SECURITY.md](https://github.com/cryptuon/evmore/blob/main/SECURITY.md) |
 
 ### What NOT to do
 
-- **Never share your recovery phrase** - real support never asks
+- **Never share a recovery phrase or private key** - maintainers never ask for it
 - **Don't trust DMs** - scammers pretend to be support
-- **Don't click links from strangers** - use official links only
-- **Don't download files** - malware risk
+- **Don't download files from strangers** - malware risk
 
 ---
 
@@ -420,13 +251,13 @@ Solutions to common problems when using EVMORE.
 
 | Problem | Quick Fix |
 |---------|-----------|
-| Token not showing | Add as custom token |
-| Transaction stuck | Speed up with more gas |
-| High gas fees | Wait for off-peak times |
-| Mining no solutions | Be patient, check hashrate |
-| Swap failed | Increase slippage |
-| Wallet compromised | Move funds to new wallet |
+| Tests fail | `npm ci && uv sync --locked`, then rerun |
+| Token not showing | Import the address from the current deployment |
+| Wallet nonce errors after a node restart | Reset the account in the wallet |
+| `Invalid solution` | Re-read the current challenge and difficulty |
+| `Epoch not finished` | Wait 10 minutes or advance time on the local node |
+| Someone selling EVMORE | It's a scam; there is no public token |
 
 ---
 
-*Still having issues? Join the [community Discord](../community/resources.md) for support.*
+*Still having issues? Ask in [GitHub Discussions](https://github.com/cryptuon/evmore/discussions) or see [Community](../community/resources.md).*

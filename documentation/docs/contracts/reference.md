@@ -1,6 +1,9 @@
 # Smart Contract Reference
 
-All EVMORE contracts are written in Vyper 0.4.0 and deployed on Ethereum. This page documents the public interfaces, key functions, and events.
+All EVMORE contracts are written in Vyper 0.4.0 for EVM chains. This page documents the public interfaces, key functions, and events.
+
+!!! warning "Status"
+    The contracts are experimental and have not been audited. They are deployed only on local development networks today; a public L2 testnet is planned ([#25](https://github.com/cryptuon/evmore/issues/25)). There is no mainnet deployment, the token is a testnet demo with no value, and any mainnet deployment would happen only by community consensus. The bridge contracts are design work and are not deployed. The owner keeps significant powers until ownership is renounced ([#2](https://github.com/cryptuon/evmore/issues/2)).
 
 ---
 
@@ -119,7 +122,7 @@ A stateless verification contract with a single view function.
 
 ## EVMOREBridge.vy
 
-The production bridge contract for Stage 3+ multi-chain operations.
+Multi-chain bridge contract from the Stage 3 design. Not deployed or audited.
 
 ### Key Functions
 
@@ -147,7 +150,7 @@ The production bridge contract for Stage 3+ multi-chain operations.
 
 ## EVMOREBridgeStage2.vy
 
-Simplified bridge for Stage 2 (Ethereum-Polygon only).
+Simplified bridge from the Stage 2 design (two chains, manual operator). Not deployed or audited.
 
 | Feature | Value |
 |---------|-------|
@@ -161,7 +164,7 @@ Simplified bridge for Stage 2 (Ethereum-Polygon only).
 
 ## wEVMOREPolygon.vy
 
-Wrapped EVMORE on Polygon. Mints when tokens are locked on Ethereum, burns when bridging back.
+Wrapped token for Polygon from the Stage 2 design. Mints when tokens are locked on the hub chain, burns when bridging back. Not deployed.
 
 | Function | Description |
 |----------|-------------|
