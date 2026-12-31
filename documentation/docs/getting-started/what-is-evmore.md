@@ -115,47 +115,9 @@ This ensures:
 - Genuine decentralization from day one
 - Alignment between developers and community
 
-## Use Cases
+## Status
 
-### Store of Value
-
-Like physical gold, EVMORE serves as a long-term store of value:
-- Fixed supply protects against inflation
-- No counterparty risk when self-custodied
-- 24/7 global liquidity
-- Portable and divisible
-
-### DeFi Collateral
-
-EVMORE integrates with decentralized finance:
-- Use as collateral for loans
-- Provide liquidity in trading pools
-- Earn yield through staking protocols
-- Trade on decentralized exchanges
-
-### Mining Income
-
-Earn EVMORE through computational work:
-- Use existing hardware (GPU/CPU)
-- Join mining pools for steady income
-- Solo mine for full block rewards
-- Participate in network security
-
-### Payments
-
-Send value globally:
-- No bank accounts required
-- No international wire fees
-- Settles in minutes, not days
-- Works 24/7, 365 days a year
-
-### Investment Diversification
-
-Add digital gold to your portfolio:
-- Uncorrelated with traditional assets
-- Hedge against currency devaluation
-- Participate in crypto ecosystem growth
-- Easy to buy, sell, and transfer
+EVMORE is experimental software. These docs describe how the protocol and the KeccakCollision algorithm work. They are not financial advice and make no claims about value, returns or income.
 
 ## Technical Foundation
 
